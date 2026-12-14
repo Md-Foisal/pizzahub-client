@@ -4,11 +4,15 @@ import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { db, mongoClient } from "./mongo";
 
+if (!process.env.BETTER_AUTH_SECRET && process.env.NODE_ENV === "production") {
+  throw new Error("BETTER_AUTH_SECRET is missing");
+}
+
 const appUrl = (process.env.BETTER_AUTH_URL || "http://localhost:3000").replace(/\/$/, "");
 
 export const auth = betterAuth({
   baseURL: appUrl,
-  secret: process.env.BETTER_AUTH_SECRET || "dev-only-secret-change-me-please-123456",
+  secret: process.env.BETTER_AUTH_SECRET || "local-dev-secret",
   database: mongodbAdapter(db, { client: mongoClient }),
   emailAndPassword: {
     enabled: true,
