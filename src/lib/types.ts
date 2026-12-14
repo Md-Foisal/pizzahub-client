@@ -35,6 +35,17 @@ export interface MenuItem {
   wasApproved?: boolean;
   createdAt: string;
   vendor?: VendorInfo;
+  ratingAvg?: number;
+  ratingCount?: number;
+}
+
+export interface Review {
+  _id: string;
+  name: string;
+  image?: string | null;
+  rating: number;
+  comment: string;
+  createdAt: string;
 }
 
 export interface Order {

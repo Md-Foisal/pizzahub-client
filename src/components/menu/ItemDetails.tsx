@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Crown, MapPin, ShoppingBag, Tag } from "lucide-react";
+import { ArrowLeft, Crown, MapPin, ShoppingBag, Star, Tag } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -15,9 +15,11 @@ import { initials, money, shortDate } from "@/lib/format";
 import type { MenuItem } from "@/lib/types";
 import ItemGallery from "./ItemGallery";
 import OrderDialog from "./OrderDialog";
+import FavoriteButton from "@/components/menu/FavoriteButton";
+import Reviews from "./Reviews";
 
 export default function ItemDetails({ id }: { id: string }) {
-  const { data: session } = useSession();
+  const { data: session, isPending: sessionLoading } = useSession();
   const [item, setItem] = useState<MenuItem | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [open, setOpen] = useState(false);
@@ -31,6 +33,8 @@ export default function ItemDetails({ id }: { id: string }) {
   const user = session?.user as { id: string; role?: string } | undefined;
 
   function startOrder() {
+    // session still loading, don't tell a signed in user to sign in
+    if (sessionLoading) return;
     if (!user) return toast.error("Please sign in to order");
     if (user.role === "admin") return toast.error("Admins can't place customer orders");
     if (user.role === "vendor") {
@@ -85,7 +89,18 @@ export default function ItemDetails({ id }: { id: string }) {
             )}
           </div>
           <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight">{item.itemName}</h1>
-          <p className="mt-3 font-heading text-3xl font-semibold text-primary">{money(item.price)}</p>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <p className="font-heading text-3xl font-semibold text-primary">{money(item.price)}</p>
+            {!!item.ratingCount && (
+              <a href="#reviews" className="flex items-center gap-1 text-sm font-medium hover:underline">
+                <Star className="size-4 fill-amber-400 text-amber-400" />
+                {(item.ratingAvg ?? 0).toFixed(1)}
+                <span className="text-muted-foreground">
+                  · {item.ratingCount} review{item.ratingCount === 1 ? "" : "s"}
+                </span>
+              </a>
+            )}
+          </div>
           <p className="mt-5 whitespace-pre-line leading-relaxed text-muted-foreground">{item.description}</p>
 
           <dl className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -111,14 +126,22 @@ export default function ItemDetails({ id }: { id: string }) {
             </div>
           </div>
 
-          <Button size="lg" className="mt-8 h-12 w-full rounded-full text-base sm:w-auto sm:px-10" onClick={startOrder}>
+          <div className="mt-8 flex items-center gap-3">
+          <Button size="lg" className="h-12 flex-1 rounded-full text-base sm:flex-none sm:px-10" onClick={startOrder}>
             <ShoppingBag className="size-5" /> Order now
           </Button>
+            <FavoriteButton itemId={item._id} className="relative size-12 border bg-card shadow-sm" />
+          </div>
           {user && user.role !== "customer" && (
             <p className="mt-3 text-sm text-muted-foreground">Ordering works from customer accounts only.</p>
           )}
         </div>
       </div>
+
+      <Reviews
+        itemId={item._id}
+        onRatingChange={(ratingAvg, ratingCount) => setItem((cur) => (cur ? { ...cur, ratingAvg, ratingCount } : cur))}
+      />
 
       <OrderDialog item={item} open={open} onOpenChange={setOpen} />
     </div>
