@@ -37,6 +37,9 @@ export interface MenuItem {
   vendor?: VendorInfo;
   ratingAvg?: number;
   ratingCount?: number;
+  soldOutUntil?: string | null;
+  // computed by the public menu api
+  soldOut?: boolean;
 }
 
 export interface Review {
@@ -58,6 +61,10 @@ export interface Order {
   message?: string;
   status: OrderStatus;
   statusHistory?: { status: OrderStatus; at: string }[];
+  price?: number;
+  total?: number;
+  couponCode?: string | null;
+  discountPercent?: number;
   createdAt: string;
   item?: { itemName: string; images: string[]; price: number; category: string; location: string };
   vendor?: VendorInfo;
@@ -95,4 +102,23 @@ export interface Paged<T> {
   total: number;
   page: number;
   pages: number;
+}
+
+export interface Coupon {
+  _id: string;
+  code: string;
+  percent: number;
+  active: boolean;
+  expiresAt?: string | null;
+  uses: number;
+  createdAt: string;
+}
+
+export interface CouponCheck {
+  valid: boolean;
+  code: string;
+  percent: number;
+  price: number;
+  discount: number;
+  total: number;
 }
