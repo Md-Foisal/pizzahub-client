@@ -2,6 +2,7 @@ import {
   ClipboardList,
   CreditCard,
   Crown,
+  Heart,
   LayoutDashboard,
   type LucideIcon,
   PizzaIcon,
@@ -27,6 +28,7 @@ export const dashLinks: Record<Role, DashLink[]> = {
   customer: [
     { href: "/dashboard/customer", label: "Overview", icon: LayoutDashboard },
     { href: "/dashboard/customer/orders", label: "My Orders", icon: Receipt },
+    { href: "/dashboard/customer/favorites", label: "Favorites", icon: Heart },
     { href: "/dashboard/profile", label: "Profile Settings", icon: Settings },
   ],
   admin: [
