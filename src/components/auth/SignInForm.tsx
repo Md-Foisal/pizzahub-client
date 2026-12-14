@@ -39,7 +39,13 @@ export default function SignInForm() {
     const { data, error } = await signIn.email({ email: email.trim(), password });
     setBusy(false);
     if (error) {
-      toast.error(error.status === 401 ? "Email or password is wrong" : error.message || "Sign in failed");
+      toast.error(
+        error.status === 401
+          ? "Email or password is wrong"
+          : error.status === 429
+            ? "Too many tries, wait a few seconds and try again"
+            : error.message || "Sign in failed, please try again",
+      );
       return;
     }
     clearToken();
