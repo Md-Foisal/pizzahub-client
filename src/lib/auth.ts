@@ -1,6 +1,7 @@
 import { mongodbAdapter } from "@better-auth/mongo-adapter";
 import { betterAuth } from "better-auth";
 import { nextCookies } from "better-auth/next-js";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { jwt } from "better-auth/plugins";
 import { db, mongoClient } from "./mongo";
 
@@ -43,6 +44,16 @@ export const auth = betterAuth({
       // only used on email sign up to pick vendor or customer
       accountType: { type: "string", required: false, input: true },
     },
+  },
+  // the sign up form checks this too, but someone can post straight to the api
+  hooks: {
+    before: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== "/sign-up/email") return;
+      const password = (ctx.body as { password?: unknown } | undefined)?.password;
+      if (typeof password === "string" && (!/[A-Z]/.test(password) || !/[a-z]/.test(password))) {
+        throw new APIError("BAD_REQUEST", { message: "Password needs at least one uppercase and one lowercase letter" });
+      }
+    }),
   },
   databaseHooks: {
     user: {
