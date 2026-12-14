@@ -11,7 +11,7 @@ export default function AuthShell({ title, text, children }: { title: string; te
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 to-transparent" />
         <div className="absolute bottom-0 p-10 text-white">
           <p className="font-heading text-3xl font-semibold leading-tight">&ldquo;Ordered for my sister&apos;s birthday a week early. Came right on time.&rdquo;</p>
-          <p className="mt-3 text-sm text-white/75">Nabila, PizzaHub customer from Mirpur</p>
+          <p className="mt-3 text-sm text-white/75">Nabila, PizzaHub regular, Brooklyn</p>
         </div>
       </div>
       <div className="mx-auto w-full max-w-md">
