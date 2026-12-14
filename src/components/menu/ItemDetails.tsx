@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Crown, MapPin, ShoppingBag, Star, Tag } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import EmptyState from "@/components/shared/EmptyState";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -12,7 +12,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api, ApiError } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { initials, money, shortDate } from "@/lib/format";
-import type { MenuItem } from "@/lib/types";
+import type { MenuItem, Order } from "@/lib/types";
 import ItemGallery from "./ItemGallery";
 import OrderDialog from "./OrderDialog";
 import FavoriteButton from "@/components/menu/FavoriteButton";
@@ -23,6 +23,8 @@ export default function ItemDetails({ id }: { id: string }) {
   const [item, setItem] = useState<MenuItem | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const [open, setOpen] = useState(false);
+  const [prefill, setPrefill] = useState<{ deliveryAddress: string; message: string } | null>(null);
+  const againDone = useRef(false);
 
   useEffect(() => {
     api<{ item: MenuItem }>(`/api/menu/${id}`)
@@ -31,6 +33,24 @@ export default function ItemDetails({ id }: { id: string }) {
   }, [id]);
 
   const user = session?.user as { id: string; role?: string } | undefined;
+  const soldOut = !!item?.soldOut;
+
+  // "order again": ?again=<orderId> opens the dialog with that order's address and note
+  useEffect(() => {
+    if (againDone.current || sessionLoading || !item || user?.role !== "customer" || item.soldOut) return;
+    const againId = new URLSearchParams(window.location.search).get("again");
+    if (!againId) return;
+    againDone.current = true;
+    api<{ order: Order }>(`/api/orders/${againId}`, { auth: true })
+      .then(({ order }) => {
+        if (order.itemId !== item._id) return;
+        setPrefill({ deliveryAddress: order.deliveryAddress, message: order.message ?? "" });
+        setOpen(true);
+      })
+      .catch(() => {
+        // old order not found, they can still order normally
+      });
+  }, [sessionLoading, item, user?.role]);
 
   function startOrder() {
     // session still loading, don't tell a signed in user to sign in
@@ -40,6 +60,7 @@ export default function ItemDetails({ id }: { id: string }) {
     if (user.role === "vendor") {
       return toast.error(item?.vendorId === user.id ? "You can't order your own item" : "Ordering is only for customer accounts");
     }
+    if (soldOut) return toast.error("This item is sold out for today");
     setOpen(true);
   }
 
@@ -127,11 +148,14 @@ export default function ItemDetails({ id }: { id: string }) {
           </div>
 
           <div className="mt-8 flex items-center gap-3">
-          <Button size="lg" className="h-12 flex-1 rounded-full text-base sm:flex-none sm:px-10" onClick={startOrder}>
-            <ShoppingBag className="size-5" /> Order now
+          <Button size="lg" className="h-12 flex-1 rounded-full text-base sm:flex-none sm:px-10" onClick={startOrder} disabled={soldOut}>
+            <ShoppingBag className="size-5" /> {soldOut ? "Sold out today" : "Order now"}
           </Button>
             <FavoriteButton itemId={item._id} className="relative size-12 border bg-card shadow-sm" />
           </div>
+          {soldOut && (
+            <p className="mt-3 text-sm font-medium text-destructive">This item is sold out for today. Check back tomorrow!</p>
+          )}
           {user && user.role !== "customer" && (
             <p className="mt-3 text-sm text-muted-foreground">Ordering works from customer accounts only.</p>
           )}
@@ -143,7 +167,8 @@ export default function ItemDetails({ id }: { id: string }) {
         onRatingChange={(ratingAvg, ratingCount) => setItem((cur) => (cur ? { ...cur, ratingAvg, ratingCount } : cur))}
       />
 
-      <OrderDialog item={item} open={open} onOpenChange={setOpen} />
+      {/* key resets the form once the past order arrives */}
+      <OrderDialog key={prefill ? "again" : "new"} item={item} open={open} onOpenChange={setOpen} initial={prefill ?? undefined} />
     </div>
   );
 }
