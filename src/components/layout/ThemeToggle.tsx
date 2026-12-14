@@ -1,21 +1,187 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
-import { Button } from "@/components/ui/button";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { cn } from "@/lib/utils";
 
-export default function ThemeToggle() {
+// soft orange halo that breathes with the flicker
+const GLOW = [
+  "0 0 12px 2px #F9731659, 0 1px 3px 0px #0000004d",
+  "0 0 18px 4px #F9731680, 0 1px 3px 0px #0000004d",
+  "0 0 10px 1px #F973164d, 0 1px 3px 0px #0000004d",
+  "0 0 12px 2px #F9731659, 0 1px 3px 0px #0000004d",
+];
+
+const noop = () => () => {};
+type Anim = "blow" | "light" | null;
+
+const box = "relative inline-flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full";
+
+const CANDLE = "https://images.unsplash.com/photo-1737999320090-ed51a9c00ab5?w=160&q=80";
+const SMOKE = "https://images.unsplash.com/photo-1547070450-0b4b09d1b32a?w=96&q=80";
+
+// real candle: lit = light mode, blown out = dark mode
+export default function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
+  // false on the server and during hydration, next-themes only knows the theme after that
+  const mounted = useSyncExternalStore(noop, () => true, () => false);
+  const still = useReducedMotion();
+  const [anim, setAnim] = useState<Anim>(null);
+  const [run, setRun] = useState(0);
+  const timers = useRef<number[]>([]);
+
+  if (!mounted) return <span aria-hidden className={cn(box, "bg-muted/60", className)} />;
+
+  const on = resolvedTheme !== "dark";
+  const lit = anim === "blow" ? false : anim === "light" ? true : on;
+
+  function swap(next: "light" | "dark") {
+    const root = document.documentElement;
+    // soft colour fade only while switching
+    root.classList.add("theme-fade");
+    setTheme(next);
+    window.setTimeout(() => root.classList.remove("theme-fade"), 450);
+  }
+
+  function click() {
+    if (anim) return;
+    const next = on ? "dark" : "light";
+    if (still) return swap(next);
+    timers.current.forEach(clearTimeout);
+    setAnim(on ? "blow" : "light");
+    setRun((r) => r + 1);
+    // theme flips right when the flame goes out or catches
+    timers.current = [
+      window.setTimeout(() => swap(next), on ? 450 : 380),
+      window.setTimeout(() => setAnim(null), 800),
+    ];
+  }
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
-      aria-label="Switch dark or light mode"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+    <motion.button
+      type="button"
+      onClick={click}
+      aria-pressed={on}
+      aria-label={on ? "Switch to dark mode" : "Switch to light mode"}
+      title={on ? "Blow out the candle" : "Light the candle"}
+      className={cn(
+        box,
+        "bg-black outline-none ring-1 ring-black/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        className,
+      )}
+      initial={false}
+      animate={{
+        boxShadow: lit
+          ? still
+            ? GLOW[0]
+            : GLOW
+          : "0 0 0px 0px #F9731600, 0 1px 3px 0px #0000004d",
+      }}
+      transition={lit ? { delay: anim ? 0.3 : 0, duration: 1.8, repeat: still ? 0 : Infinity, ease: "easeInOut" } : { duration: 0.35 }}
     >
-      <Sun className="size-5 dark:hidden" />
-      <Moon className="hidden size-5 dark:block" />
-    </Button>
+      {/* real candle photo, cropped so the flame sits just above centre */}
+      <motion.img
+        src={CANDLE}
+        alt=""
+        draggable={false}
+        className="pointer-events-none absolute max-w-none select-none"
+        style={{ width: "160%", left: "-5%", top: "-11%" }}
+        initial={false}
+        animate={
+          lit
+            ? { filter: still ? "brightness(1)" : ["brightness(1)", "brightness(1.18)", "brightness(0.94)", "brightness(1.1)", "brightness(1)"] }
+            : { filter: "brightness(0.38) saturate(0.7)" }
+        }
+        transition={
+          lit
+            ? { delay: anim ? 0.3 : 0, duration: 1.8, repeat: still ? 0 : Infinity, ease: "easeInOut" }
+            : { delay: anim ? 0.15 : 0, duration: 0.4 }
+        }
+      />
+
+      {/* covers the flame when it is out, leaving the wick */}
+      <motion.span
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{ background: "radial-gradient(ellipse 22% 34% at 50% 34%,#000 55%,#000c 75%,transparent 100%)" }}
+        initial={false}
+        animate={{ opacity: lit ? 0 : 1 }}
+        transition={{ delay: lit ? (anim ? 0.32 : 0) : anim ? 0.18 : 0, duration: lit ? 0.4 : 0.3 }}
+      />
+
+      {/* faint smoke left over in dark mode, a full plume right after blowing out */}
+      <motion.img
+        key={anim === "blow" ? `smoke-${run}` : "smoke"}
+        src={SMOKE}
+        alt=""
+        draggable={false}
+        className="pointer-events-none absolute max-w-none select-none"
+        style={{ width: "70%", left: "17%", bottom: "50%", mixBlendMode: "screen" }}
+        initial={anim === "blow" ? { opacity: 0, y: "20%" } : false}
+        animate={
+          anim === "blow"
+            ? { opacity: [0, 0.95, 0.4], y: ["20%", "-5%", "-25%"] }
+            : { opacity: lit ? 0 : 0.55, y: "0%" }
+        }
+        transition={anim === "blow" ? { duration: 0.8, delay: 0.3, ease: "easeOut" } : { duration: 0.3 }}
+      />
+
+      <svg viewBox="0 0 40 40" className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden>
+        {anim === "blow" && (
+          <g key={`blow-${run}`}>
+            {/* breath sweeping in from the left */}
+            {[10, 14, 18].map((y, i) => (
+              <motion.path
+                key={y}
+                d={`M-2 ${y} q5 -3 10 0 t8 0`}
+                fill="none"
+                stroke="#e0f2fe"
+                strokeOpacity="0.85"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                initial={{ pathLength: 0, opacity: 0, x: -4 }}
+                animate={{ pathLength: [0, 1, 1], opacity: [0, 1, 0], x: [-4, 3, 8] }}
+                transition={{ duration: 0.5, delay: i * 0.05, ease: "easeOut" }}
+              />
+            ))}
+          </g>
+        )}
+
+        {anim === "light" && (
+          <g key={`light-${run}`}>
+            {/* sparks off the match right at the wick */}
+            {[
+              [-6, -5],
+              [5, -7],
+              [7, 1],
+              [-5, 3],
+              [0, -9],
+              [3, 5],
+            ].map(([dx, dy], i) => (
+              <motion.circle
+                key={i}
+                cx="20"
+                cy="17"
+                r="0.9"
+                fill="#FDE68A"
+                initial={{ opacity: 0, x: 0, y: 0 }}
+                animate={{ opacity: [0, 1, 0], x: dx, y: dy }}
+                transition={{ duration: 0.35, delay: 0.12 + i * 0.03, ease: "easeOut" }}
+              />
+            ))}
+            <motion.circle
+              cx="20"
+              cy="17"
+              r="5"
+              fill="#FDBA4D"
+              initial={{ opacity: 0, scale: 0.2 }}
+              animate={{ opacity: [0, 0.9, 0], scale: [0.2, 1.3, 1.6] }}
+              transition={{ duration: 0.4, delay: 0.15 }}
+            />
+          </g>
+        )}
+      </svg>
+    </motion.button>
   );
 }
