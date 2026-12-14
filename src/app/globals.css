@@ -146,3 +146,13 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 }
+
+/* short colour fade while the candle flips the theme */
+.theme-fade,
+.theme-fade *,
+.theme-fade *::before,
+.theme-fade *::after {
+  transition-property: background-color, color, border-color, fill, stroke !important;
+  transition-duration: 0.35s !important;
+  transition-timing-function: ease !important;
+}

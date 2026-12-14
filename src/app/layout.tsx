@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
-import { DM_Sans, Fraunces } from "next/font/google";
+import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
+import DoorIntro from "@/components/layout/DoorIntro";
 import Providers from "@/components/layout/Providers";
 import "./globals.css";
 
-const body = DM_Sans({ variable: "--font-body", subsets: ["latin"] });
-const display = Fraunces({ variable: "--font-serif-display", subsets: ["latin"], axes: ["SOFT", "opsz"] });
+const body = Funnel_Sans({ variable: "--font-body", subsets: ["latin"] });
+// kept the old var name so every font-heading class picks it up
+const display = Funnel_Display({ variable: "--font-serif-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
@@ -21,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" suppressHydrationWarning className={`${body.variable} ${display.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <Providers>
+          <DoorIntro />
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />
