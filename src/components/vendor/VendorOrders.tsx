@@ -14,6 +14,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { api, errorMessage } from "@/lib/api";
 import { initials, money, shortDate } from "@/lib/format";
 import type { Order } from "@/lib/types";
+import { refreshPendingOrders } from "@/components/vendor/usePendingOrders";
 
 const FILTERS = ["all", "pending", "accepted", "rejected", "cancelled"];
 
@@ -35,6 +36,7 @@ export default function VendorOrders() {
       const d = await api<{ order: Order }>(`/api/vendor/orders/${order._id}`, { method: "PATCH", body: { status }, auth: true });
       setOrders((list) => list?.map((o) => (o._id === order._id ? { ...o, ...d.order, item: o.item, customer: o.customer } : o)) || null);
       toast.success(status === "accepted" ? "Order accepted, time to fire the oven!" : "Order rejected");
+      refreshPendingOrders();
     } catch (e) {
       toast.error(errorMessage(e));
     }

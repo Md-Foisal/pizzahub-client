@@ -8,11 +8,14 @@ import { Badge } from "@/components/ui/badge";
 import { initials } from "@/lib/format";
 import type { Me } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { usePendingOrders } from "@/components/vendor/usePendingOrders";
 import { dashLinks } from "./nav";
 
 export default function Sidebar({ me, onNavigate }: { me: Me; onNavigate?: () => void }) {
   const pathname = usePathname();
   const links = dashLinks[me.role] || dashLinks.customer;
+  // only vendors poll for new orders
+  const pending = usePendingOrders(me.role === "vendor");
   // the most specific link wins, so /items/new doesn't also light up /items
   const active = links
     .filter((l) => pathname === l.href || pathname.startsWith(l.href + "/"))
@@ -36,7 +39,7 @@ export default function Sidebar({ me, onNavigate }: { me: Me; onNavigate?: () =>
         </div>
       </div>
       <nav className="flex-1 space-y-1 p-3">
-        {links.map(({ href, label, icon: Icon }) => (
+        {links.map(({ href, label, icon: Icon, badge }) => (
           <Link
             key={href}
             href={href}
@@ -47,6 +50,14 @@ export default function Sidebar({ me, onNavigate }: { me: Me; onNavigate?: () =>
             )}
           >
             <Icon className="size-4" /> {label}
+            {badge === "pendingOrders" && pending > 0 && (
+              <span
+                className="ml-auto grid h-5 min-w-5 place-items-center rounded-full bg-red-600 px-1.5 text-[11px] font-semibold leading-none text-white"
+                aria-label={`${pending} pending order${pending === 1 ? "" : "s"}`}
+              >
+                {pending > 99 ? "99+" : pending}
+              </span>
+            )}
           </Link>
         ))}
       </nav>
