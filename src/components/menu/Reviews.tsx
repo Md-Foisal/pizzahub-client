@@ -14,10 +14,14 @@ import { initials, shortDate } from "@/lib/format";
 import type { Review } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
+// the shop can answer a review once
+type ReviewWithReply = Review & { reply?: { text: string; createdAt: string } | null };
+
 interface ReviewList {
-  reviews: Review[];
+  reviews: ReviewWithReply[];
   ratingAvg: number;
   ratingCount: number;
+  shop?: string;
 }
 
 interface Eligibility {
@@ -218,6 +222,15 @@ export default function Reviews({
                   <p className="mt-2 whitespace-pre-line break-words text-sm leading-relaxed text-muted-foreground">
                     {r.comment}
                   </p>
+                  {r.reply && (
+                    <div className="mt-3 ml-2 rounded-xl border-l-4 border-primary bg-secondary/50 px-3 py-2 sm:ml-4">
+                      <p className="text-xs font-semibold text-primary">
+                        Reply from {data.shop || "the shop"}
+                        <span className="font-normal text-muted-foreground"> · {shortDate(r.reply.createdAt)}</span>
+                      </p>
+                      <p className="mt-1 whitespace-pre-line break-words text-sm">{r.reply.text}</p>
+                    </div>
+                  )}
                 </div>
               </li>
             ))}
