@@ -1,4 +1,4 @@
-import { Crown, MapPin } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -6,12 +6,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { initials, money } from "@/lib/format";
 import type { MenuItem } from "@/lib/types";
+import FavoriteButton from "./FavoriteButton";
 
 export default function MenuCard({ item }: { item: MenuItem }) {
   const vendorName = item.vendor?.businessName || item.vendor?.name || "Local kitchen";
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-shadow hover:shadow-lg">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative aspect-[4/3] overflow-hidden bg-muted">
         {item.images?.[0] && (
           <Image
@@ -24,10 +25,11 @@ export default function MenuCard({ item }: { item: MenuItem }) {
         )}
         <Badge className="absolute left-3 top-3 bg-background/90 text-foreground hover:bg-background/90">{item.category}</Badge>
         {item.vendor?.isPremium && (
-          <Badge className="absolute right-3 top-3 gap-1 bg-amber-400 text-amber-950 hover:bg-amber-400">
-            <Crown className="size-3" /> Premium
-          </Badge>
+          <span className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-stone-900 shadow-sm">
+            <Star className="size-3 fill-amber-400 text-amber-400" /> Premium
+          </span>
         )}
+        <FavoriteButton itemId={item._id} className="absolute right-3 top-3" />
       </div>
 
       <div className="flex flex-1 flex-col gap-3 p-4">
@@ -59,7 +61,7 @@ export default function MenuCard({ item }: { item: MenuItem }) {
 
 export function MenuCardSkeleton() {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card">
+    <div className="flex h-full flex-col overflow-hidden rounded-3xl border bg-card">
       <div className="aspect-[4/3] animate-pulse bg-muted" />
       <div className="space-y-3 p-4">
         <div className="h-5 w-2/3 animate-pulse rounded bg-muted" />
