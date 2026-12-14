@@ -4,7 +4,8 @@ import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { db, mongoClient } from "./mongo";
 
-if (!process.env.BETTER_AUTH_SECRET && process.env.NODE_ENV === "production") {
+// skip during next build, the real check happens when the server runs
+if (!process.env.BETTER_AUTH_SECRET && process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build") {
   throw new Error("BETTER_AUTH_SECRET is missing");
 }
 
