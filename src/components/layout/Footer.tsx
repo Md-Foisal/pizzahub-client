@@ -37,11 +37,29 @@ function LinkedinIcon() {
   );
 }
 
+function YoutubeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+      <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8M9.6 15.6V8.4l6.2 3.6z" />
+    </svg>
+  );
+}
+
+function GithubIcon() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-4" fill="currentColor" aria-hidden>
+      <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3" />
+    </svg>
+  );
+}
+
 const socials = [
-  { href: "https://x.com", label: "X", icon: XIcon },
-  { href: "https://facebook.com", label: "Facebook", icon: FacebookIcon },
-  { href: "https://instagram.com", label: "Instagram", icon: InstagramIcon },
-  { href: "https://linkedin.com", label: "LinkedIn", icon: LinkedinIcon },
+  { href: "https://www.facebook.com/foisal7475", label: "Facebook", icon: FacebookIcon },
+  { href: "https://www.youtube.com/@mdfoisal4493", label: "YouTube", icon: YoutubeIcon },
+  { href: "https://www.linkedin.com/in/md-foisal-395848142/", label: "LinkedIn", icon: LinkedinIcon },
+  { href: "https://github.com/Md-Foisal", label: "GitHub", icon: GithubIcon },
+  { href: "https://x.com/mffoisal8", label: "X", icon: XIcon },
+  { href: "https://www.instagram.com/mdfoisal08", label: "Instagram", icon: InstagramIcon },
 ];
 
 const explore = [
@@ -82,7 +100,7 @@ export default function Footer() {
           <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
             Local pizza shops, one place. Pick a pie you like, choose a delivery day and the kitchen takes it from there.
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {socials.map(({ href, label, icon: Icon }) => (
               <a
                 key={label}
