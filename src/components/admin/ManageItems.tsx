@@ -4,6 +4,7 @@ import { Check, EyeOff, Search, Trash2, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import ItemPreview from "@/components/admin/ItemPreview";
 import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
@@ -119,6 +120,7 @@ export default function ManageItems() {
                   <TableCell><StatusBadge status={item.status} /></TableCell>
                   <TableCell>
                     <div className="flex flex-wrap justify-end gap-1">
+                      <ItemPreview item={item} />
                       {item.status !== "approved" && (
                         <Button size="sm" variant="ghost" className="text-green-700 dark:text-green-400" onClick={() => changeStatus(item, "approved")}><Check className="size-4" /> Approve</Button>
                       )}
