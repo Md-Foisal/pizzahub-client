@@ -4,6 +4,13 @@ const MAX_SIZE = 4 * 1024 * 1024;
 
 // sends the file to imgbb from the server so the api key never reaches the browser
 export async function POST(request: Request) {
+  // only our own pages can use this, so nobody else burns the imgbb key
+  const origin = request.headers.get("origin");
+  const host = request.headers.get("host");
+  if (!origin || !host || new URL(origin).host !== host) {
+    return NextResponse.json({ message: "Not allowed" }, { status: 403 });
+  }
+
   const key = process.env.IMGBB_API_KEY;
   if (!key) return NextResponse.json({ message: "Image upload is not set up yet" }, { status: 500 });
 
