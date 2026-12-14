@@ -50,7 +50,9 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 **Look and feel**
 - A small shop door that opens on the first visit, a candle that you blow out for dark mode, and a pizza on the home page where every slice opens a category.
 
-Optional features done: **dark/light toggle** and **order status timeline**.
+Optional features done: **dark/light toggle**, **order status timeline**, **favorites / wishlist** and **reviews and ratings**.
+
+To test payments use the Stripe test card `4242 4242 4242 4242` with any future date, any CVC and any ZIP.
 
 ## Tech stack
 
