@@ -47,6 +47,7 @@ const socials = [
 const explore = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Browse Menu" },
+  { href: "/vendors", label: "Restaurants" },
   { href: "/menu?category=Classic%20Pizzas", label: "Classic Pizzas" },
   { href: "/menu?sort=price_asc", label: "Cheapest first" },
 ];

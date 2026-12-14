@@ -49,6 +49,7 @@ export default function Navbar() {
   const links: NavLink[] = [
     { href: "/", label: "Home" },
     { href: "/menu", label: "Browse Menu" },
+    { href: "/vendors", label: "Restaurants" },
     ...(user ? roleLinks(user.role) : []),
   ];
 
