@@ -18,6 +18,9 @@ import { api, ApiError, errorMessage } from "@/lib/api";
 import { money, shortDate } from "@/lib/format";
 import type { MenuItem } from "@/lib/types";
 
+// the flag runs out by itself at the end of the day
+const isSoldOut = (item: MenuItem) => !!item.soldOutUntil && new Date(item.soldOutUntil).getTime() > Date.now();
+
 export default function MyItems() {
   const [items, setItems] = useState<MenuItem[] | null>(null);
   const [view, setView] = useState<MenuItem | null>(null);
@@ -38,6 +41,16 @@ export default function MyItems() {
       toast.success(available ? "Item is available again" : "Item hidden from customers");
     } catch (e) {
       toast.error(e instanceof ApiError && e.code === "LIMIT" ? "Free plan allows 3 active items, upgrade to add more" : errorMessage(e));
+    }
+  }
+
+  async function setSoldOut(item: MenuItem, soldOut: boolean) {
+    try {
+      const d = await api<{ item: MenuItem }>(`/api/vendor/stock/${item._id}`, { method: "PATCH", body: { soldOut }, auth: true });
+      setItems((list) => list?.map((i) => (i._id === item._id ? { ...i, soldOutUntil: d.item.soldOutUntil ?? null } : i)) || null);
+      toast.success(soldOut ? "Marked sold out for today" : "Item is back in stock");
+    } catch (e) {
+      toast.error(errorMessage(e));
     }
   }
 
@@ -74,6 +87,7 @@ export default function MyItems() {
                 <TableHead>Price</TableHead>
                 <TableHead>Status</TableHead>
                 <TableHead>Available</TableHead>
+                <TableHead>Sold out today</TableHead>
                 <TableHead className="text-right">Actions</TableHead>
               </TableRow>
             </TableHeader>
@@ -102,6 +116,17 @@ export default function MyItems() {
                         onCheckedChange={(v) => toggle(item, v)}
                         aria-label="Toggle availability"
                       />
+                    </TableCell>
+                    <TableCell>
+                      {item.status === "approved" ? (
+                        <Switch
+                          checked={isSoldOut(item)}
+                          onCheckedChange={(v) => setSoldOut(item, v)}
+                          aria-label="Toggle sold out today"
+                        />
+                      ) : (
+                        <span className="text-xs text-muted-foreground">-</span>
+                      )}
                     </TableCell>
                     <TableCell>
                       <div className="flex justify-end gap-1">
