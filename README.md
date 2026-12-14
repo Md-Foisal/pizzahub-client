@@ -27,12 +27,28 @@ This repo is the Next.js frontend. The API lives in a separate repo.
 - Profile settings for name, photo and restaurant name. Role and plan can't be changed from there
 - Private routes are protected, and you can't open another role's dashboard by typing the URL
 - Dark / light mode, toast messages everywhere (no `alert()`), custom 404 page
-- Favorites: customers tap the heart on any pizza and find it later in their dashboard
-- Reviews and ratings: customers can rate an item once their order is accepted, vendors can reply
-- Restaurants page (`/vendors`) and a public page for every shop with a share button
-- For shop owners: sales report (7 / 30 / 90 days, charts, CSV download), live badge for new orders, coupon codes, "sold out today" switch
-- Order again: one click from an old order opens the order form with the address already filled
 - Fully responsive
+
+## Extra features (beyond the assignment) and why I added them
+
+The assignment asks for at least 2 optional features. I went a bit further, because I wanted PizzaHub to feel like something a real pizza shop owner would actually want to use, not just a class project.
+
+**For customers**
+- **Favorites** - tap the heart on any pizza, find it later under Dashboard > Favorites. People order the same few pizzas again and again, this saves them the search.
+- **Reviews and ratings** - a customer can rate an item (1-5 stars + comment) only after the shop accepted their order, one review per item. So the ratings come from real orders, not random people.
+- **Order again** - from My Orders, one click opens the order form with the old address and note already filled. Repeat orders are where most of the money is for a food shop.
+- **Restaurants page** (`/vendors`) - every shop gets its own public page with its items, rating, delivery areas and Premium badge.
+
+**For shop owners (vendors)**
+- **Sales report** - revenue, orders and acceptance rate for the last 7 / 30 / 90 days, a revenue chart, busiest days of the week, top selling items, and a CSV download. Owners can see what sells and when to keep more staff.
+- **New order badge** - the sidebar shows a red count of pending orders and pops a toast when a new one comes in, so no order sits waiting.
+- **Reply to reviews** - vendors can answer a review (and edit or remove the reply). Answering bad reviews politely builds trust.
+- **Coupon codes** - vendors make their own codes (5-50% off, optional expiry, on/off switch). Customers apply them in the order form. The discount is calculated on the server, the browser can't fake it.
+- **Sold out today** - when the dough or toppings run out, the vendor flips one switch instead of deleting the item. It shows "Sold out today" and can't be ordered, and comes back by itself the next day.
+- **Share shop link** - one click copies the shop page link, easy to post on Facebook or WhatsApp.
+
+**Look and feel**
+- A small shop door that opens on the first visit, a candle that you blow out for dark mode, and a pizza on the home page where every slice opens a category.
 
 Optional features done: **dark/light toggle** and **order status timeline**.
 
