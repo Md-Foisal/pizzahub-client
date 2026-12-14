@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, RotateCcw } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -62,7 +62,12 @@ export default function OrderDetails({ id }: { id: string }) {
             <div>
               <p className="font-heading text-xl font-semibold">{order.item?.itemName}</p>
               <p className="text-sm text-muted-foreground">{order.item?.category}</p>
-              <p className="mt-1 font-semibold text-primary">{order.item ? money(order.item.price) : ""}</p>
+              <p className="mt-1 font-semibold text-primary">
+                {money(order.total ?? order.price ?? order.item?.price ?? 0)}
+                {order.couponCode && !!order.price && order.total !== undefined && order.total < order.price && (
+                  <span className="ml-2 text-sm font-normal text-muted-foreground line-through">{money(order.price)}</span>
+                )}
+              </p>
             </div>
           </div>
           <dl className="grid gap-4 text-sm sm:grid-cols-2">
@@ -70,8 +75,22 @@ export default function OrderDetails({ id }: { id: string }) {
             <div><dt className="text-muted-foreground">Delivery date</dt><dd className="font-medium">{shortDate(order.deliveryDate)}</dd></div>
             <div className="sm:col-span-2"><dt className="text-muted-foreground">Delivery address</dt><dd className="font-medium">{order.deliveryAddress}</dd></div>
             {order.message && <div className="sm:col-span-2"><dt className="text-muted-foreground">Your note</dt><dd className="italic">&ldquo;{order.message}&rdquo;</dd></div>}
+            {order.couponCode && (
+              <div>
+                <dt className="text-muted-foreground">Coupon</dt>
+                <dd className="font-medium">
+                  <span className="font-mono">{order.couponCode}</span> · {order.discountPercent}% off
+                  {order.price !== undefined && order.total !== undefined && ` (saved ${money(order.price - order.total)})`}
+                </dd>
+              </div>
+            )}
             <div><dt className="text-muted-foreground">Requested on</dt><dd className="font-medium">{shortDate(order.createdAt)}</dd></div>
           </dl>
+          {["accepted", "rejected", "cancelled"].includes(order.status) && order.item && (
+            <Button variant="outline" asChild className="rounded-full">
+              <Link href={`/menu/${order.itemId}?again=${order._id}`}><RotateCcw className="size-4" /> Order again</Link>
+            </Button>
+          )}
           {order.status === "pending" && (
             <ConfirmDialog danger title="Cancel this order?" text="The shop won't make it. This can't be undone." confirmLabel="Cancel order" onConfirm={cancel} trigger={<Button variant="outline" className="rounded-full text-destructive">Cancel order</Button>} />
           )}

@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, MapPin, XCircle } from "lucide-react";
+import { Eye, MapPin, RotateCcw, TicketPercent, XCircle } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -14,6 +14,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { api, errorMessage } from "@/lib/api";
 import { money, shortDate } from "@/lib/format";
 import type { Order } from "@/lib/types";
+
+// finished orders can be placed again with the same details
+const canReorder = (o: Order) => ["accepted", "rejected", "cancelled"].includes(o.status) && !!o.item;
 
 export default function MyOrders() {
   const [orders, setOrders] = useState<Order[] | null>(null);
@@ -58,7 +61,17 @@ export default function MyOrders() {
                   <h3 className="font-heading text-lg font-semibold">{o.item?.itemName || "Item removed"}</h3>
                   <StatusBadge status={o.status} />
                 </div>
-                <p className="text-sm text-muted-foreground">from {o.vendor?.businessName || o.vendor?.name || "a vendor"} · {o.item ? money(o.item.price) : ""}</p>
+                <p className="text-sm text-muted-foreground">
+                  from {o.vendor?.businessName || o.vendor?.name || "a vendor"} · {money(o.total ?? o.price ?? o.item?.price ?? 0)}
+                  {o.couponCode && !!o.price && o.total !== undefined && o.total < o.price && (
+                    <span className="ml-1 line-through">{money(o.price)}</span>
+                  )}
+                </p>
+                {o.couponCode && (
+                  <p className="mt-1 flex items-center gap-1 text-xs font-medium text-green-700 dark:text-green-400">
+                    <TicketPercent className="size-3.5" /> {o.couponCode} · {o.discountPercent}% off
+                  </p>
+                )}
                 <div className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
                   <p><span className="text-muted-foreground">Delivery:</span> {shortDate(o.deliveryDate)}</p>
                   <p><span className="text-muted-foreground">Requested:</span> {shortDate(o.createdAt)}</p>
@@ -69,6 +82,11 @@ export default function MyOrders() {
                 <Button variant="outline" size="sm" asChild className="rounded-full">
                   <Link href={`/dashboard/customer/orders/${o._id}`}><Eye className="size-4" /> Details</Link>
                 </Button>
+                {canReorder(o) && (
+                  <Button variant="outline" size="sm" asChild className="rounded-full">
+                    <Link href={`/menu/${o.itemId}?again=${o._id}`}><RotateCcw className="size-4" /> Order again</Link>
+                  </Button>
+                )}
                 {o.status === "pending" && (
                   <ConfirmDialog
                     danger
