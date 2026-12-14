@@ -21,7 +21,7 @@ const box = "relative inline-flex size-11 shrink-0 items-center justify-center o
 const CANDLE = "https://images.unsplash.com/photo-1737999320090-ed51a9c00ab5?w=160&q=80";
 const SMOKE = "https://images.unsplash.com/photo-1547070450-0b4b09d1b32a?w=96&q=80";
 
-// real candle: lit = light mode, blown out = dark mode
+// real candle: you light it at night (dark mode) and blow it out for the day (light mode)
 export default function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   // false on the server and during hydration, next-themes only knows the theme after that
@@ -33,7 +33,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
 
   if (!mounted) return <span aria-hidden className={cn(box, "bg-muted/60", className)} />;
 
-  const on = resolvedTheme !== "dark";
+  const on = resolvedTheme === "dark";
   const lit = anim === "blow" ? false : anim === "light" ? true : on;
 
   function swap(next: "light" | "dark") {
@@ -46,7 +46,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
 
   function click() {
     if (anim) return;
-    const next = on ? "dark" : "light";
+    const next = on ? "light" : "dark";
     if (still) return swap(next);
     timers.current.forEach(clearTimeout);
     setAnim(on ? "blow" : "light");
@@ -63,7 +63,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       type="button"
       onClick={click}
       aria-pressed={on}
-      aria-label={on ? "Switch to dark mode" : "Switch to light mode"}
+      aria-label={on ? "Switch to light mode" : "Switch to dark mode"}
       title={on ? "Blow out the candle" : "Light the candle"}
       className={cn(
         box,
@@ -110,7 +110,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
         transition={{ delay: lit ? (anim ? 0.32 : 0) : anim ? 0.18 : 0, duration: lit ? 0.4 : 0.3 }}
       />
 
-      {/* faint smoke left over in dark mode, a full plume right after blowing out */}
+      {/* faint smoke left over in light mode, a full plume right after blowing out */}
       <motion.img
         key={anim === "blow" ? `smoke-${run}` : "smoke"}
         src={SMOKE}
