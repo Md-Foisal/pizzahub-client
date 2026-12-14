@@ -44,13 +44,41 @@ const socials = [
   { href: "https://linkedin.com", label: "LinkedIn", icon: LinkedinIcon },
 ];
 
+const explore = [
+  { href: "/", label: "Home" },
+  { href: "/menu", label: "Browse Menu" },
+  { href: "/menu?category=Classic%20Pizzas", label: "Classic Pizzas" },
+  { href: "/menu?sort=price_asc", label: "Cheapest first" },
+];
+
+const partners = [
+  { href: "/signup", label: "Open a restaurant account" },
+  { href: "/dashboard/vendor/subscription", label: "Premium plan" },
+  { href: "/dashboard", label: "Vendor dashboard" },
+];
+
+function LinkList({ title, links }: { title: string; links: { href: string; label: string }[] }) {
+  return (
+    <div>
+      <h3 className="text-sm font-semibold">{title}</h3>
+      <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+        {links.map((l) => (
+          <li key={l.href}>
+            <Link className="transition-colors hover:text-primary" href={l.href}>{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Footer() {
   return (
-    <footer className="mt-auto border-t bg-[oklch(0.22_0.02_40)] text-[oklch(0.92_0.02_80)] dark:bg-card">
-      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
+    <footer className="mt-auto border-t bg-background">
+      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.3fr]">
         <div className="space-y-4">
-          <Logo className="[&_span]:text-[oklch(0.97_0.01_85)]" />
-          <p className="text-sm leading-relaxed text-[oklch(0.8_0.02_75)]">
+          <Logo />
+          <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
             Local pizza shops, one place. Pick a pie you like, choose a delivery day and the kitchen takes it from there.
           </p>
           <div className="flex gap-2">
@@ -61,7 +89,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="grid size-9 place-items-center rounded-full border border-white/15 transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                className="grid size-9 place-items-center rounded-full border bg-card text-muted-foreground transition-colors hover:border-primary hover:bg-primary hover:text-primary-foreground"
               >
                 <Icon />
               </a>
@@ -69,38 +97,23 @@ export default function Footer() {
           </div>
         </div>
 
-        <div>
-          <h3 className="font-heading text-lg font-semibold text-white">Explore</h3>
-          <ul className="mt-4 space-y-2 text-sm text-[oklch(0.8_0.02_75)]">
-            <li><Link className="hover:text-white" href="/">Home</Link></li>
-            <li><Link className="hover:text-white" href="/menu">Browse Menu</Link></li>
-            <li><Link className="hover:text-white" href="/menu?category=Classic%20Pizzas">Classic Pizzas</Link></li>
-            <li><Link className="hover:text-white" href="/menu?sort=price_asc">Cheapest first</Link></li>
-          </ul>
-        </div>
+        <LinkList title="Explore" links={explore} />
+        <LinkList title="For partners" links={partners} />
 
         <div>
-          <h3 className="font-heading text-lg font-semibold text-white">For partners</h3>
-          <ul className="mt-4 space-y-2 text-sm text-[oklch(0.8_0.02_75)]">
-            <li><Link className="hover:text-white" href="/signup">Open a restaurant account</Link></li>
-            <li><Link className="hover:text-white" href="/dashboard/vendor/subscription">Premium plan</Link></li>
-            <li><Link className="hover:text-white" href="/signin">Sign in</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <h3 className="font-heading text-lg font-semibold text-white">Contact</h3>
-          <ul className="mt-4 space-y-3 text-sm text-[oklch(0.8_0.02_75)]">
-            <li className="flex gap-2"><MapPin className="size-4 shrink-0 text-primary" /> House 12, Road 5, Dhanmondi, Dhaka 1205</li>
-            <li className="flex gap-2"><Phone className="size-4 shrink-0 text-primary" /> +880 1828-660354</li>
-            <li className="flex gap-2"><Mail className="size-4 shrink-0 text-primary" /> mffoisal8@gmail.com</li>
+          <h3 className="text-sm font-semibold">Contact</h3>
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <li className="flex gap-2"><MapPin className="size-4 shrink-0 text-primary" /> 24 Mulberry Street, New York, NY</li>
+            <li className="flex gap-2"><Phone className="size-4 shrink-0 text-primary" /> +1 (555) 014-2290</li>
+            <li className="flex gap-2"><Mail className="size-4 shrink-0 text-primary" /> hello@pizzahub.demo</li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <p className="container-x py-5 text-center text-xs text-[oklch(0.72_0.02_70)]">
-          © {new Date().getFullYear()} PizzaHub. All rights reserved.
-        </p>
+      <div className="border-t">
+        <div className="container-x flex flex-col items-center justify-between gap-2 py-5 text-xs text-muted-foreground sm:flex-row">
+          <p>© {new Date().getFullYear()} PizzaHub. All rights reserved.</p>
+          <p>Fresh from local ovens</p>
+        </div>
       </div>
     </footer>
   );
