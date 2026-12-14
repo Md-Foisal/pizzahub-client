@@ -130,18 +130,19 @@ export default function DoorIntro() {
   const [phase, setPhase] = useState<Phase | null>(null);
   const pushRef = useRef<HTMLButtonElement>(null);
 
-  // decide on mount only, so the server never renders the overlay
+  // decide on mount only, so the server never renders the overlay.
+  // sessionStorage so the door shows once per visit (new tab / window), not on every page
   useEffect(() => {
     if (pathname !== "/") return;
     let seen = true;
     try {
-      seen = localStorage.getItem(KEY) === "1";
+      seen = sessionStorage.getItem(KEY) === "1";
     } catch {
       // private mode or blocked storage, just skip the intro
     }
     if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => {
-      localStorage.setItem(KEY, "1");
+      sessionStorage.setItem(KEY, "1");
       setPhase("closed");
     }, 0);
     return () => clearTimeout(t);
