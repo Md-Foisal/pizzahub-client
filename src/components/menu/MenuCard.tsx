@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { initials, money } from "@/lib/format";
+import { cn } from "@/lib/utils";
 import type { MenuItem } from "@/lib/types";
 import FavoriteButton from "./FavoriteButton";
 
@@ -20,8 +21,16 @@ export default function MenuCard({ item }: { item: MenuItem }) {
             alt={item.itemName}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className={cn(
+              "object-cover transition-transform duration-500 group-hover:scale-105",
+              item.soldOut && "opacity-80 grayscale-[60%]",
+            )}
           />
+        )}
+        {item.soldOut && (
+          <span className="absolute bottom-3 left-3 rounded-full bg-stone-900/85 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
+            Sold out today
+          </span>
         )}
         <Badge className="absolute left-3 top-3 bg-background/90 text-foreground hover:bg-background/90">{item.category}</Badge>
         {item.vendor?.isPremium && (
