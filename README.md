@@ -27,6 +27,11 @@ This repo is the Next.js frontend. The API lives in a separate repo.
 - Profile settings for name, photo and restaurant name. Role and plan can't be changed from there
 - Private routes are protected, and you can't open another role's dashboard by typing the URL
 - Dark / light mode, toast messages everywhere (no `alert()`), custom 404 page
+- Favorites: customers tap the heart on any pizza and find it later in their dashboard
+- Reviews and ratings: customers can rate an item once their order is accepted, vendors can reply
+- Restaurants page (`/vendors`) and a public page for every shop with a share button
+- For shop owners: sales report (7 / 30 / 90 days, charts, CSV download), live badge for new orders, coupon codes, "sold out today" switch
+- Order again: one click from an old order opens the order form with the address already filled
 - Fully responsive
 
 Optional features done: **dark/light toggle** and **order status timeline**.
