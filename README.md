@@ -1,5 +1,7 @@
 # PizzaHub (client)
 
+**Watch the demo:** https://youtu.be/IIGjy7fSJ-s
+
 PizzaHub is a pizza ordering and delivery platform. Customers find local pizza shops, browse their menus and order for the day they want. Restaurants (vendors) publish menu items and handle incoming orders, and an admin keeps an eye on users, menu items and payments.
 
 This repo is the Next.js frontend. The API lives in a separate repo.
