@@ -67,7 +67,8 @@ export default function ThemeToggle({ className }: { className?: string }) {
       title={on ? "Blow out the candle" : "Light the candle"}
       className={cn(
         box,
-        "bg-black outline-none ring-1 ring-black/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        lit ? "bg-black" : "bg-[#f3ead9]",
+        "outline-none ring-1 ring-black/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
       initial={false}
@@ -91,7 +92,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
         animate={
           lit
             ? { filter: still ? "brightness(1)" : ["brightness(1)", "brightness(1.18)", "brightness(0.94)", "brightness(1.1)", "brightness(1)"] }
-            : { filter: "brightness(0.38) saturate(0.7)" }
+            : { filter: "grayscale(1) invert(1) brightness(1.02) sepia(0.25)" }
         }
         transition={
           lit
@@ -104,7 +105,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       <motion.span
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 22% 34% at 50% 34%,#000 55%,#000c 75%,transparent 100%)" }}
+        style={{ background: "radial-gradient(ellipse 22% 34% at 50% 34%,#f3ead9 55%,#f3ead9cc 75%,transparent 100%)" }}
         initial={false}
         animate={{ opacity: lit ? 0 : 1 }}
         transition={{ delay: lit ? (anim ? 0.32 : 0) : anim ? 0.18 : 0, duration: lit ? 0.4 : 0.3 }}
