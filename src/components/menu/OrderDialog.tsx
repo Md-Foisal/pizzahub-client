@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Loader2, Lock } from "lucide-react";
+import { CreditCard, Loader2, Lock, TicketPercent, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -11,16 +11,58 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { api, errorMessage } from "@/lib/api";
 import { money, shortDate, todayInput } from "@/lib/format";
-import type { MenuItem, Order } from "@/lib/types";
+import type { CouponCheck, MenuItem, Order } from "@/lib/types";
 import { orderSchema } from "@/lib/validation";
 
 // step 1 is the order form, step 2 is a demo checkout (no real card is charged)
-export default function OrderDialog({ item, open, onOpenChange }: { item: MenuItem; open: boolean; onOpenChange: (v: boolean) => void }) {
+interface Props {
+  item: MenuItem;
+  open: boolean;
+  onOpenChange: (v: boolean) => void;
+  // "order again" fills these from a past order, the date stays empty
+  initial?: { deliveryAddress?: string; message?: string };
+}
+
+export default function OrderDialog({ item, open, onOpenChange, initial }: Props) {
   const router = useRouter();
   const [step, setStep] = useState<1 | 2>(1);
-  const [form, setForm] = useState({ deliveryDate: "", deliveryAddress: "", message: "" });
+  const [form, setForm] = useState({
+    deliveryDate: "",
+    deliveryAddress: initial?.deliveryAddress ?? "",
+    message: initial?.message ?? "",
+  });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
+  const [code, setCode] = useState("");
+  const [coupon, setCoupon] = useState<CouponCheck | null>(null);
+  const [couponError, setCouponError] = useState("");
+  const [checking, setChecking] = useState(false);
+
+  const total = coupon ? coupon.total : item.price;
+
+  // only a preview, the server checks the code again when the order is placed
+  async function applyCoupon() {
+    const value = code.trim().toUpperCase();
+    if (!value) return setCouponError("Enter a coupon code");
+    setChecking(true);
+    setCouponError("");
+    try {
+      const d = await api<CouponCheck>("/api/coupons/check", { method: "POST", auth: true, body: { itemId: item._id, code: value } });
+      setCoupon(d);
+    } catch (e) {
+      setCoupon(null);
+      setCouponError(errorMessage(e));
+      toast.error(errorMessage(e));
+    } finally {
+      setChecking(false);
+    }
+  }
+
+  function removeCoupon() {
+    setCoupon(null);
+    setCode("");
+    setCouponError("");
+  }
 
   function next(e: React.FormEvent) {
     e.preventDefault();
@@ -39,13 +81,16 @@ export default function OrderDialog({ item, open, onOpenChange }: { item: MenuIt
       await api<{ order: Order }>("/api/orders", {
         method: "POST",
         auth: true,
-        body: { itemId: item._id, ...form, message: form.message.trim() },
+        body: { itemId: item._id, ...form, message: form.message.trim(), ...(coupon ? { couponCode: coupon.code } : {}) },
       });
       toast.success("Order placed! The shop will confirm it soon.");
       onOpenChange(false);
       router.push("/dashboard/customer/orders");
     } catch (e) {
-      toast.error(errorMessage(e));
+      const msg = errorMessage(e);
+      toast.error(msg);
+      // the coupon got paused or expired meanwhile, drop it so they can retry
+      if (/coupon/i.test(msg)) removeCoupon();
       setStep(1);
     } finally {
       setBusy(false);
@@ -82,6 +127,47 @@ export default function OrderDialog({ item, open, onOpenChange }: { item: MenuIt
                 <Label htmlFor="message">Message / Special Instructions <span className="text-muted-foreground">(optional)</span></Label>
                 <Textarea id="message" rows={3} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="Extra cheese, no onion, ring the bell twice..." />
               </div>
+              <div className="space-y-2">
+                <Label htmlFor="coupon">Have a coupon?</Label>
+                {coupon ? (
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-green-600/30 bg-green-50 px-3 py-2 text-sm dark:bg-green-500/10">
+                    <span className="flex items-center gap-2">
+                      <TicketPercent className="size-4 text-green-700 dark:text-green-400" />
+                      <span className="font-mono font-semibold">{coupon.code}</span>
+                      <span className="text-muted-foreground">
+                        {coupon.percent}% off · -{money(coupon.discount)} · now {money(coupon.total)}
+                      </span>
+                    </span>
+                    <Button type="button" variant="ghost" size="icon" className="size-7" onClick={removeCoupon} aria-label="Remove coupon">
+                      <X className="size-4" />
+                    </Button>
+                  </div>
+                ) : (
+                  <div className="flex gap-2">
+                    <Input
+                      id="coupon"
+                      value={code}
+                      maxLength={16}
+                      onChange={(e) => {
+                        setCode(e.target.value.toUpperCase());
+                        setCouponError("");
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Enter") {
+                          e.preventDefault();
+                          applyCoupon();
+                        }
+                      }}
+                      placeholder="Coupon code"
+                      className="h-11 font-mono uppercase"
+                    />
+                    <Button type="button" variant="outline" className="h-11 rounded-full px-5" onClick={applyCoupon} disabled={checking}>
+                      {checking && <Loader2 className="size-4 animate-spin" />} Apply
+                    </Button>
+                  </div>
+                )}
+                {couponError && <p className="text-sm text-destructive">{couponError}</p>}
+              </div>
               <Button type="submit" className="h-11 w-full rounded-full">Continue to payment</Button>
             </form>
           </>
@@ -94,7 +180,13 @@ export default function OrderDialog({ item, open, onOpenChange }: { item: MenuIt
             <div className="space-y-3 rounded-2xl border bg-muted/50 p-4 text-sm">
               <div className="flex justify-between"><span className="text-muted-foreground">Item</span><span className="font-medium">{item.itemName}</span></div>
               <div className="flex justify-between"><span className="text-muted-foreground">Delivery</span><span className="font-medium">{shortDate(form.deliveryDate)}</span></div>
-              <div className="flex justify-between border-t pt-3 text-base"><span>Total</span><span className="font-semibold text-primary">{money(item.price)}</span></div>
+              {coupon && (
+                <>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Price</span><span className="font-medium">{money(item.price)}</span></div>
+                  <div className="flex justify-between text-green-700 dark:text-green-400"><span>Coupon {coupon.code} ({coupon.percent}%)</span><span className="font-medium">-{money(coupon.discount)}</span></div>
+                </>
+              )}
+              <div className="flex justify-between border-t pt-3 text-base"><span>Total</span><span className="font-semibold text-primary">{money(total)}</span></div>
             </div>
             <div className="flex items-center gap-3 rounded-2xl border p-4">
               <CreditCard className="size-5 text-primary" />
@@ -106,7 +198,7 @@ export default function OrderDialog({ item, open, onOpenChange }: { item: MenuIt
             <div className="flex gap-3">
               <Button variant="outline" className="flex-1 rounded-full" onClick={() => setStep(1)} disabled={busy}>Back</Button>
               <Button className="flex-1 rounded-full" onClick={pay} disabled={busy}>
-                {busy ? <Loader2 className="size-4 animate-spin" /> : <Lock className="size-4" />} Pay {money(item.price)}
+                {busy ? <Loader2 className="size-4 animate-spin" /> : <Lock className="size-4" />} Pay {money(total)}
               </Button>
             </div>
           </>
