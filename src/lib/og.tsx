@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
+import { SITE_URL } from "./site";
 
 // the picture people see when a pizza or a shop is shared.
 // same awning, colors and fonts as the site
@@ -30,7 +31,12 @@ async function loadPhoto(url: string, width: number, height: number) {
     // the url was typed into the api by a vendor, so our server only opens the hosts we use for photos
     const { protocol, hostname } = new URL(url);
     if (protocol !== "https:" || !PHOTO_HOSTS.includes(hostname)) return null;
-    const res = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(8000) });
+    // through our own image optimizer, same as the menu. imgbb leaves requests from vercel functions hanging
+    const res = await fetch(`${SITE_URL}/_next/image?url=${encodeURIComponent(url)}&w=1080&q=75`, {
+      headers: { accept: "image/jpeg" },
+      next: { revalidate: 86400 },
+      signal: AbortSignal.timeout(8000),
+    });
     if (!res.ok) return null;
     const photo = await sharp(Buffer.from(await res.arrayBuffer()))
       .rotate()
