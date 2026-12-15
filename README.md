@@ -11,7 +11,7 @@ This repo is the Next.js frontend. The API lives in a separate repo.
 ## Features
 
 - Home page: a little shop door intro on the first visit, hero search (where + what), a pizza you can click slice by slice to open each category, featured items, categories, why choose us, how it works, vendor plans and reviews
-- Dark / light mode with a candle toggle (blow it out for dark mode)
+- Dark / light mode with a candle toggle (light it for dark mode, blow it out for light mode)
 - Three roles: **customer**, **vendor** and **admin**, each with its own dashboard (sidebar, stat cards and charts)
 - Sign up with email/password or Google. You pick vendor or customer when you sign up. Admins can't be created from sign up
 - Password rules: at least 6 characters, one uppercase and one lowercase letter
@@ -48,7 +48,7 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 - **Share shop link** - one click copies the shop page link, easy to post on Facebook or WhatsApp.
 
 **Look and feel**
-- A small shop door that opens on the first visit, a candle that you blow out for dark mode, and a pizza on the home page where every slice opens a category.
+- A small shop door that opens on the first visit, a candle that you light for dark mode, and a pizza on the home page where every slice opens a category.
 
 Optional features done: **dark/light toggle**, **order status timeline**, **favorites / wishlist** and **reviews and ratings**.
 
