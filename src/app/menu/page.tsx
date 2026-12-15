@@ -3,7 +3,12 @@ import { Suspense } from "react";
 import MenuBrowser from "@/components/menu/MenuBrowser";
 import { MenuCardSkeleton } from "@/components/menu/MenuCard";
 
-export const metadata: Metadata = { title: "Browse Menu" };
+export const metadata: Metadata = {
+  title: "Browse Menu",
+  description: "Search pizzas, sides and drinks from local shops. Filter by category or area and sort by price.",
+  // filters live in the url, they're all the same page for search engines
+  alternates: { canonical: "/menu" },
+};
 
 function Fallback() {
   return (

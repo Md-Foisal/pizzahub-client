@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import DoorIntro from "@/components/layout/DoorIntro";
 import Providers from "@/components/layout/Providers";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const body = Funnel_Sans({ variable: "--font-body", subsets: ["latin"] });
@@ -11,11 +12,14 @@ const body = Funnel_Sans({ variable: "--font-body", subsets: ["latin"] });
 const display = Funnel_Display({ variable: "--font-serif-display", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "PizzaHub | Hot pizza from local shops",
     template: "%s | PizzaHub",
   },
   description: "Find local pizza shops, browse their menus and order for the day you want.",
+  openGraph: { type: "website", siteName: "PizzaHub", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

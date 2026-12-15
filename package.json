@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test test/validation.test.ts",
+    "test:site": "NEXT_PUBLIC_APP_URL=http://127.0.0.1:3099 NEXT_PUBLIC_API_URL=http://127.0.0.1:5099 next build && tsx --test test/site.test.ts"
   },
   "dependencies": {
     "@better-auth/mongo-adapter": "^1.7.30",
@@ -25,6 +28,7 @@
     "react-dom": "19.3.0",
     "recharts": "^3.8.0",
     "shadcn": "^4.24.1",
+    "sharp": "^0.35.6",
     "sonner": "^2.0.8",
     "tw-animate-css": "^1.4.0",
     "zod": "^4.6.7"
@@ -37,6 +41,7 @@
     "eslint": "^9",
     "eslint-config-next": "^16.5.1",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   }
 }
