@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 
 const KEY = "ph-door-seen";
 const RED = "#C8371F";
@@ -10,9 +11,10 @@ const CREAM = "#F7EEDC";
 const JAMB = "#2A0D07";
 const EASE = [0.7, 0, 0.25, 1] as const;
 
-const pic = (id: string, w: number) => `https://images.unsplash.com/${id}?w=${w}&q=80`;
-const WOOD = pic("photo-1542966336-22953b5f7404", 1200);
-const ROOM = pic("photo-1517248135467-4c7edcad34c4", 1400);
+// unsplash photos, saved small in /public. the originals were 600kb together and slowed down the first load
+const WOOD = "/door-wood.avif";
+// blurred behind the glass anyway, so this one can be tiny
+const ROOM = "/door-room.avif";
 
 // brushed brass, reused for handles, plates and the kick plate
 const BRASS_NAIL = "radial-gradient(circle at 35% 30%,#FFF1BF,#C9A24B 45%,#5E4318)";
@@ -129,6 +131,12 @@ export default function DoorIntro() {
   const pathname = usePathname();
   const [phase, setPhase] = useState<Phase | null>(null);
   const pushRef = useRef<HTMLButtonElement>(null);
+
+  // ask for the door photos with the html, so the wood is there when the door shows up
+  if (pathname === "/") {
+    preload(WOOD, { as: "image", fetchPriority: "high" });
+    preload(ROOM, { as: "image", fetchPriority: "high" });
+  }
 
   // decide on mount only, so the server never renders the overlay.
   // sessionStorage so the door shows once per visit (new tab / window), not on every page

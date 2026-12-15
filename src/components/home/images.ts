@@ -13,4 +13,9 @@ export const categoryImages: Record<string, string> = {
   "Beverages & Desserts": u("1579751626657-72bc17010498", 600),
 };
 
+// the slices are small, so a lighter version of the same photos is enough there
+export const sliceImages = Object.fromEntries(
+  Object.entries(categoryImages).map(([name, url]) => [name, url.replace("w=600&q=75", "w=480&q=50")]),
+);
+
 export const kitchenImage = u("1555072956-7758afb20e8f", 900);

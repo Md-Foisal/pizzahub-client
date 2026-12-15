@@ -2,10 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CATEGORIES } from "@/lib/types";
 import { cn } from "@/lib/utils";
-import { categoryImages } from "./images";
+import { sliceImages } from "./images";
 
 const R = 100;
 const POP = 12;
@@ -34,13 +34,22 @@ export default function SlicePicker({ counts }: { counts: Record<string, number>
   const [active, setActive] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
   const [focused, setFocused] = useState<number | null>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  const box = useRef<HTMLDivElement>(null);
 
-  // slowly walk around the pizza while nobody is touching it
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!box.current) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+
+  // slowly walk around the pizza while nobody is touching it, and rest once it is scrolled away
+  useEffect(() => {
+    if (paused || !onScreen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setInterval(() => setActive((a) => (a === null ? 0 : (a + 1) % wedges.length)), 2200);
     return () => clearInterval(t);
-  }, [paused]);
+  }, [paused, onScreen]);
 
   const current = active === null ? null : wedges[active];
   const count = current && counts ? counts[current.name] ?? 0 : null;
@@ -48,6 +57,7 @@ export default function SlicePicker({ counts }: { counts: Record<string, number>
   return (
     <div className="relative mx-auto w-full max-w-[min(100%,30rem)] pb-10">
       <div
+        ref={box}
         className="relative aspect-square w-full"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
@@ -91,7 +101,7 @@ export default function SlicePicker({ counts }: { counts: Record<string, number>
                 }}
               >
                 <image
-                  href={categoryImages[w.name]}
+                  href={sliceImages[w.name]}
                   x={w.ix}
                   y={w.iy}
                   width={IMG}
