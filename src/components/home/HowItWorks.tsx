@@ -13,13 +13,13 @@ export default function HowItWorks() {
       <SectionHeading center eyebrow="How it works" title="How PizzaHub Works" text="Three steps, that's it." />
       <ol className="mt-10 grid gap-5 md:grid-cols-3">
         {steps.map(({ title, text }, i) => (
-          <Reveal key={title} delay={i * 0.08} className="h-full">
-            <li className="h-full list-none rounded-3xl border bg-card p-7 transition-transform duration-300 hover:-translate-y-1">
+          <Reveal key={title} as="li" delay={i * 0.08} className="h-full list-none">
+            <div className="h-full rounded-3xl border bg-card p-7 transition-transform duration-300 hover:-translate-y-1">
               {/* dark number square, flips to light in dark mode */}
               <span className="grid size-11 place-items-center rounded-2xl bg-foreground font-heading text-lg font-bold text-background">{i + 1}</span>
               <h3 className="mt-5 font-heading text-xl font-semibold">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{text}</p>
-            </li>
+            </div>
           </Reveal>
         ))}
       </ol>

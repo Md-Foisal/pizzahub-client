@@ -136,6 +136,10 @@
 
 @layer components {
   /* one heading style everywhere */
+  /* a touch darker than the primary red so small text stays readable on cream */
+  .eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.18em] text-[oklch(0.54_0.19_30)] dark:text-primary;
+  }
   .section-title {
     @apply font-heading text-3xl font-semibold tracking-tight md:text-4xl;
   }

@@ -35,7 +35,7 @@ export default function Testimonials() {
         {reviews.map((r, i) => (
           <Reveal key={r.name} delay={i * 0.08} className="h-full">
             <figure className="flex h-full flex-col rounded-3xl border bg-card p-7">
-              <div className="flex gap-0.5 text-amber-400" aria-label="5 out of 5 stars">
+              <div className="flex gap-0.5 text-amber-400" role="img" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map((_, s) => <Star key={s} className="size-4 fill-current" />)}
               </div>
               <blockquote className="mt-4 flex-1 leading-relaxed">&ldquo;{r.text}&rdquo;</blockquote>

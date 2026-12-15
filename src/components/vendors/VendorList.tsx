@@ -36,7 +36,7 @@ export default function VendorList() {
   return (
     <div className="container-x py-10 md:py-14">
       <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Restaurants</p>
+        <p className="eyebrow">Restaurants</p>
         <h1 className="section-title mt-2">The kitchens behind the pies</h1>
         <p className="section-sub">Every local shop on PizzaHub. Open one to see its full menu.</p>
       </div>
@@ -54,6 +54,7 @@ export default function VendorList() {
         </div>
       </div>
 
+      <h2 className="sr-only">All restaurants</h2>
       <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">
         {loading ? "Finding restaurants..." : shops ? `${shown.length} restaurant${shown.length === 1 ? "" : "s"}` : ""}
       </p>

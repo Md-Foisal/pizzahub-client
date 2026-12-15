@@ -90,7 +90,7 @@ export default function MenuBrowser() {
   return (
     <div className="container-x py-10 md:py-14">
       <div className="max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Browse menu</p>
+        <p className="eyebrow">Browse menu</p>
         <h1 className="section-title mt-2">Every pie in town, one page</h1>
         <p className="section-sub">Search what you feel like, then narrow it down by category or area.</p>
       </div>
@@ -158,6 +158,7 @@ export default function MenuBrowser() {
         ))}
       </div>
 
+      <h2 className="sr-only">Menu items</h2>
       <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">
         {loading ? "Looking for pies..." : data ? `${data.total} item${data.total === 1 ? "" : "s"} found` : ""}
       </p>
