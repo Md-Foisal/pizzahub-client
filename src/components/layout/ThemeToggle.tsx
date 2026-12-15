@@ -18,8 +18,9 @@ type Anim = "blow" | "light" | null;
 
 const box = "relative inline-flex size-11 shrink-0 items-center justify-center overflow-hidden rounded-full";
 
-const CANDLE = "https://images.unsplash.com/photo-1737999320090-ed51a9c00ab5?w=160&q=80";
-const SMOKE = "https://images.unsplash.com/photo-1547070450-0b4b09d1b32a?w=96&q=80";
+const CANDLE = "https://images.unsplash.com/photo-1737999320090-ed51a9c00ab5?auto=format&w=160&q=80";
+// the same candle cut out of that photo, flame removed. same crop, so it sits in the same spot
+const CANDLE_OUT = "/candle-out.webp";
 
 // real candle: you light it at night (dark mode) and blow it out for the day (light mode)
 export default function ThemeToggle({ className }: { className?: string }) {
@@ -68,7 +69,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       className={cn(
         box,
         lit ? "bg-black" : "bg-[#f3ead9]",
-        "outline-none ring-1 ring-black/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        "transition-colors duration-300 outline-none ring-1 ring-black/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,
       )}
       initial={false}
@@ -89,44 +90,41 @@ export default function ThemeToggle({ className }: { className?: string }) {
         className="pointer-events-none absolute max-w-none select-none"
         style={{ width: "160%", left: "-5%", top: "-11%" }}
         initial={false}
-        animate={
-          lit
-            ? { filter: still ? "brightness(1)" : ["brightness(1)", "brightness(1.18)", "brightness(0.94)", "brightness(1.1)", "brightness(1)"] }
-            : { filter: "grayscale(1) invert(1) brightness(1.02) sepia(0.25)" }
-        }
-        transition={
-          lit
-            ? { delay: anim ? 0.3 : 0, duration: 1.8, repeat: still ? 0 : Infinity, ease: "easeInOut" }
-            : { delay: anim ? 0.15 : 0, duration: 0.4 }
-        }
+        animate={{
+          opacity: lit ? 1 : 0,
+          filter: lit && !still ? ["brightness(1)", "brightness(1.18)", "brightness(0.94)", "brightness(1.1)", "brightness(1)"] : "brightness(1)",
+        }}
+        transition={{
+          opacity: { delay: anim === "light" ? 0.3 : 0, duration: 0.3 },
+          filter: lit ? { delay: anim ? 0.3 : 0, duration: 1.8, repeat: still ? 0 : Infinity, ease: "easeInOut" } : { duration: 0.2 },
+        }}
       />
 
-      {/* covers the flame when it is out, leaving the wick */}
+      {/* daytime: the same candle, not burning, with a thread of smoke */}
       <motion.span
         aria-hidden
         className="pointer-events-none absolute inset-0"
-        style={{ background: "radial-gradient(ellipse 22% 34% at 50% 34%,#f3ead9 55%,#f3ead9cc 75%,transparent 100%)" }}
         initial={false}
         animate={{ opacity: lit ? 0 : 1 }}
-        transition={{ delay: lit ? (anim ? 0.32 : 0) : anim ? 0.18 : 0, duration: lit ? 0.4 : 0.3 }}
-      />
-
-      {/* faint smoke left over in light mode, a full plume right after blowing out */}
-      <motion.img
-        key={anim === "blow" ? `smoke-${run}` : "smoke"}
-        src={SMOKE}
-        alt=""
-        draggable={false}
-        className="pointer-events-none absolute max-w-none select-none"
-        style={{ width: "70%", left: "17%", bottom: "50%", mixBlendMode: "screen" }}
-        initial={anim === "blow" ? { opacity: 0, y: "20%" } : false}
-        animate={
-          anim === "blow"
-            ? { opacity: [0, 0.95, 0.4], y: ["20%", "-5%", "-25%"] }
-            : { opacity: lit ? 0 : 0.55, y: "0%" }
-        }
-        transition={anim === "blow" ? { duration: 0.8, delay: 0.3, ease: "easeOut" } : { duration: 0.3 }}
-      />
+        transition={{ delay: anim === "light" ? 0.3 : 0, duration: 0.3 }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={CANDLE_OUT} alt="" draggable={false} className="absolute inset-0 size-full max-w-none select-none" />
+        <svg viewBox="0 0 40 40" className="absolute inset-0 size-full">
+          <motion.path
+            key={run}
+            d="M21.6 17 C18.8 14 24.4 12 21.6 9 C20 7.1 22.2 5.6 21.6 3.8"
+            fill="none"
+            stroke="#8A7B6C"
+            strokeWidth="1"
+            style={{ filter: "blur(0.4px)" }}
+            strokeLinecap="round"
+            initial={anim === "blow" ? { pathLength: 0, opacity: 0 } : false}
+            animate={{ pathLength: 1, opacity: anim === "blow" ? [0, 0.9, 0.55] : 0.55 }}
+            transition={{ duration: 0.75, delay: anim === "blow" ? 0.25 : 0, ease: "easeOut" }}
+          />
+        </svg>
+      </motion.span>
 
       <svg viewBox="0 0 40 40" className="pointer-events-none absolute inset-0 size-full overflow-visible" aria-hidden>
         {anim === "blow" && (
@@ -137,7 +135,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
                 key={y}
                 d={`M-2 ${y} q5 -3 10 0 t8 0`}
                 fill="none"
-                stroke="#e0f2fe"
+                stroke="#7C93A6"
                 strokeOpacity="0.85"
                 strokeWidth="1.2"
                 strokeLinecap="round"
