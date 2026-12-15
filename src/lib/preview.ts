@@ -31,6 +31,10 @@ export async function getItemPreview(id: string) {
   return (await read<{ item: MenuItem }>(`/api/menu/${id}`))?.item ?? null;
 }
 
+export async function getMenuPreviews() {
+  return (await read<{ items: MenuItem[] }>("/api/menu?limit=50"))?.items ?? [];
+}
+
 export async function getShopPreview(id: string) {
   if (!isId(id)) return null;
   return read<{ vendor: ShopPreview; items: MenuItem[] }>(`/api/vendors/${id}`);

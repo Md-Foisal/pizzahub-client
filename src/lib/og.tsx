@@ -25,28 +25,41 @@ const slice = `data:image/svg+xml;base64,${Buffer.from(
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M16 3 L29 27 Q16 31 3 27 Z" fill="#f4c95d"/><path d="M3 27 Q16 31 29 27 L27.4 24 Q16 27.5 4.6 24 Z" fill="#b5703a"/><circle cx="15" cy="13" r="2.2" fill="${RED}"/><circle cx="11" cy="20" r="2.4" fill="${RED}"/><circle cx="19.5" cy="19.5" r="2.1" fill="${RED}"/><circle cx="17" cy="24" r="1.1" fill="#4d8c57"/></svg>`,
 ).toString("base64")}`;
 
+// imgbb can take anything from 1 to 15 seconds to answer vercel, or not answer at all.
+// so ask it directly and through our own image optimizer, and take whichever comes first.
+// a photo that worked is kept for a month, so redrawing a preview doesn't depend on imgbb again
+async function fetchPhoto(url: string) {
+  const sources = [url, `${SITE_URL}/_next/image?url=${encodeURIComponent(url)}&w=1080&q=75`];
+  return Promise.any(
+    sources.map(async (source) => {
+      const res = await fetch(source, {
+        headers: { accept: "image/jpeg" },
+        next: { revalidate: 60 * 60 * 24 * 30 },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!res.ok) throw new Error(`photo answered ${res.status}`);
+      return Buffer.from(await res.arrayBuffer());
+    }),
+  );
+}
+
 // vendors can upload webp or avif, the image renderer only knows png and jpeg. so every photo goes through sharp
 async function loadPhoto(url: string, width: number, height: number) {
-  try {
-    // the url was typed into the api by a vendor, so our server only opens the hosts we use for photos
-    const { protocol, hostname } = new URL(url);
-    if (protocol !== "https:" || !PHOTO_HOSTS.includes(hostname)) return null;
-    // through our own image optimizer, same as the menu. imgbb leaves requests from vercel functions hanging
-    const res = await fetch(`${SITE_URL}/_next/image?url=${encodeURIComponent(url)}&w=1080&q=75`, {
-      headers: { accept: "image/jpeg" },
-      next: { revalidate: 86400 },
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!res.ok) return null;
-    const photo = await sharp(Buffer.from(await res.arrayBuffer()))
-      .rotate()
-      .resize(width, height, { fit: "cover" })
-      .jpeg({ quality: 85 })
-      .toBuffer();
-    return `data:image/jpeg;base64,${photo.toString("base64")}`;
-  } catch {
-    return null;
+  // the url was typed into the api by a vendor, so our server only opens the hosts we use for photos
+  const { protocol, hostname } = new URL(url);
+  if (protocol !== "https:" || !PHOTO_HOSTS.includes(hostname)) return null;
+
+  // nobody is waiting during the build, so it can afford a few tries
+  const tries = process.env.NEXT_PHASE === "phase-production-build" ? 4 : 1;
+  for (let i = 0; i < tries; i++) {
+    try {
+      const photo = await sharp(await fetchPhoto(url)).rotate().resize(width, height, { fit: "cover" }).jpeg({ quality: 85 }).toBuffer();
+      return `data:image/jpeg;base64,${photo.toString("base64")}`;
+    } catch {
+      // try again, or fall back to the drawn slice
+    }
   }
+  return null;
 }
 
 interface Card {
@@ -123,8 +136,5 @@ export async function previewImage({ eyebrow, title, text, badges = [], photos =
 
   // a png with a photo in it is around 1 MB and whatsapp skips big ones, jpeg is about a tenth of that
   const jpeg = await sharp(Buffer.from(await png.arrayBuffer())).jpeg({ quality: 84 }).toBuffer();
-  return new Response(new Uint8Array(jpeg), {
-    // prices and names can change, so not cached forever
-    headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=3600, s-maxage=3600" },
-  });
+  return new Response(new Uint8Array(jpeg), { headers: { "content-type": "image/jpeg" } });
 }

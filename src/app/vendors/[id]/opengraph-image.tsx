@@ -1,9 +1,15 @@
 import { ogSize, previewImage } from "@/lib/og";
-import { areas, getShopPreview } from "@/lib/preview";
+import { areas, getShopPreview, getShops } from "@/lib/preview";
 
 export const alt = "Pizza shop on PizzaHub";
 export const size = ogSize;
 export const contentType = "image/jpeg";
+
+// drawn during the build, so whatsapp and facebook get it right away. prices and names refresh every few minutes,
+// something new gets its picture the first time it's shared
+export async function generateStaticParams() {
+  return (await getShops()).map((shop) => ({ id: shop._id }));
+}
 
 export default async function Image({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
