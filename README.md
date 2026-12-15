@@ -8,6 +8,39 @@ This repo is the Next.js frontend. The API lives in a separate repo.
 - Client repo: https://github.com/Md-Foisal/pizzahub-client
 - Server repo: https://github.com/Md-Foisal/pizzahub-server
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Shop door intro](docs/door.webp) The door you push open on the first visit | ![Home page](docs/home.webp) Home, every slice opens a category |
+| ![Home page in dark mode](docs/home-dark.webp) Dark mode, with the candle lit | ![Browse menu](docs/menu.webp) Browse menu with search and filters |
+| ![Order timeline](docs/order-timeline.webp) A customer following an order | ![Sales report](docs/vendor-report.webp) Sales report for shop owners |
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  browser([Browser])
+  subgraph here["this repo"]
+    next["Next.js app<br/>pages + Better Auth"]
+  end
+  subgraph there["server repo"]
+    api["Express API<br/>roles, orders, coupons"]
+  end
+  db[(MongoDB)]
+  stripe[Stripe]
+
+  browser -- "pages, sign in, get a JWT" --> next
+  browser -- "data, with the JWT" --> api
+  next -- "users, sessions, keys" --> db
+  api -- "checks the JWT with its public keys" --> next
+  api -- "menu, orders, transactions" --> db
+  browser -- "pays for Premium" --> stripe
+  stripe -- "webhook" --> api
+```
+
+The browser talks to both apps directly. The Next.js app signs you in and hands out a short lived token, the Express API checks it and does the rest.
+
 ## Features
 
 - Home page: a little shop door intro on the first visit, hero search (where + what), a pizza you can click slice by slice to open each category, featured items, categories, why choose us, how it works, vendor plans and reviews
@@ -28,6 +61,8 @@ This repo is the Next.js frontend. The API lives in a separate repo.
 - Private routes are protected, and you can't open another role's dashboard by typing the URL
 - Dark / light mode, toast messages everywhere (no `alert()`), custom 404 page
 - Fully responsive
+- Shared links look good: every pizza and every shop gets its own preview picture with the photo, name and price. Item pages need a login, so the sign in page a guest lands on carries the preview for that pizza
+- `sitemap.xml` with all the shops, and `robots.txt`
 
 ## Extra features (beyond the assignment) and why I added them
 
@@ -80,6 +115,17 @@ npm run dev
 
 Open http://localhost:3000.
 
+## Tests
+
+```bash
+npm run lint
+npm run typecheck
+npm test            # form rules and small helpers
+npm run test:site   # builds the site and opens the real pages against a fake api
+```
+
+`test:site` checks that private pages send guests to sign in, and that the link previews, sitemap and robots are right. Neither needs a database or keys. GitHub Actions runs all four on every push. The order, coupon and role rules are tested in the server repo, because that's where they live.
+
 ## Environment variables
 
 ```
@@ -120,6 +166,6 @@ src/
     dashboard/    shell, sidebar, stat cards, charts, dialogs
     vendor/ customer/ admin/   dashboard pages for each role
   hooks/          useMe (current user from the api)
-  lib/            auth, api helper, types, validation
+  lib/            auth, api helper, types, validation, link preview pictures
   proxy.ts        sends logged out users to /signin
 ```
