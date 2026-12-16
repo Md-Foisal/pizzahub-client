@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, Store } from "lucide-react";
+import { Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import EmptyState from "@/components/shared/EmptyState";
 import { Button } from "@/components/ui/button";
@@ -60,7 +60,7 @@ export default function VendorList() {
 
       {error ? (
         <div className="mt-4">
-          <EmptyState title="Couldn't load restaurants" text={error} icon={Store}>
+          <EmptyState title="Couldn't load restaurants" text={error}>
             <Button
               className="rounded-full"
               onClick={() => {
@@ -81,7 +81,7 @@ export default function VendorList() {
       ) : shown.length === 0 ? (
         <div className="mt-4">
           <EmptyState
-            icon={Store}
+           
             title={text ? "No shop matches that" : "No restaurants yet"}
             text={text ? "Try another name or area." : "Shops show up here once their first item is approved."}
           >

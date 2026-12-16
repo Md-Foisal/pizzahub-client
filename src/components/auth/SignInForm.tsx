@@ -50,7 +50,7 @@ export default function SignInForm() {
     }
     clearToken();
     const user = data?.user as { name?: string; role?: string } | undefined;
-    toast.success(`Welcome back${user?.name ? `, ${user.name.split(" ")[0]}` : ""}!`);
+    toast.success(`Welcome back${user?.name ? `, ${user.name.split(" ")[0]}` : ""}`);
     // only follow a local redirect
     const target = redirect && redirect.startsWith("/") && !redirect.startsWith("//") ? redirect : dashboardPath(user?.role);
     // full page load so the new session cookie is picked up everywhere

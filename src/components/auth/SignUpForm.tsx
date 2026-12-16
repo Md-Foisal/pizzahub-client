@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, ChefHat, Eye, EyeOff, Loader2, ShoppingBag, X } from "lucide-react";
+import { Check, Eye, EyeOff, Loader2, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -18,9 +18,9 @@ import GoogleButton from "./GoogleButton";
 
 type Role = "customer" | "vendor";
 
-const roles: { value: Role; title: string; text: string; icon: typeof ChefHat }[] = [
-  { value: "customer", title: "Customer", text: "I want to order pizza", icon: ShoppingBag },
-  { value: "vendor", title: "Vendor", text: "I run a pizza shop", icon: ChefHat },
+const roles: { value: Role; title: string; text: string }[] = [
+  { value: "customer", title: "Customer", text: "I want to order pizza" },
+  { value: "vendor", title: "Vendor", text: "I run a pizza shop" },
 ];
 
 export default function SignUpForm() {
@@ -69,7 +69,7 @@ export default function SignUpForm() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-2 gap-3" role="radiogroup" aria-label="Account role">
-        {roles.map(({ value, title, text, icon: Icon }) => (
+        {roles.map(({ value, title, text }) => (
           <button
             key={value}
             type="button"
@@ -77,12 +77,11 @@ export default function SignUpForm() {
             aria-checked={role === value}
             onClick={() => setRole(value)}
             className={cn(
-              "rounded-2xl border p-4 text-left transition-colors",
+              "rounded-md border p-4 text-left transition-colors",
               role === value ? "border-primary bg-secondary ring-1 ring-primary" : "bg-card hover:bg-accent",
             )}
           >
-            <Icon className={cn("size-5", role === value ? "text-primary" : "text-muted-foreground")} />
-            <p className="mt-2 font-semibold">{title}</p>
+            <p className="font-semibold">{title}</p>
             <p className="text-xs text-muted-foreground">{text}</p>
           </button>
         ))}

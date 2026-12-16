@@ -1,4 +1,3 @@
-import { MapPin, Pizza } from "lucide-react";
 import Link from "next/link";
 import PremiumMark from "@/components/shared/PremiumMark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -26,7 +25,7 @@ export default function VendorCard({ shop }: { shop: Shop }) {
   const areas = shop.locations.slice(0, 2).join(", ") + (shop.locations.length > 2 ? ` +${shop.locations.length - 2}` : "");
 
   return (
-    <article className="group flex h-full flex-col rounded-3xl border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+    <article className="group flex h-full flex-col rounded-md border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
       <div className="flex items-start gap-4">
         <Avatar className="size-16 shrink-0 border">
           <AvatarImage src={shop.image || undefined} alt={shop.name} className="object-cover" />
@@ -41,14 +40,8 @@ export default function VendorCard({ shop }: { shop: Shop }) {
       <RatingStars value={shop.ratingAvg} count={shop.ratingCount} className="mt-4" />
 
       <div className="mt-3 space-y-2 text-sm text-muted-foreground">
-        <p className="flex items-center gap-1.5">
-          <Pizza className="size-4 shrink-0" />
-          {shop.itemCount} item{shop.itemCount === 1 ? "" : "s"} on the menu
-        </p>
-        <p className="flex items-center gap-1.5">
-          <MapPin className="size-4 shrink-0" />
-          <span className="line-clamp-1">{areas || "Area not set"}</span>
-        </p>
+        <p>{shop.itemCount} item{shop.itemCount === 1 ? "" : "s"} on the menu</p>
+        <p className="line-clamp-1">{areas || "Area not set"}</p>
       </div>
 
       <div className="mt-auto pt-5">
@@ -62,7 +55,7 @@ export default function VendorCard({ shop }: { shop: Shop }) {
 
 export function VendorCardSkeleton() {
   return (
-    <div className="flex h-full flex-col gap-4 rounded-3xl border bg-card p-5">
+    <div className="flex h-full flex-col gap-4 rounded-md border bg-card p-5">
       <div className="flex items-center gap-4">
         <div className="size-16 animate-pulse rounded-full bg-muted" />
         <div className="flex-1 space-y-2">

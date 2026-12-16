@@ -159,7 +159,7 @@ export default function MenuBrowser() {
 
       <h2 className="sr-only">Menu items</h2>
       <p className="mt-6 text-sm text-muted-foreground" aria-live="polite">
-        {loading ? "Looking for pies..." : data ? `${data.total} item${data.total === 1 ? "" : "s"} found` : ""}
+        {loading ? "Loading items" : data ? `${data.total} item${data.total === 1 ? "" : "s"} found` : ""}
       </p>
 
       {error && !loading ? (

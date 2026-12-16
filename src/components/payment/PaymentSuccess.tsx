@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -58,31 +58,28 @@ export default function PaymentSuccess() {
 
   return (
     <div className="container-x flex min-h-[70vh] items-center justify-center py-12">
-      <div className="w-full max-w-lg rounded-3xl border bg-card p-8 text-center shadow-sm">
+      <div className="slip w-full max-w-lg px-8 pb-10 pt-8 text-center">
         {error ? (
           <>
-            <h1 className="font-heading text-3xl font-semibold">Hmm, something&apos;s off</h1>
-            <p className="mt-2 text-muted-foreground">{error}</p>
+            <h1 className="font-heading text-3xl font-semibold">Something went wrong</h1>
+            <p className="mt-2 text-[#2b211b]/75">{error}</p>
           </>
         ) : !info ? (
-          <Loader2 className="mx-auto size-8 animate-spin text-primary" />
+          <Loader2 className="mx-auto size-8 animate-spin text-[#B52D17]" />
         ) : (
           <>
-            <div className="mx-auto grid size-16 place-items-center rounded-full bg-green-600/10 text-green-600">
-              <CheckCircle2 className="size-9" />
-            </div>
-            <h1 className="mt-5 font-heading text-3xl font-semibold">Payment successful</h1>
-            <p className="mt-2 text-muted-foreground">
-              You paid {money(info.amount)} for the <span className="font-semibold capitalize">{info.plan}</span> plan. Thanks for backing PizzaHub!
+            <h1 className="font-heading text-3xl font-semibold">Payment successful</h1>
+            <p className="mt-2 text-[#2b211b]/75">
+              You paid {money(info.amount)} for the <span className="font-semibold capitalize">{info.plan}</span> plan. Thank you.
             </p>
-            <div className="mt-6 flex items-center justify-center gap-2 rounded-2xl bg-secondary/60 p-4 text-sm">
+            <div className="mt-6 flex items-center justify-center gap-2 border-y border-dashed border-[#2b211b]/30 py-4 text-sm">
               {premium ? (
                 <>
                   <PremiumMark /> is active on your shop now
                 </>
               ) : (
                 <>
-                  <Loader2 className="size-4 animate-spin" /> Confirming with Stripe, this takes a few seconds...
+                  <Loader2 className="size-4 animate-spin" /> Confirming with Stripe, this takes a few seconds.
                 </>
               )}
             </div>

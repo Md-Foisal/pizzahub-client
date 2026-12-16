@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, Star } from "lucide-react";
+import { Star } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -199,9 +199,8 @@ export default function Reviews({
 
         {data && data.reviews.length === 0 && (
           <div className="flex flex-col items-center rounded-2xl border border-dashed bg-card/50 px-6 py-10 text-center">
-            <MessageSquare className="size-7 text-primary" />
-            <p className="mt-3 font-semibold">No reviews yet</p>
-            <p className="mt-1 text-sm text-muted-foreground">Be the first to share how this one tasted.</p>
+            <p className="font-semibold">No reviews yet</p>
+            <p className="mt-1 text-sm text-muted-foreground">Nobody has reviewed this one yet.</p>
           </div>
         )}
 

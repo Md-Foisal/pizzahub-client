@@ -1,6 +1,6 @@
 "use client";
 
-import { ChefHat, Loader2, ShoppingBag } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -27,7 +27,7 @@ export default function WelcomeRole() {
     if (!me) return;
     if (me.roleLocked || me.role === "admin") {
       if (sessionStorage.getItem("ph-google")) {
-        toast.success(`Welcome back, ${me.name.split(" ")[0]}!`);
+        toast.success(`Welcome back, ${me.name.split(" ")[0]}`);
         sessionStorage.removeItem("ph-google");
       }
       router.replace(safe(params.get("redirect")) || dashboardPath(me.role));
@@ -66,22 +66,21 @@ export default function WelcomeRole() {
 
   return (
     <div className="container-x flex min-h-[70vh] items-center justify-center py-12">
-      <div className="w-full max-w-lg rounded-3xl border bg-card p-8 shadow-sm">
+      <div className="w-full max-w-lg rounded-md border bg-card p-8 shadow-sm">
         <h1 className="font-heading text-3xl font-semibold">Hi {me.name.split(" ")[0]}, one last thing</h1>
         <p className="mt-2 text-muted-foreground">How will you use PizzaHub? You can&apos;t change this later, so pick the right one.</p>
         <div className="mt-6 grid grid-cols-2 gap-3">
           {[
-            { value: "customer" as const, title: "Customer", text: "Order pizza", icon: ShoppingBag },
-            { value: "vendor" as const, title: "Vendor", text: "Sell pizza", icon: ChefHat },
-          ].map(({ value, title, text, icon: Icon }) => (
+            { value: "customer" as const, title: "Customer", text: "Order pizza" },
+            { value: "vendor" as const, title: "Vendor", text: "Sell pizza" },
+          ].map(({ value, title, text }) => (
             <button
               key={value}
               type="button"
               onClick={() => setRole(value)}
-              className={cn("rounded-2xl border p-5 text-left transition-colors", role === value ? "border-primary bg-secondary ring-1 ring-primary" : "hover:bg-accent")}
+              className={cn("rounded-md border p-5 text-left transition-colors", role === value ? "border-primary bg-secondary ring-1 ring-primary" : "hover:bg-accent")}
             >
-              <Icon className="size-6 text-primary" />
-              <p className="mt-3 font-semibold">{title}</p>
+              <p className="font-semibold">{title}</p>
               <p className="text-sm text-muted-foreground">{text}</p>
             </button>
           ))}

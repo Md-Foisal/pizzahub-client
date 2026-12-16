@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, MapPin, Pizza, Store } from "lucide-react";
+import { CalendarDays, MapPin, Pizza } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import PremiumMark from "@/components/shared/PremiumMark";
@@ -62,7 +62,7 @@ export default function VendorShop({ id }: { id: string }) {
   if (error) {
     return (
       <div className="container-x py-14">
-        <EmptyState title="Couldn't load this shop" text={error.message} icon={Store} />
+        <EmptyState title="Couldn't load this shop" text={error.message} />
       </div>
     );
   }
@@ -73,7 +73,6 @@ export default function VendorShop({ id }: { id: string }) {
   return (
     <div className="container-x py-10 md:py-14">
       <section className="relative overflow-hidden rounded-3xl border bg-card p-6 shadow-sm md:p-10">
-        <div className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full bg-primary/10 blur-3xl" aria-hidden />
         {shop ? (
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center">
             <Avatar className="size-24 shrink-0 border-4 border-background shadow-md md:size-28">
