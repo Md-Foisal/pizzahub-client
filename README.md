@@ -84,6 +84,10 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 
 **Look and feel**
 - A small shop door that opens on the first visit, a candle that you light for dark mode, and a pizza on the home page where every slice opens a category.
+- After an order the pizza box closes and leaves on a scooter, while the orders page opens behind it.
+- The same scooter rides to the current step on the order page.
+- Open an item from the menu and its card photo grows into the big one.
+- All of these stay off when the device asks for reduced motion.
 
 Optional features done: **dark/light toggle**, **order status timeline**, **favorites / wishlist** and **reviews and ratings**.
 
@@ -94,7 +98,7 @@ To test payments use the Stripe test card `4242 4242 4242 4242` with any future 
 - [Next.js 16](https://nextjs.org) (App Router) + TypeScript
 - Tailwind CSS v4 + [shadcn/ui](https://ui.shadcn.com) (radix)
 - [Better Auth](https://better-auth.com) with the MongoDB adapter, Google OAuth and the JWT plugin
-- `motion` (Framer Motion) for the home page animations
+- `motion` (Framer Motion) for the animations
 - `recharts` for dashboard charts
 - `sonner` for toasts
 - `zod` for form validation
