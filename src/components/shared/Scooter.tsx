@@ -1,9 +1,9 @@
 import { cn } from "@/lib/utils";
 
-const wheel = (cx: number, spinning?: boolean) => (
+const wheel = (cx: number, spinning?: boolean, wheelClass?: string) => (
   <g>
     <circle cx={cx} cy="65" r="11.5" fill="#26201D" />
-    <g className={cn("origin-center [transform-box:fill-box]", spinning && "animate-spin [animation-duration:0.45s] motion-reduce:animate-none")}>
+    <g className={cn("origin-center [transform-box:fill-box]", spinning && "animate-spin [animation-duration:0.45s] motion-reduce:animate-none", wheelClass)}>
       <circle cx={cx} cy="65" r="7" fill="#E9DCC3" />
       <path d={`M${cx - 7} 65h14M${cx} 58v14`} stroke="#8B7A63" strokeWidth="1.6" />
       <circle cx={cx} cy="65" r="2.2" fill="#8B7A63" />
@@ -12,7 +12,7 @@ const wheel = (cx: number, spinning?: boolean) => (
 );
 
 // the delivery scooter, drawn facing right. rides in the order scene and on the order timeline
-export default function Scooter({ className, spinning, withBox }: { className?: string; spinning?: boolean; withBox?: boolean }) {
+export default function Scooter({ className, spinning, withBox, wheelClass }: { className?: string; spinning?: boolean; withBox?: boolean; wheelClass?: string }) {
   return (
     <svg viewBox="0 0 120 78" className={cn("overflow-visible", className)} aria-hidden>
       {withBox && (
@@ -25,8 +25,8 @@ export default function Scooter({ className, spinning, withBox }: { className?: 
       )}
       {/* rack */}
       <path d="M0 31h38M8 31l8 9M32 31v6" stroke="#8B7A63" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-      {wheel(27, spinning)}
-      {wheel(97, spinning)}
+      {wheel(27, spinning, wheelClass)}
+      {wheel(97, spinning, wheelClass)}
       {/* fork and front mudguard */}
       <path d="M87 20l10 45" stroke="#B9AE9C" strokeWidth="4" strokeLinecap="round" />
       <path d="M83 62c1-11 9-15 17-13 6 1.5 10 6 11 12-9-5-19-5-28 1z" fill="#C8371F" />

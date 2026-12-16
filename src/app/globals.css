@@ -173,6 +173,46 @@
       animation-play-state: paused;
     }
   }
+  /* the order in the hero: placed, accepted, at the door. without motion it stands still on the way */
+  .trip-rider {
+    transform: translateX(75%);
+  }
+  .trip-fill {
+    transform: translateX(-32%);
+  }
+  .trip-label:not([data-stop="2"]) {
+    opacity: 0;
+  }
+  .trip-wheel {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .trip-rider,
+    .trip-fill,
+    .trip-label,
+    .trip-wheel {
+      animation: trip-rider 14s ease-in-out infinite;
+    }
+    .trip-fill {
+      animation-name: trip-fill;
+    }
+    .trip-wheel {
+      animation-name: trip-wheel;
+    }
+    .trip-label {
+      animation-name: trip-placed;
+    }
+    .trip-label[data-stop="1"] {
+      animation-name: trip-accepted;
+    }
+    .trip-label[data-stop="2"] {
+      animation-name: trip-riding;
+    }
+    .trip-label[data-stop="3"] {
+      animation-name: trip-door;
+    }
+  }
   /* tablecloths for the profile cover, all drawn here so they stay sharp at any size */
   .cloth {
     --base: #fbf5e6;
@@ -340,6 +380,130 @@
   }
   66% {
     transform: perspective(900px) rotateX(0.5deg) rotate(calc(var(--swing) * 0.1));
+  }
+}
+
+/* one round of the hero order, every part uses the same stops */
+@keyframes trip-rider {
+  0% {
+    transform: translateX(-66%);
+    animation-timing-function: ease-out;
+  }
+  8%,
+  16% {
+    transform: translateX(0);
+  }
+  32%,
+  41% {
+    transform: translateX(50%);
+  }
+  62%,
+  84% {
+    transform: translateX(100%);
+    animation-timing-function: ease-in;
+  }
+  94%,
+  100% {
+    transform: translateX(166%);
+  }
+}
+@keyframes trip-fill {
+  0% {
+    transform: translateX(-100%);
+    opacity: 1;
+    animation-timing-function: ease-out;
+  }
+  8%,
+  16% {
+    transform: translateX(-85%);
+  }
+  32%,
+  41% {
+    transform: translateX(-50%);
+  }
+  62% {
+    transform: translateX(-15%);
+  }
+  67%,
+  86% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  94%,
+  100% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+}
+@keyframes trip-wheel {
+  0% {
+    transform: rotate(0);
+    animation-timing-function: ease-out;
+  }
+  8%,
+  16% {
+    transform: rotate(540deg);
+  }
+  32%,
+  41% {
+    transform: rotate(1260deg);
+  }
+  62%,
+  84% {
+    transform: rotate(1980deg);
+    animation-timing-function: ease-in;
+  }
+  94%,
+  100% {
+    transform: rotate(2700deg);
+  }
+}
+@keyframes trip-placed {
+  0%,
+  29%,
+  97%,
+  100% {
+    opacity: 1;
+  }
+  31%,
+  95% {
+    opacity: 0;
+  }
+}
+@keyframes trip-accepted {
+  0%,
+  31%,
+  43%,
+  100% {
+    opacity: 0;
+  }
+  33%,
+  41% {
+    opacity: 1;
+  }
+}
+@keyframes trip-riding {
+  0%,
+  43%,
+  62%,
+  100% {
+    opacity: 0;
+  }
+  45%,
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes trip-door {
+  0%,
+  62%,
+  95%,
+  100% {
+    opacity: 0;
+  }
+  64%,
+  93% {
+    opacity: 1;
   }
 }
 
