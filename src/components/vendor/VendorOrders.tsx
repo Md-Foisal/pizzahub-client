@@ -69,7 +69,7 @@ export default function VendorOrders() {
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-heading text-lg font-semibold">{o.item?.itemName || "Deleted item"}</p>
-                  <p className="text-sm text-muted-foreground">{o.item ? money(o.item.price) : ""} · ordered {shortDate(o.createdAt)}</p>
+                  <p className="text-sm text-muted-foreground">{money(o.total ?? o.price ?? o.item?.price ?? 0)} · ordered {shortDate(o.createdAt)}</p>
                 </div>
                 <StatusBadge status={o.status} />
               </div>
@@ -86,6 +86,16 @@ export default function VendorOrders() {
               <dl className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
                 <div><dt className="text-muted-foreground">Delivery date</dt><dd className="font-medium">{shortDate(o.deliveryDate)}</dd></div>
                 <div><dt className="text-muted-foreground">Address</dt><dd className="font-medium">{o.deliveryAddress}</dd></div>
+                {o.paymentMethod && (
+                  <div className="sm:col-span-2">
+                    <dt className="text-muted-foreground">Payment</dt>
+                    <dd className="font-medium">
+                      {o.paymentMethod === "card" ? "Demo card" : "Cash on delivery"}
+                      {/* with a coupon this is less than the menu price, so say what to take at the door */}
+                      {o.paymentMethod === "cash" && ["pending", "accepted"].includes(o.status) && `, collect ${money(o.total ?? o.price ?? 0)}`}
+                    </dd>
+                  </div>
+                )}
                 {o.message && <div className="sm:col-span-2"><dt className="text-muted-foreground">Customer message</dt><dd className="italic">&ldquo;{o.message}&rdquo;</dd></div>}
               </dl>
               {o.status === "pending" && (

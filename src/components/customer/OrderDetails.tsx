@@ -84,6 +84,9 @@ export default function OrderDetails({ id }: { id: string }) {
                 </dd>
               </div>
             )}
+            {order.paymentMethod && (
+              <div><dt className="text-muted-foreground">Payment</dt><dd className="font-medium">{order.paymentMethod === "cash" ? "Cash on delivery" : "Demo card"}</dd></div>
+            )}
             <div><dt className="text-muted-foreground">Requested on</dt><dd className="font-medium">{shortDate(order.createdAt)}</dd></div>
           </dl>
           {["accepted", "rejected", "cancelled"].includes(order.status) && order.item && (

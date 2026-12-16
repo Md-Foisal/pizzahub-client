@@ -49,7 +49,7 @@ The browser talks to both apps directly. The Next.js app signs you in and hands 
 - Sign up with email/password or Google. You pick vendor or customer when you sign up. Admins can't be created from sign up
 - Password rules: at least 6 characters, one uppercase and one lowercase letter
 - Browse menu is public: search by name, filter by category and location, sort by price (low to high / high to low), pagination, loading and empty states
-- Item details page with multiple images, vendor info and an order form (delivery date, address, special note). Customer payment is a demo checkout, no real card is charged
+- Item details page with multiple images, vendor info and an order form (delivery date, address, special note). Customers pay with a demo card (nothing is charged) or **cash on delivery**, and the shop sees how much to collect at the door
 - Vendors add, edit, delete and hide their menu items. Images are uploaded as files to ImgBB
 - New items stay **pending** until an admin approves them, rejected items never show to customers
 - Free plan allows 3 active items, **Premium ($19/month)** is unlimited, adds a Premium badge and puts the shop first in the featured section

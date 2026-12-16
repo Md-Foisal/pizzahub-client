@@ -1,6 +1,6 @@
 "use client";
 
-import { CreditCard, Loader2, Lock, TicketPercent, X } from "lucide-react";
+import { Banknote, CreditCard, Loader2, Lock, TicketPercent, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -11,11 +11,17 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { api, errorMessage } from "@/lib/api";
 import { money, shortDate, todayInput } from "@/lib/format";
-import type { CouponCheck, MenuItem, Order } from "@/lib/types";
+import type { CouponCheck, MenuItem, Order, PaymentMethod } from "@/lib/types";
+import { cn } from "@/lib/utils";
 import { orderSchema } from "@/lib/validation";
 import { playSendoff, preloadSendoff } from "./SendoffHost";
 
-// step 1 is the order form, step 2 is a demo checkout (no real card is charged)
+const METHODS = [
+  { value: "card" as const, icon: CreditCard, title: "Demo card", text: "4242 4242 4242 4242 · 12/34" },
+  { value: "cash" as const, icon: Banknote, title: "Cash on delivery", text: "Pay when your order arrives" },
+];
+
+// step 1 is the order form, step 2 is a demo checkout (no real card is charged) or cash
 interface Props {
   item: MenuItem;
   open: boolean;
@@ -33,6 +39,7 @@ export default function OrderDialog({ item, open, onOpenChange, initial }: Props
     message: initial?.message ?? "",
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [method, setMethod] = useState<PaymentMethod>("card");
   const [busy, setBusy] = useState(false);
   const [code, setCode] = useState("");
   const [coupon, setCoupon] = useState<CouponCheck | null>(null);
@@ -77,13 +84,13 @@ export default function OrderDialog({ item, open, onOpenChange, initial }: Props
     preloadSendoff();
   }
 
-  async function pay() {
+  async function placeOrder() {
     setBusy(true);
     try {
       await api<{ order: Order }>("/api/orders", {
         method: "POST",
         auth: true,
-        body: { itemId: item._id, ...form, message: form.message.trim(), ...(coupon ? { couponCode: coupon.code } : {}) },
+        body: { itemId: item._id, ...form, message: form.message.trim(), paymentMethod: method, ...(coupon ? { couponCode: coupon.code } : {}) },
       });
       toast.success("Order placed! The shop will confirm it soon.");
       onOpenChange(false);
@@ -182,7 +189,9 @@ export default function OrderDialog({ item, open, onOpenChange, initial }: Props
           <>
             <DialogHeader>
               <DialogTitle className="font-heading text-2xl">Checkout</DialogTitle>
-              <DialogDescription>This is a demo payment, no money is taken.</DialogDescription>
+              <DialogDescription>
+                {method === "cash" ? "Nothing to pay now, keep the cash ready for the door." : "This is a demo payment, no money is taken."}
+              </DialogDescription>
             </DialogHeader>
             <div className="space-y-3 rounded-2xl border bg-muted/50 p-4 text-sm">
               <div className="flex justify-between"><span className="text-muted-foreground">Item</span><span className="font-medium">{item.itemName}</span></div>
@@ -195,17 +204,30 @@ export default function OrderDialog({ item, open, onOpenChange, initial }: Props
               )}
               <div className="flex justify-between border-t pt-3 text-base"><span>Total</span><span className="font-semibold text-primary">{money(total)}</span></div>
             </div>
-            <div className="flex items-center gap-3 rounded-2xl border p-4">
-              <CreditCard className="size-5 text-primary" />
-              <div className="text-sm">
-                <p className="font-medium">Demo card</p>
-                <p className="text-muted-foreground">4242 4242 4242 4242 · 12/34</p>
-              </div>
-            </div>
+            <fieldset className="space-y-2" disabled={busy}>
+              <legend className="mb-2 text-sm font-medium">How do you want to pay?</legend>
+              {METHODS.map(({ value, icon: Icon, title, text }) => (
+                <label
+                  key={value}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-3 rounded-2xl border p-4 transition-colors has-focus-visible:ring-2 has-focus-visible:ring-ring",
+                    method === value ? "border-primary bg-secondary" : "hover:bg-accent",
+                  )}
+                >
+                  <input type="radio" name="paymentMethod" value={value} checked={method === value} onChange={() => setMethod(value)} className="size-4 accent-primary" />
+                  <span className="flex-1 text-sm">
+                    <span className="block font-medium">{title}</span>
+                    <span className="block text-muted-foreground">{text}</span>
+                  </span>
+                  <Icon className="size-5 text-primary" />
+                </label>
+              ))}
+            </fieldset>
             <div className="flex gap-3">
               <Button variant="outline" className="flex-1 rounded-full" onClick={() => setStep(1)} disabled={busy}>Back</Button>
-              <Button variant="ember" className="flex-1 rounded-full" onClick={pay} disabled={busy}>
-                {busy ? <Loader2 className="size-4 animate-spin" /> : <Lock className="size-4" />} Pay {money(total)}
+              <Button variant="ember" className="flex-1 rounded-full" onClick={placeOrder} disabled={busy}>
+                {busy ? <Loader2 className="size-4 animate-spin" /> : method === "card" && <Lock className="size-4" />}
+                {method === "cash" ? "Place order" : `Pay ${money(total)}`}
               </Button>
             </div>
           </>

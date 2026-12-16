@@ -51,6 +51,8 @@ export interface Review {
   createdAt: string;
 }
 
+export type PaymentMethod = "card" | "cash";
+
 export interface Order {
   _id: string;
   itemId: string;
@@ -65,6 +67,7 @@ export interface Order {
   total?: number;
   couponCode?: string | null;
   discountPercent?: number;
+  paymentMethod?: PaymentMethod;
   createdAt: string;
   item?: { itemName: string; images: string[]; price: number; category: string; location: string };
   vendor?: VendorInfo;

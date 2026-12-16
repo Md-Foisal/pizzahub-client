@@ -75,6 +75,9 @@ export default function MyOrders() {
                 <div className="mt-2 grid gap-1 text-sm sm:grid-cols-2">
                   <p><span className="text-muted-foreground">Delivery:</span> {shortDate(o.deliveryDate)}</p>
                   <p><span className="text-muted-foreground">Requested:</span> {shortDate(o.createdAt)}</p>
+                  {o.paymentMethod && (
+                    <p className="sm:col-span-2"><span className="text-muted-foreground">Payment:</span> {o.paymentMethod === "cash" ? "Cash on delivery" : "Demo card"}</p>
+                  )}
                   <p className="flex items-center gap-1 sm:col-span-2"><MapPin className="size-3.5 text-muted-foreground" /> {o.deliveryAddress}</p>
                 </div>
               </div>
