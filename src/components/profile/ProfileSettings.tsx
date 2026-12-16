@@ -1,20 +1,18 @@
 "use client";
 
-import { Camera, Check, Loader2, Paintbrush, Store } from "lucide-react";
+import { Camera, Check, Paintbrush, Store } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { useDashboardMe } from "@/components/dashboard/MeContext";
 import PremiumMark from "@/components/shared/PremiumMark";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { api, errorMessage } from "@/lib/api";
 import { authClient } from "@/lib/auth-client";
 import { shortDate } from "@/lib/format";
 import type { Me } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import EditableRow, { Row } from "./EditableRow";
 import KitchenTicket from "./KitchenTicket";
 import PhotoDialog from "./PhotoDialog";
 import TableTop, { CLOTHS } from "./TableTop";
@@ -22,28 +20,17 @@ import TableTop, { CLOTHS } from "./TableTop";
 const ABOUT_MAX = 160;
 const fields = (me: Me) => ({ name: me.name, businessName: me.businessName || "", address: me.address || "", about: me.about || "" });
 
-function Row({ label, hint, htmlFor, children }: { label: string; hint?: string; htmlFor?: string; children: React.ReactNode }) {
-  return (
-    <div className="grid gap-2 border-t py-6 first:border-t-0 first:pt-0 md:grid-cols-[13rem_1fr] md:gap-8">
-      <div>
-        <Label htmlFor={htmlFor} className="text-base font-semibold">{label}</Label>
-        {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}
-      </div>
-      <div className="min-w-0">{children}</div>
-    </div>
-  );
-}
+type Field = keyof ReturnType<typeof fields>;
 
 export default function ProfileSettings() {
   const { me, setMe } = useDashboardMe();
   const [form, setForm] = useState(() => fields(me));
-  const [busy, setBusy] = useState(false);
   const [google, setGoogle] = useState<boolean | null>(null);
   const vendor = me.role === "vendor";
   const customer = me.role === "customer";
 
   const saved = fields(me);
-  const dirty = (Object.keys(form) as (keyof typeof form)[]).some((k) => form[k].trim() !== saved[k]);
+  const dirty = (Object.keys(form) as Field[]).some((k) => form[k].trim() !== saved[k]);
   const shownName = (vendor && form.businessName.trim()) || form.name.trim() || me.name;
 
   useEffect(() => {
@@ -75,21 +62,25 @@ export default function ProfileSettings() {
     }
   }
 
-  async function save(e: React.FormEvent) {
-    e.preventDefault();
-    if (form.name.trim().length < 2) return toast.error("Name should be at least 2 characters");
-    setBusy(true);
-    const body = {
-      name: form.name.trim(),
-      ...(vendor && { businessName: form.businessName.trim(), about: form.about.trim() }),
-      ...(customer && { address: form.address.trim() }),
-    };
-    const user = await patch(body, "Profile updated");
-    if (user) setForm(fields(user));
-    setBusy(false);
+  // every line saves on its own, the others keep what's typed in them
+  async function save(key: Field, done: string) {
+    const value = form[key].trim();
+    if (key === "name" && value.length < 2) {
+      toast.error("Name should be at least 2 characters");
+      return false;
+    }
+    const user = value === saved[key] ? me : await patch({ [key]: value }, done);
+    if (user) setForm((f) => ({ ...f, [key]: fields(user)[key] }));
+    return !!user;
   }
 
-  const change = (key: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const line = (key: Field, done: string) => ({
+    id: key,
+    value: form[key],
+    onChange: (v: string) => setForm((f) => ({ ...f, [key]: v })),
+    onSave: () => save(key, done),
+    onCancel: () => setForm((f) => ({ ...f, [key]: saved[key] })),
+  });
 
   return (
     <div className="mx-auto max-w-5xl">
@@ -155,25 +146,41 @@ export default function ProfileSettings() {
       </TableTop>
 
       <div className={cn("mt-8 grid gap-10", customer && "lg:grid-cols-[1fr_17rem]")}>
-        <form onSubmit={save} noValidate>
-          <Row label="Name" hint={vendor ? "Yours, not the shop's" : "Shops see it on your orders"} htmlFor="name">
-            <Input id="name" value={form.name} onChange={change("name")} maxLength={60} autoComplete="name" className="h-11 bg-card" />
-          </Row>
+        <div>
+          <EditableRow {...line("name", "Name saved")} label="Name" hint={vendor ? "Yours, not the shop's" : "Shops see it on your orders"} maxLength={60} autoComplete="name" />
           {vendor && (
             <>
-              <Row label="Restaurant name" hint="On your shop and every pizza" htmlFor="businessName">
-                <Input id="businessName" value={form.businessName} onChange={change("businessName")} maxLength={80} autoComplete="organization" className="h-11 bg-card" />
-              </Row>
-              <Row label="About the shop" hint="A line or two on your shop page" htmlFor="about">
-                <Textarea id="about" rows={3} value={form.about} onChange={change("about")} maxLength={ABOUT_MAX} placeholder="What's your oven like? What should people try first?" className="bg-card" />
-                <p className="mt-1.5 text-right text-xs text-muted-foreground tabular-nums">{ABOUT_MAX - form.about.length} left</p>
-              </Row>
+              <EditableRow
+                {...line("businessName", "Restaurant name saved")}
+                label="Restaurant name"
+                hint="On your shop and every pizza"
+                empty="Give your shop a name"
+                maxLength={80}
+                autoComplete="organization"
+              />
+              <EditableRow
+                {...line("about", "Intro saved")}
+                label="About the shop"
+                hint="A line or two on your shop page"
+                empty="Nothing here yet. Tell people about your oven"
+                placeholder="What's your oven like? What should people try first?"
+                maxLength={ABOUT_MAX}
+                rows={3}
+                counter
+              />
             </>
           )}
           {customer && (
-            <Row label="Delivery address" hint="We fill it in when you order, you can still change it there" htmlFor="address">
-              <Textarea id="address" rows={2} value={form.address} onChange={change("address")} maxLength={200} autoComplete="street-address" placeholder="House, road, area, city" className="bg-card" />
-            </Row>
+            <EditableRow
+              {...line("address", "Address saved")}
+              label="Delivery address"
+              hint="We fill it in when you order, you can still change it there"
+              empty="No address yet"
+              placeholder="House, road, area, city"
+              maxLength={200}
+              autoComplete="street-address"
+              rows={2}
+            />
           )}
           <Row label="Sign in">
             <p className="font-medium break-all">{me.email}</p>
@@ -195,20 +202,7 @@ export default function ProfileSettings() {
               </div>
             </Row>
           )}
-
-          {/* only there when something changed, and it follows the scroll */}
-          {dirty && (
-            <div className="sticky bottom-4 z-10 mt-2 flex animate-in items-center justify-between gap-3 rounded-lg border bg-popover px-4 py-3 shadow-lg duration-200 fade-in-0 slide-in-from-bottom-2 motion-reduce:animate-none" data-unsaved>
-              <p className="text-sm font-medium">Not saved yet</p>
-              <div className="flex gap-2">
-                <Button type="button" variant="ghost" disabled={busy} onClick={() => setForm(saved)}>Undo</Button>
-                <Button type="submit" disabled={busy} className="px-5">
-                  {busy && <Loader2 className="size-4 animate-spin" />} Save changes
-                </Button>
-              </div>
-            </div>
-          )}
-        </form>
+        </div>
         {customer && (
           <aside className="h-fit lg:sticky lg:top-24">
             <KitchenTicket name={form.name} image={me.image} address={form.address} />
