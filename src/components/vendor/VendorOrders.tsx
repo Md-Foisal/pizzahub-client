@@ -48,7 +48,7 @@ export default function VendorOrders() {
     <>
       <PageHeader title="Customer Orders" text="Accept or reject new orders. A decision can't be changed later." />
       <Tabs value={filter} onValueChange={setFilter} className="mb-5">
-        <TabsList className="flex-wrap">
+        <TabsList className="flex-wrap group-data-horizontal/tabs:h-auto">
           {FILTERS.map((f) => (
             <TabsTrigger key={f} value={f} className="capitalize">
               {f}
