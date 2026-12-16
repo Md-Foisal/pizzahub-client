@@ -1,24 +1,24 @@
-import type { LucideIcon } from "lucide-react";
 import { Skeleton } from "@/components/ui/skeleton";
 
-export default function StatCard({ label, value, icon: Icon, hint }: { label: string; value: React.ReactNode; icon: LucideIcon; hint?: string }) {
+// one bordered strip, cells split by dashed lines; cells wrap on narrow screens
+export function StatRow({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border bg-card p-5">
-      <p className="font-heading text-3xl font-semibold capitalize tabular-nums">{value}</p>
-      <p className="mt-2 flex items-center gap-1.5 text-sm font-medium">
-        <Icon className="size-4 text-muted-foreground" /> {label}
-      </p>
+    <div className="overflow-hidden rounded-xl border bg-card">
+      <div className="-mr-px -mb-px flex flex-wrap">{children}</div>
+    </div>
+  );
+}
+
+export default function StatCard({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
+  return (
+    <div className="min-w-40 flex-1 basis-40 border-r border-b border-dashed px-5 py-4">
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="mt-1 font-heading text-3xl font-semibold capitalize tabular-nums">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
 }
 
-export function StatGridSkeleton({ count = 4 }: { count?: number }) {
-  return (
-    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-      {Array.from({ length: count }).map((_, i) => (
-        <Skeleton key={i} className="h-32 rounded-2xl" />
-      ))}
-    </div>
-  );
+export function StatRowSkeleton() {
+  return <Skeleton className="h-36 rounded-xl sm:h-24" />;
 }

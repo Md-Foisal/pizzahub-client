@@ -1,10 +1,9 @@
 "use client";
 
-import { ClipboardCheck, CreditCard, Pizza, Store, UserRound, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ChartCard, SimpleBarChart, SimplePieChart } from "@/components/dashboard/Charts";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatCard, { StatGridSkeleton } from "@/components/dashboard/StatCard";
+import StatCard, { StatRowSkeleton, StatRow } from "@/components/dashboard/StatCard";
 import { api, errorMessage } from "@/lib/api";
 import { money } from "@/lib/format";
 
@@ -33,20 +32,20 @@ export default function AdminOverview() {
 
   return (
     <>
-      <PageHeader title="Admin overview" text="What's happening across PizzaHub." />
+      <PageHeader title="Admin overview" text="Users, menu items and subscription revenue." />
       {error && <p className="mb-4 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
       {!stats ? (
-        !error && <StatGridSkeleton count={6} />
+        !error && <StatRowSkeleton />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-            <StatCard label="Registered users" value={stats.totalUsers} icon={Users} />
-            <StatCard label="Vendors" value={stats.totalVendors} icon={Store} />
-            <StatCard label="Customers" value={stats.totalCustomers} icon={UserRound} />
-            <StatCard label="Menu items" value={stats.totalItems} icon={Pizza} />
-            <StatCard label="Pending items" value={stats.pendingItems} icon={ClipboardCheck} hint="Waiting for review" />
-            <StatCard label="Transactions" value={stats.totalTransactions} icon={CreditCard} hint={`${money(stats.revenue)} earned`} />
-          </div>
+          <StatRow>
+            <StatCard label="Registered users" value={stats.totalUsers} />
+            <StatCard label="Vendors" value={stats.totalVendors} />
+            <StatCard label="Customers" value={stats.totalCustomers} />
+            <StatCard label="Menu items" value={stats.totalItems} />
+            <StatCard label="Pending items" value={stats.pendingItems} hint="Waiting for review" />
+            <StatCard label="Transactions" value={stats.totalTransactions} hint={`${money(stats.revenue)} earned`} />
+          </StatRow>
           <div className="mt-6 grid gap-6 xl:grid-cols-3">
             <div className="xl:col-span-3">
               <ChartCard title="Subscription revenue" text="Paid premium plans, last 6 months">

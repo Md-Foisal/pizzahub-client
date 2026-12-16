@@ -1,13 +1,13 @@
 "use client";
 
-import { BarChart3, CheckCircle2, DollarSign, Download, Receipt, ShoppingBag } from "lucide-react";
+import { Download } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { toast } from "sonner";
 import { ChartCard, SimpleBarChart } from "@/components/dashboard/Charts";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatCard, { StatGridSkeleton } from "@/components/dashboard/StatCard";
+import StatCard, { StatRowSkeleton, StatRow } from "@/components/dashboard/StatCard";
 import EmptyState from "@/components/shared/EmptyState";
 import { Button } from "@/components/ui/button";
 import { type ChartConfig, ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
@@ -117,7 +117,7 @@ export default function Reports() {
 
       {loading ? (
         <>
-          <StatGridSkeleton count={4} />
+          <StatRowSkeleton />
           <div className="mt-6 grid gap-6 xl:grid-cols-2">
             <Skeleton className="h-80 rounded-2xl" />
             <Skeleton className="h-80 rounded-2xl" />
@@ -125,20 +125,20 @@ export default function Reports() {
           <Skeleton className="mt-6 h-64 rounded-2xl" />
         </>
       ) : !report ? null : report.totals.orders === 0 ? (
-        <EmptyState icon={BarChart3} title="No orders in this range" text="When customers order your items, sales numbers and charts show up here." />
+        <EmptyState title="No orders in this range" text="When customers order your items, sales numbers and charts show up here." />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Revenue" value={money(report.totals.revenue)} icon={DollarSign} hint={`From ${report.totals.accepted} accepted orders`} />
+          <StatRow>
+            <StatCard label="Revenue" value={money(report.totals.revenue)} hint={`From ${report.totals.accepted} accepted orders`} />
             <StatCard
               label="Orders"
               value={report.totals.orders}
-              icon={ShoppingBag}
+             
               hint={`${report.totals.pending} pending · ${report.totals.rejected} rejected · ${report.totals.cancelled} cancelled`}
             />
-            <StatCard label="Avg order value" value={money(report.totals.avgOrderValue)} icon={Receipt} />
-            <StatCard label="Acceptance rate" value={report.totals.acceptanceRate === null ? "—" : `${report.totals.acceptanceRate}%`} icon={CheckCircle2} hint="Accepted out of accepted + rejected" />
-          </div>
+            <StatCard label="Avg order value" value={money(report.totals.avgOrderValue)} />
+            <StatCard label="Acceptance rate" value={report.totals.acceptanceRate === null ? "—" : `${report.totals.acceptanceRate}%`} hint="Accepted out of accepted + rejected" />
+          </StatRow>
 
           <div className="mt-6 grid gap-6 xl:grid-cols-2">
             <ChartCard title="Revenue per day" text="Accepted orders, by the day they were placed">

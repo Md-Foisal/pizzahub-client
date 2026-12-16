@@ -7,12 +7,21 @@ const COLORS = ["var(--chart-1)", "var(--chart-2)", "var(--chart-3)", "var(--cha
 
 export function ChartCard({ title, text, children }: { title: string; text?: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border bg-card p-5 shadow-sm">
+    <div className="rounded-xl border bg-card p-5">
       <h2 className="font-heading text-lg font-semibold">{title}</h2>
       {text && <p className="text-sm text-muted-foreground">{text}</p>}
       <div className="mt-4">{children}</div>
     </div>
   );
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+// "2026-12-09" reads as "9 Dec"; other labels pass through
+function axisLabel(v: unknown) {
+  const s = String(v);
+  if (!ISO_DATE.test(s)) return s;
+  return new Date(`${s}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 }
 
 export function SimpleBarChart({ data, xKey, yKey, label, money }: { data: Record<string, string | number>[]; xKey: string; yKey: string; label: string; money?: boolean }) {
@@ -21,9 +30,9 @@ export function SimpleBarChart({ data, xKey, yKey, label, money }: { data: Recor
     <ChartContainer config={config} className="aspect-auto h-64 w-full">
       <BarChart data={data} margin={{ left: -12, right: 8 }}>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey={xKey} tickLine={false} axisLine={false} tickMargin={8} />
+        <XAxis dataKey={xKey} tickLine={false} axisLine={false} tickMargin={8} tickFormatter={axisLabel} />
         <YAxis tickLine={false} axisLine={false} allowDecimals={false} tickFormatter={(v) => (money ? `$${v}` : v)} />
-        <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+        <ChartTooltip cursor={false} content={<ChartTooltipContent labelFormatter={axisLabel} />} />
         <Bar dataKey={yKey} fill={`var(--color-${yKey})`} radius={[6, 6, 0, 0]} />
       </BarChart>
     </ChartContainer>

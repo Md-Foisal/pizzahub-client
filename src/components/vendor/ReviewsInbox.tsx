@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -184,7 +184,7 @@ export default function ReviewsInbox() {
         <div className="space-y-3">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-36 rounded-2xl" />)}</div>
       ) : shown.length === 0 ? (
         <EmptyState
-          icon={MessageSquare}
+         
           title={reviews.length ? "Nothing here" : "No reviews yet"}
           text={reviews.length ? "No reviews match this filter." : "When customers review your items they'll show up here."}
         />

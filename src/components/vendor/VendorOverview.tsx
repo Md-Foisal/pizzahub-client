@@ -1,12 +1,11 @@
 "use client";
 
-import { CheckCircle2, ClipboardList, Pizza, PlusCircle, Store } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChartCard, SimpleBarChart, SimplePieChart } from "@/components/dashboard/Charts";
 import { useDashboardMe } from "@/components/dashboard/MeContext";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatCard, { StatGridSkeleton } from "@/components/dashboard/StatCard";
+import StatCard, { StatRowSkeleton, StatRow } from "@/components/dashboard/StatCard";
 import { Button } from "@/components/ui/button";
 import { api, errorMessage } from "@/lib/api";
 import { shortDate } from "@/lib/format";
@@ -35,25 +34,25 @@ export default function VendorOverview() {
 
   return (
     <>
-      <PageHeader title={`Hey ${me.name.split(" ")[0]}, here's your shop`} text="Quick look at your menu and orders.">
+      <PageHeader title={`Hello, ${me.name.split(" ")[0]}`} text="Your menu and orders at a glance.">
         <Button asChild className="rounded-full">
-          <Link href="/dashboard/vendor/items/new"><PlusCircle className="size-4" /> Add Menu Item</Link>
+          <Link href="/dashboard/vendor/items/new">Add Menu Item</Link>
         </Button>
       </PageHeader>
 
       {error && <p className="mb-4 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
 
       {!stats ? (
-        !error && <StatGridSkeleton count={5} />
+        !error && <StatRowSkeleton />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
-            <StatCard label="Total menu items" value={stats.totalItems} icon={Pizza} />
-            <StatCard label="Active items" value={stats.activeItems} icon={CheckCircle2} hint={stats.plan === "premium" ? "Unlimited on Premium" : `${stats.activeItems}/3 on Free plan`} />
-            <StatCard label="Pending orders" value={stats.pendingOrders} icon={ClipboardList} />
-            <StatCard label="Accepted orders" value={stats.acceptedOrders} icon={CheckCircle2} />
-            <StatCard label="Current plan" value={stats.plan} icon={Store} hint={stats.plan === "premium" && stats.expiresAt ? `Renews ${shortDate(stats.expiresAt)}` : "Upgrade for unlimited items"} />
-          </div>
+          <StatRow>
+            <StatCard label="Total menu items" value={stats.totalItems} />
+            <StatCard label="Active items" value={stats.activeItems} hint={stats.plan === "premium" ? "Unlimited on Premium" : `${stats.activeItems}/3 on Free plan`} />
+            <StatCard label="Pending orders" value={stats.pendingOrders} />
+            <StatCard label="Accepted orders" value={stats.acceptedOrders} />
+            <StatCard label="Current plan" value={stats.plan} hint={stats.plan === "premium" && stats.expiresAt ? `Renews ${shortDate(stats.expiresAt)}` : "Upgrade for unlimited items"} />
+          </StatRow>
           <div className="mt-6 grid gap-6 xl:grid-cols-2">
             <ChartCard title="Orders in the last 7 days" text="New orders per day">
               <SimpleBarChart data={stats.ordersLast7Days} xKey="date" yKey="count" label="Orders" />

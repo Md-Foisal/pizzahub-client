@@ -1,12 +1,11 @@
 "use client";
 
-import { Ban, CheckCircle2, Clock, Pizza, Receipt, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChartCard, SimpleBarChart, SimplePieChart } from "@/components/dashboard/Charts";
 import { useDashboardMe } from "@/components/dashboard/MeContext";
 import PageHeader from "@/components/dashboard/PageHeader";
-import StatCard, { StatGridSkeleton } from "@/components/dashboard/StatCard";
+import StatCard, { StatRowSkeleton, StatRow } from "@/components/dashboard/StatCard";
 import { Button } from "@/components/ui/button";
 import { api, errorMessage } from "@/lib/api";
 
@@ -32,20 +31,20 @@ export default function CustomerOverview() {
 
   return (
     <>
-      <PageHeader title={`Hi ${me.name.split(" ")[0]}, hungry?`} text="Here's how your orders are doing.">
-        <Button asChild className="rounded-full"><Link href="/menu"><Pizza className="size-4" /> Order a pizza</Link></Button>
+      <PageHeader title={`Hello, ${me.name.split(" ")[0]}`} text="Your orders at a glance.">
+        <Button asChild className="rounded-full"><Link href="/menu">Order a pizza</Link></Button>
       </PageHeader>
       {error && <p className="mb-4 rounded-xl border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">{error}</p>}
       {!stats ? (
-        !error && <StatGridSkeleton />
+        !error && <StatRowSkeleton />
       ) : (
         <>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Total orders" value={stats.total} icon={Receipt} />
-            <StatCard label="Pending" value={stats.pending} icon={Clock} />
-            <StatCard label="Accepted" value={stats.accepted} icon={CheckCircle2} />
-            <StatCard label="Rejected" value={stats.rejected} icon={XCircle} hint={stats.cancelled ? `${stats.cancelled} cancelled by you` : undefined} />
-          </div>
+          <StatRow>
+            <StatCard label="Total orders" value={stats.total} />
+            <StatCard label="Pending" value={stats.pending} />
+            <StatCard label="Accepted" value={stats.accepted} />
+            <StatCard label="Rejected" value={stats.rejected} hint={stats.cancelled ? `${stats.cancelled} cancelled by you` : undefined} />
+          </StatRow>
           <div className="mt-6 grid gap-6 xl:grid-cols-2">
             <ChartCard title="Your orders this week" text="Orders placed per day">
               <SimpleBarChart data={stats.ordersLast7Days} xKey="date" yKey="count" label="Orders" />
@@ -64,8 +63,8 @@ export default function CustomerOverview() {
             </ChartCard>
           </div>
           {stats.total === 0 && (
-            <div className="mt-6 flex items-center gap-3 rounded-2xl border border-dashed p-5 text-sm text-muted-foreground">
-              <Ban className="size-5" /> No orders yet. Browse the menu and place your first one!
+            <div className="mt-6 rounded-xl border border-dashed p-5 text-sm text-muted-foreground">
+              No orders yet. Browse the menu to place your first.
             </div>
           )}
         </>

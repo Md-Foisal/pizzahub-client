@@ -1,6 +1,5 @@
 "use client";
 
-import { Heart } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -40,7 +39,7 @@ export default function Favorites() {
           {Array.from({ length: 3 }).map((_, i) => <MenuCardSkeleton key={i} />)}
         </div>
       ) : shown.length === 0 ? (
-        <EmptyState icon={Heart} title="No favorites yet" text="Tap the heart on any pizza to save it here.">
+        <EmptyState title="No favorites yet" text="Tap the heart on any pizza to save it here.">
           <Button asChild className="rounded-full"><Link href="/menu">Browse menu</Link></Button>
         </EmptyState>
       ) : (

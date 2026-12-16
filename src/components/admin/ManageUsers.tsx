@@ -7,6 +7,7 @@ import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
 import { useDashboardMe } from "@/components/dashboard/MeContext";
 import PageHeader from "@/components/dashboard/PageHeader";
 import StatusBadge from "@/components/dashboard/StatusBadge";
+import PremiumMark from "@/components/shared/PremiumMark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -126,7 +127,7 @@ export default function ManageUsers() {
                   </TableCell>
                   <TableCell>
                     <Badge variant="secondary" className="capitalize">{u.role}</Badge>
-                    {u.subscriptionPlan === "premium" && u.role === "vendor" && <Badge className="ml-1 bg-amber-400 text-amber-950 hover:bg-amber-400">Premium</Badge>}
+                    {u.subscriptionPlan === "premium" && u.role === "vendor" && <PremiumMark className="ml-2" />}
                   </TableCell>
                   <TableCell><StatusBadge status={u.isBlocked ? "blocked" : "active"} /></TableCell>
                   <TableCell className="text-sm">{shortDate(u.createdAt)}</TableCell>
