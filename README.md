@@ -92,7 +92,7 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 - The home page shows the latest reviews from the menu, hanging on an order rail.
 - The animations stay off when the device asks for reduced motion.
 
-Optional features done: **dark/light toggle**, **order status timeline**, **favorites / wishlist** and **reviews and ratings**.
+All five optional features are done: **dark/light toggle**, **order status timeline**, **favorites / wishlist**, **reviews and ratings**, and an **email to the customer** when the shop accepts or rejects an order. The demo accounts don't have a real inbox, so sign in with Google to get the email.
 
 To test payments use the Stripe test card `4242 4242 4242 4242` with any future date, any CVC and any ZIP.
 
