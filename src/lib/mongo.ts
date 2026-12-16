@@ -10,21 +10,16 @@ const globalForMongo = globalThis as unknown as { mongoClient?: MongoClient };
 export const mongoClient = globalForMongo.mongoClient ?? new MongoClient(uri, { serverSelectionTimeoutMS: 10000 });
 if (process.env.NODE_ENV !== "production") globalForMongo.mongoClient = mongoClient;
 
-// atlas sometimes drops the first connection on a cold start, the driver then closes the
-// topology and every auth call fails with "Topology is closed" until the instance dies.
-// so when that happens we just open it again after a sec
-let reopening = false;
-mongoClient.on("topologyClosed", () => {
-  if (reopening) return;
-  reopening = true;
-  setTimeout(() => {
-    mongoClient
-      .connect()
-      .catch((err) => console.error("mongo reconnect failed", err))
-      .finally(() => {
-        reopening = false;
-      });
-  }, 1000);
-});
+// vercel freezes a function as soon as it has answered. if mongo was still connecting at that
+// moment, the timer is already over when the next visitor wakes it up, the driver closes the
+// connection and that visitor gets "Topology is closed". connect() does nothing when we're
+// connected and opens a new one when it was closed, so a second try is enough
+export async function connectMongo() {
+  try {
+    await mongoClient.connect();
+  } catch {
+    await mongoClient.connect();
+  }
+}
 
 export const db = mongoClient.db(process.env.DB_NAME || "pizzahub");
