@@ -138,15 +138,15 @@ export default function SlicePicker({ counts }: { counts: Record<string, number>
             </Link>
           ) : (
             <div className="flex flex-col items-center">
-              <small className="text-[10px] text-muted-foreground sm:text-xs">Pick a slice</small>
-              <b className="my-0.5 font-heading text-[13px] leading-tight font-bold sm:text-lg">Hover the pizza</b>
-              <em className="text-[10.5px] font-semibold not-italic text-primary sm:text-[13px]">6 categories inside</em>
+              <small className="text-[10px] text-muted-foreground sm:text-xs">Hungry?</small>
+              <b className="my-0.5 font-heading text-[13px] leading-tight font-bold sm:text-lg">Pick a slice</b>
+              <em className="text-[10.5px] font-semibold not-italic text-primary sm:text-[13px]">6 kinds to try</em>
             </div>
           )}
         </div>
       </div>
       <p className="absolute inset-x-0 bottom-0 text-center text-xs text-muted-foreground sm:text-sm">
-        Every slice is a category, tap one to browse
+        Each slice opens its own part of the menu
       </p>
     </div>
   );
