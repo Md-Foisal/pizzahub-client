@@ -1,5 +1,6 @@
-import { MapPin, Pizza, Star } from "lucide-react";
+import { MapPin, Pizza } from "lucide-react";
 import Link from "next/link";
+import PremiumMark from "@/components/shared/PremiumMark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { initials } from "@/lib/format";
@@ -21,14 +22,6 @@ export interface Shop {
 
 export type ShopItem = MenuItem & { soldOut?: boolean };
 
-export function PremiumBadge() {
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-400/15 dark:text-amber-300">
-      <Star className="size-3 fill-amber-400 text-amber-400" /> Premium
-    </span>
-  );
-}
-
 export default function VendorCard({ shop }: { shop: Shop }) {
   const areas = shop.locations.slice(0, 2).join(", ") + (shop.locations.length > 2 ? ` +${shop.locations.length - 2}` : "");
 
@@ -41,7 +34,7 @@ export default function VendorCard({ shop }: { shop: Shop }) {
         </Avatar>
         <div className="min-w-0 flex-1">
           <h3 className="line-clamp-1 font-heading text-lg font-semibold">{shop.name}</h3>
-          <div className="mt-1 h-6">{shop.isPremium && <PremiumBadge />}</div>
+          <div className="mt-1 h-6">{shop.isPremium && <PremiumMark />}</div>
         </div>
       </div>
 

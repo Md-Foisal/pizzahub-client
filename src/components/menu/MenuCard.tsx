@@ -1,7 +1,7 @@
-import { MapPin, Star } from "lucide-react";
+import { MapPin } from "lucide-react";
 import Image from "next/image";
+import PremiumMark from "@/components/shared/PremiumMark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { initials, money } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -28,15 +28,14 @@ export default function MenuCard({ item }: { item: MenuItem }) {
           />
         )}
         {item.soldOut && (
-          <span className="absolute bottom-3 left-3 rounded-full bg-stone-900/85 px-2.5 py-1 text-xs font-semibold text-white shadow-sm">
+          <span className="absolute bottom-3 left-3 -rotate-2 rounded-[4px] border-2 border-white/90 bg-stone-900/80 px-2 py-0.5 text-xs font-bold text-white">
             Sold out today
           </span>
         )}
-        <Badge className="absolute left-3 top-3 bg-background/90 text-foreground hover:bg-background/90">{item.category}</Badge>
+        {/* a menu tab on the edge of the photo */}
+        <span className="absolute left-0 top-4 rounded-r-md bg-background px-2.5 py-1 text-xs font-medium text-foreground">{item.category}</span>
         {item.vendor?.isPremium && (
-          <span className="absolute bottom-3 right-3 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-stone-900 shadow-sm">
-            <Star className="size-3 fill-amber-400 text-amber-400" /> Premium
-          </span>
+          <PremiumMark className="absolute bottom-3 right-3" />
         )}
         <FavoriteButton itemId={item._id} className="absolute right-3 top-3" />
       </div>

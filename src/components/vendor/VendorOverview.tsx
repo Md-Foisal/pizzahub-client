@@ -1,6 +1,6 @@
 "use client";
 
-import { CheckCircle2, ClipboardList, Crown, Pizza, PlusCircle } from "lucide-react";
+import { CheckCircle2, ClipboardList, Pizza, PlusCircle, Store } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ChartCard, SimpleBarChart, SimplePieChart } from "@/components/dashboard/Charts";
@@ -49,10 +49,10 @@ export default function VendorOverview() {
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
             <StatCard label="Total menu items" value={stats.totalItems} icon={Pizza} />
-            <StatCard label="Active items" value={stats.activeItems} icon={CheckCircle2} tone="green" hint={stats.plan === "premium" ? "Unlimited on Premium" : `${stats.activeItems}/3 on Free plan`} />
-            <StatCard label="Pending orders" value={stats.pendingOrders} icon={ClipboardList} tone="orange" />
-            <StatCard label="Accepted orders" value={stats.acceptedOrders} icon={CheckCircle2} tone="green" />
-            <StatCard label="Current plan" value={stats.plan} icon={Crown} tone="amber" hint={stats.plan === "premium" && stats.expiresAt ? `Renews ${shortDate(stats.expiresAt)}` : "Upgrade for unlimited items"} />
+            <StatCard label="Active items" value={stats.activeItems} icon={CheckCircle2} hint={stats.plan === "premium" ? "Unlimited on Premium" : `${stats.activeItems}/3 on Free plan`} />
+            <StatCard label="Pending orders" value={stats.pendingOrders} icon={ClipboardList} />
+            <StatCard label="Accepted orders" value={stats.acceptedOrders} icon={CheckCircle2} />
+            <StatCard label="Current plan" value={stats.plan} icon={Store} hint={stats.plan === "premium" && stats.expiresAt ? `Renews ${shortDate(stats.expiresAt)}` : "Upgrade for unlimited items"} />
           </div>
           <div className="mt-6 grid gap-6 xl:grid-cols-2">
             <ChartCard title="Orders in the last 7 days" text="New orders per day">

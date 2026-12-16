@@ -3,6 +3,7 @@
 import { CalendarDays, MapPin, Pizza, Store } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import PremiumMark from "@/components/shared/PremiumMark";
 import MenuCard, { MenuCardSkeleton } from "@/components/menu/MenuCard";
 import EmptyState from "@/components/shared/EmptyState";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -12,7 +13,7 @@ import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import RatingStars from "./RatingStars";
 import ShareButton from "./ShareButton";
-import { PremiumBadge, type Shop, type ShopItem } from "./VendorCard";
+import { type Shop, type ShopItem } from "./VendorCard";
 
 type Result = { vendor: Shop; items: ShopItem[] };
 
@@ -82,7 +83,7 @@ export default function VendorShop({ id }: { id: string }) {
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">{shop.name}</h1>
-                {shop.isPremium && <PremiumBadge />}
+                {shop.isPremium && <PremiumMark />}
               </div>
               <RatingStars value={shop.ratingAvg} count={shop.ratingCount} className="mt-3" />
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">

@@ -129,15 +129,15 @@ export default function Reports() {
       ) : (
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label="Revenue" value={money(report.totals.revenue)} icon={DollarSign} tone="green" hint={`From ${report.totals.accepted} accepted orders`} />
+            <StatCard label="Revenue" value={money(report.totals.revenue)} icon={DollarSign} hint={`From ${report.totals.accepted} accepted orders`} />
             <StatCard
               label="Orders"
               value={report.totals.orders}
               icon={ShoppingBag}
               hint={`${report.totals.pending} pending · ${report.totals.rejected} rejected · ${report.totals.cancelled} cancelled`}
             />
-            <StatCard label="Avg order value" value={money(report.totals.avgOrderValue)} icon={Receipt} tone="orange" />
-            <StatCard label="Acceptance rate" value={report.totals.acceptanceRate === null ? "—" : `${report.totals.acceptanceRate}%`} icon={CheckCircle2} tone="amber" hint="Accepted out of accepted + rejected" />
+            <StatCard label="Avg order value" value={money(report.totals.avgOrderValue)} icon={Receipt} />
+            <StatCard label="Acceptance rate" value={report.totals.acceptanceRate === null ? "—" : `${report.totals.acceptanceRate}%`} icon={CheckCircle2} hint="Accepted out of accepted + rejected" />
           </div>
 
           <div className="mt-6 grid gap-6 xl:grid-cols-2">

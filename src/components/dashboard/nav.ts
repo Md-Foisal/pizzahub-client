@@ -2,7 +2,7 @@ import {
   BarChart3,
   ClipboardList,
   CreditCard,
-  Crown,
+  Store,
   Heart,
   LayoutDashboard,
   type LucideIcon,
@@ -29,7 +29,7 @@ export const dashLinks: Record<Role, DashLink[]> = {
     { href: "/dashboard/vendor/coupons", label: "Coupons", icon: TicketPercent },
     { href: "/dashboard/vendor/reports", label: "Reports", icon: BarChart3 },
     { href: "/dashboard/vendor/reviews", label: "Reviews", icon: MessageSquare },
-    { href: "/dashboard/vendor/subscription", label: "Subscription", icon: Crown },
+    { href: "/dashboard/vendor/subscription", label: "Subscription", icon: Store },
     { href: "/dashboard/profile", label: "Profile Settings", icon: Settings },
   ],
   customer: [

@@ -1,10 +1,9 @@
 "use client";
 
-import { Crown } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import PremiumMark from "@/components/shared/PremiumMark";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { initials } from "@/lib/format";
 import type { Me } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -31,9 +30,9 @@ export default function Sidebar({ me, onNavigate }: { me: Me; onNavigate?: () =>
         <div className="min-w-0">
           <p className="truncate font-semibold">{me.name}</p>
           <div className="mt-0.5 flex items-center gap-1.5">
-            <Badge variant="secondary" className="capitalize">{me.role}</Badge>
+            <span className="text-sm text-muted-foreground capitalize">{me.role}</span>
             {me.role === "vendor" && me.subscriptionPlan === "premium" && (
-              <Badge className="gap-1 bg-amber-400 text-amber-950 hover:bg-amber-400"><Crown className="size-3" /> Premium</Badge>
+              <PremiumMark />
             )}
           </div>
         </div>

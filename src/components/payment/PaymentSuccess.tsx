@@ -1,9 +1,10 @@
 "use client";
 
-import { CheckCircle2, Crown, Loader2 } from "lucide-react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
+import PremiumMark from "@/components/shared/PremiumMark";
 import { Button } from "@/components/ui/button";
 import { api, errorMessage } from "@/lib/api";
 import { money } from "@/lib/format";
@@ -77,7 +78,7 @@ export default function PaymentSuccess() {
             <div className="mt-6 flex items-center justify-center gap-2 rounded-2xl bg-secondary/60 p-4 text-sm">
               {premium ? (
                 <>
-                  <Crown className="size-4 text-amber-500" /> Premium is active on your shop now
+                  <PremiumMark /> is active on your shop now
                 </>
               ) : (
                 <>

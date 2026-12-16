@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Crown, Loader2 } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import ConfirmDialog from "@/components/dashboard/ConfirmDialog";
@@ -74,11 +74,8 @@ export default function Subscription() {
           const current = (p.key === "premium") === isPremium;
           return (
             <div key={p.key} className={cn("relative flex flex-col rounded-3xl border bg-card p-7", p.key === "premium" && "border-primary shadow-lg")}>
-              {current && <span className="absolute right-5 top-5 rounded-full bg-secondary px-3 py-1 text-xs font-semibold">Current plan</span>}
-              <div className="flex items-center gap-2">
-                {p.key === "premium" && <Crown className="size-5 text-amber-500" />}
-                <h2 className="font-heading text-2xl font-semibold">{p.name}</h2>
-              </div>
+              {current && <span className="absolute right-7 top-8 text-sm font-medium text-muted-foreground">Current plan</span>}
+              <h2 className="font-heading text-2xl font-semibold">{p.name}</h2>
               <p className="text-sm text-muted-foreground">{p.blurb}</p>
               <p className="mt-5 font-heading text-4xl font-semibold">
                 {money(p.price)}<span className="text-base font-normal text-muted-foreground">/month</span>
@@ -91,7 +88,7 @@ export default function Subscription() {
               <div className="mt-7">
                 {p.key === "premium" && !isPremium && (
                   <Button className="h-11 w-full rounded-full" onClick={upgrade} disabled={busy}>
-                    {busy ? <Loader2 className="size-4 animate-spin" /> : <Crown className="size-4" />} Upgrade to Premium
+                    {busy && <Loader2 className="size-4 animate-spin" />} Upgrade to Premium
                   </Button>
                 )}
                 {p.key === "premium" && isPremium && (

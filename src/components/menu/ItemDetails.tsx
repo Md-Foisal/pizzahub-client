@@ -1,12 +1,12 @@
 "use client";
 
-import { ArrowLeft, Crown, MapPin, ShoppingBag, Star, Tag } from "lucide-react";
+import { ArrowLeft, MapPin, ShoppingBag, Star } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import PremiumMark from "@/components/shared/PremiumMark";
 import EmptyState from "@/components/shared/EmptyState";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { api, ApiError } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
@@ -93,10 +93,10 @@ export default function ItemDetails({ id }: { id: string }) {
         <ItemGallery id={id} images={item.images} name={item.itemName} />
 
         <div>
-          <div className="flex flex-wrap gap-2">
-            <Badge variant="secondary" className="gap-1"><Tag className="size-3" /> {item.category}</Badge>
+          <div className="flex flex-wrap items-center gap-3">
+            <p className="text-sm font-medium text-muted-foreground">{item.category}</p>
             {item.vendor?.isPremium && (
-              <Badge className="gap-1 bg-amber-400 text-amber-950 hover:bg-amber-400"><Crown className="size-3" /> Premium shop</Badge>
+              <PremiumMark />
             )}
           </div>
           <h1 className="mt-4 font-heading text-4xl font-semibold tracking-tight">{item.itemName}</h1>

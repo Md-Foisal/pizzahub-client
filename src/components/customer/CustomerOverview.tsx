@@ -42,9 +42,9 @@ export default function CustomerOverview() {
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Total orders" value={stats.total} icon={Receipt} />
-            <StatCard label="Pending" value={stats.pending} icon={Clock} tone="amber" />
-            <StatCard label="Accepted" value={stats.accepted} icon={CheckCircle2} tone="green" />
-            <StatCard label="Rejected" value={stats.rejected} icon={XCircle} tone="orange" hint={stats.cancelled ? `${stats.cancelled} cancelled by you` : undefined} />
+            <StatCard label="Pending" value={stats.pending} icon={Clock} />
+            <StatCard label="Accepted" value={stats.accepted} icon={CheckCircle2} />
+            <StatCard label="Rejected" value={stats.rejected} icon={XCircle} hint={stats.cancelled ? `${stats.cancelled} cancelled by you` : undefined} />
           </div>
           <div className="mt-6 grid gap-6 xl:grid-cols-2">
             <ChartCard title="Your orders this week" text="Orders placed per day">

@@ -1,20 +1,34 @@
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
-const styles: Record<string, string> = {
-  pending: "bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300",
-  approved: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300",
-  accepted: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300",
-  paid: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300",
-  rejected: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300",
-  failed: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300",
-  cancelled: "bg-zinc-200 text-zinc-700 dark:bg-zinc-500/20 dark:text-zinc-300",
-  inactive: "bg-zinc-200 text-zinc-700 dark:bg-zinc-500/20 dark:text-zinc-300",
-  expired: "bg-zinc-200 text-zinc-700 dark:bg-zinc-500/20 dark:text-zinc-300",
-  blocked: "bg-red-100 text-red-800 dark:bg-red-500/15 dark:text-red-300",
-  active: "bg-green-100 text-green-800 dark:bg-green-500/15 dark:text-green-300",
+// ink colours, the word itself always says the status.
+// the second one is for dark mode, paper slips stay light so they skip it
+const styles: Record<string, [string, string]> = {
+  pending: ["text-amber-800", "dark:text-amber-300"],
+  approved: ["text-green-800", "dark:text-green-300"],
+  accepted: ["text-green-800", "dark:text-green-300"],
+  paid: ["text-green-800", "dark:text-green-300"],
+  rejected: ["text-red-800", "dark:text-red-300"],
+  failed: ["text-red-800", "dark:text-red-300"],
+  cancelled: ["text-zinc-700", "dark:text-zinc-300"],
+  inactive: ["text-zinc-700", "dark:text-zinc-300"],
+  expired: ["text-zinc-700", "dark:text-zinc-300"],
+  blocked: ["text-red-800", "dark:text-red-300"],
+  active: ["text-green-800", "dark:text-green-300"],
 };
 
-export default function StatusBadge({ status }: { status: string }) {
-  return <Badge className={cn("border-0 capitalize", styles[status] || "bg-muted text-foreground")}>{status}</Badge>;
+export default function StatusBadge({ status, onPaper }: { status: string; onPaper?: boolean }) {
+  const [ink, night] = styles[status] || ["text-stone-700", "dark:text-stone-300"];
+  return (
+    <span
+      className={cn(
+        "inline-block -rotate-2 rounded-[4px] border-[1.5px] border-current px-1.5 py-[3px] font-heading text-[11px] leading-none font-bold tracking-wide uppercase",
+        // dashed while nobody has decided yet
+        status === "pending" && "border-dashed",
+        ink,
+        !onPaper && night,
+      )}
+    >
+      {status}
+    </span>
+  );
 }

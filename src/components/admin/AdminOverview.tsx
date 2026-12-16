@@ -41,11 +41,11 @@ export default function AdminOverview() {
         <>
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard label="Registered users" value={stats.totalUsers} icon={Users} />
-            <StatCard label="Vendors" value={stats.totalVendors} icon={Store} tone="orange" />
-            <StatCard label="Customers" value={stats.totalCustomers} icon={UserRound} tone="green" />
+            <StatCard label="Vendors" value={stats.totalVendors} icon={Store} />
+            <StatCard label="Customers" value={stats.totalCustomers} icon={UserRound} />
             <StatCard label="Menu items" value={stats.totalItems} icon={Pizza} />
-            <StatCard label="Pending items" value={stats.pendingItems} icon={ClipboardCheck} tone="amber" hint="Waiting for review" />
-            <StatCard label="Transactions" value={stats.totalTransactions} icon={CreditCard} tone="green" hint={`${money(stats.revenue)} earned`} />
+            <StatCard label="Pending items" value={stats.pendingItems} icon={ClipboardCheck} hint="Waiting for review" />
+            <StatCard label="Transactions" value={stats.totalTransactions} icon={CreditCard} hint={`${money(stats.revenue)} earned`} />
           </div>
           <div className="mt-6 grid gap-6 xl:grid-cols-3">
             <div className="xl:col-span-3">
