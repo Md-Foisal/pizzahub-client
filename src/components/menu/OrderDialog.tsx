@@ -13,6 +13,7 @@ import { api, errorMessage } from "@/lib/api";
 import { money, shortDate, todayInput } from "@/lib/format";
 import type { CouponCheck, MenuItem, Order } from "@/lib/types";
 import { orderSchema } from "@/lib/validation";
+import { playSendoff, preloadSendoff } from "./SendoffHost";
 
 // step 1 is the order form, step 2 is a demo checkout (no real card is charged)
 interface Props {
@@ -73,6 +74,7 @@ export default function OrderDialog({ item, open, onOpenChange, initial }: Props
     setErrors(errs);
     if (Object.keys(errs).length) return;
     setStep(2);
+    preloadSendoff();
   }
 
   async function pay() {
@@ -85,6 +87,11 @@ export default function OrderDialog({ item, open, onOpenChange, initial }: Props
       });
       toast.success("Order placed! The shop will confirm it soon.");
       onOpenChange(false);
+      playSendoff({
+        image: item.images?.[0],
+        shop: item.vendor?.businessName || item.vendor?.name,
+        pizza: !/sides|beverages/i.test(item.category),
+      });
       router.push("/dashboard/customer/orders");
     } catch (e) {
       const msg = errorMessage(e);
