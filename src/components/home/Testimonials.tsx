@@ -20,6 +20,13 @@ async function latestReviews() {
   return lists.flat();
 }
 
+// every slip gets its own draught, so they never move together
+const DRAUGHTS: (React.CSSProperties & Record<`--${string}`, string>)[] = [
+  { "--swing": "1.5deg", "--pace": "9s", "--since": "-2s" },
+  { "--swing": "-1.2deg", "--pace": "11.5s", "--since": "-7s" },
+  { "--swing": "1.6deg", "--pace": "10.2s", "--since": "-4.5s" },
+];
+
 export default function Testimonials() {
   const [slips, setSlips] = useState<Slip[] | null>(null);
   const box = useRef<HTMLElement>(null);
@@ -45,11 +52,12 @@ export default function Testimonials() {
     <section ref={box} className="container-x py-16 md:py-20">
       <SectionHeading title="What people said" text="The latest reviews from the menu." />
       {/* order rail above the counter, the slips hang from it */}
-      <div className="mt-8 h-3 rounded-full bg-[linear-gradient(180deg,#B9AE9C,#EFE9DC_35%,#8B8172)] shadow-sm" />
-      <div className="relative -mt-1.5 grid min-h-56 items-start gap-x-6 gap-y-5 px-2 sm:px-5 md:grid-cols-3">
+      <div className="relative z-10 mt-8 h-3 rounded-full bg-[linear-gradient(180deg,#B9AE9C,#EFE9DC_35%,#8B8172)] shadow-sm" />
+      <div className="relative -mt-2 grid min-h-56 items-start gap-x-6 gap-y-5 px-2 sm:px-5 md:grid-cols-3">
         {slips?.map((r, i) => (
-          <Reveal key={r._id} delay={i * 0.08}>
-            <figure className="slip px-6 pt-6 pb-8">
+          <Reveal key={r._id} delay={i * 0.08} className="relative">
+            <span aria-hidden className="slip-clip" />
+            <figure className="slip sway px-6 pt-8 pb-8" style={DRAUGHTS[i % DRAUGHTS.length]}>
               <Link href={`/menu/${r.item._id}`} className="font-heading text-lg leading-snug font-bold underline-offset-4 hover:underline">
                 {r.item.itemName}
               </Link>
