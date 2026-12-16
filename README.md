@@ -86,7 +86,8 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 - A small shop door that opens on the first visit, a candle that you light for dark mode, and a pizza on the home page where every slice opens a category.
 - After an order the pizza box closes and leaves on a scooter, while the orders page opens behind it.
 - The same scooter rides to the current step on the order page.
-- The order card on the home page is a whole trip: a rider with a stack of pizzas goes from placed to accepted to the door, and the bar and label follow.
+- The order card on the home page is a whole trip: a rider with a stack of pizzas leaves the pizzeria and rides down the street to the customer's door. The road is the progress bar, and the windows light up at night.
+- Day and night change slowly: the dark sinks from the top when you light the candle, and the morning rises from the bottom when you blow it out.
 - Review slips hang from an order rail and sway a little, as if the door just opened.
 - Open an item from the menu and its card photo grows into the big one.
 - Messages pop up as torn kitchen slips with a rubber stamp, order status is a stamp too, and Premium shops get a window sticker.
