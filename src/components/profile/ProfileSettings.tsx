@@ -1,6 +1,7 @@
 "use client";
 
 import { Camera, Check, Paintbrush, Store } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -15,12 +16,32 @@ import { cn } from "@/lib/utils";
 import EditableRow, { Row } from "./EditableRow";
 import KitchenTicket from "./KitchenTicket";
 import PhotoDialog from "./PhotoDialog";
-import TableTop, { CLOTHS } from "./TableTop";
+import TableTop, { CLOTHS, COVER_PHOTOS, coverSrc } from "./TableTop";
 
 const ABOUT_MAX = 160;
 const fields = (me: Me) => ({ name: me.name, businessName: me.businessName || "", address: me.address || "", about: me.about || "" });
 
 type Field = keyof ReturnType<typeof fields>;
+
+// one cover in the picker, a drawn cloth or a photo
+function CoverChoice({ name, on, onPick, cloth, children }: { name: string; on: boolean; onPick: () => void; cloth?: string; children?: React.ReactNode }) {
+  return (
+    <button type="button" aria-pressed={on} onClick={() => !on && onPick()} className="group text-left outline-none">
+      <span
+        className={cn(
+          "relative block h-20 rounded-lg border transition-shadow group-focus-visible:ring-3 group-focus-visible:ring-ring",
+          cloth && "cloth",
+          on ? "ring-2 ring-primary ring-offset-2 ring-offset-popover" : "group-hover:shadow-md",
+        )}
+        data-cloth={cloth}
+      >
+        {children}
+        {on && <Check className="absolute right-1.5 bottom-1.5 size-5 rounded-full bg-primary p-1 text-primary-foreground" strokeWidth={3} />}
+      </span>
+      <span className={cn("mt-2 block text-xs", on ? "font-semibold" : "text-muted-foreground")}>{name}</span>
+    </button>
+  );
+}
 
 export default function ProfileSettings() {
   const { me, setMe } = useDashboardMe();
@@ -28,6 +49,7 @@ export default function ProfileSettings() {
   const [google, setGoogle] = useState<boolean | null>(null);
   const vendor = me.role === "vendor";
   const customer = me.role === "customer";
+  const cover = me.cover || "tomato";
 
   const saved = fields(me);
   const dirty = (Object.keys(form) as Field[]).some((k) => form[k].trim() !== saved[k]);
@@ -119,7 +141,7 @@ export default function ProfileSettings() {
         </div>
         <PhotoDialog
           title="Your table"
-          text={vendor ? "Customers see this on top of your shop page." : "Pick a tablecloth or use a photo of your own."}
+          text={vendor ? "Customers see this on top of your shop page." : "Pick a tablecloth, a ready photo, or use one of your own."}
           ratio={5 / 2}
           width={1600}
           onSave={async (cover) => !!(await patch({ cover }, "Cover updated"))}
@@ -130,17 +152,16 @@ export default function ProfileSettings() {
           }
         >
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-            {CLOTHS.map((c) => {
-              const on = (me.cover || "tomato") === c.id;
-              return (
-                <button key={c.id} type="button" aria-pressed={on} onClick={() => !on && patch({ cover: c.id }, `${c.name} it is`)} className="group text-left outline-none">
-                  <span className={cn("cloth block h-20 rounded-lg border transition-shadow group-focus-visible:ring-3 group-focus-visible:ring-ring", on ? "ring-2 ring-primary ring-offset-2 ring-offset-popover" : "group-hover:shadow-md")} data-cloth={c.id}>
-                    {on && <Check className="absolute right-1.5 bottom-1.5 size-5 rounded-full bg-primary p-1 text-primary-foreground" strokeWidth={3} />}
-                  </span>
-                  <span className={cn("mt-2 block text-xs", on ? "font-semibold" : "text-muted-foreground")}>{c.name}</span>
-                </button>
-              );
-            })}
+            {CLOTHS.map((c) => (
+              <CoverChoice key={c.id} name={c.name} on={cover === c.id} onPick={() => patch({ cover: c.id }, `${c.name} it is`)} cloth={c.id} />
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {COVER_PHOTOS.map((c) => (
+              <CoverChoice key={c.id} name={c.name} on={cover === c.id} onPick={() => patch({ cover: c.id }, `${c.name} it is`)}>
+                <Image src={coverSrc(c.id)} alt="" fill sizes="(max-width: 640px) 45vw, 150px" className="rounded-[inherit] object-cover" />
+              </CoverChoice>
+            ))}
           </div>
         </PhotoDialog>
       </TableTop>

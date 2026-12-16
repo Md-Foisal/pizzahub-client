@@ -12,7 +12,22 @@ export const CLOTHS = [
   { id: "slate", name: "Slate board" },
 ] as const;
 
-const isPhoto = (cover?: string | null): cover is string => !!cover?.startsWith("https://");
+// ready photos for anyone without one of their own, files in public/covers. same names as COVER_PHOTOS on the server
+export const COVER_PHOTOS = [
+  { id: "oven", name: "Wood oven" },
+  { id: "dough", name: "Fresh dough" },
+  { id: "pizza", name: "Pizza board" },
+  { id: "terrace", name: "Terrace table" },
+] as const;
+
+export const coverSrc = (id: string) => `/covers/${id}.webp`;
+
+// the picture behind the table, or nothing when it's a drawn cloth
+function photoOf(cover?: string | null) {
+  if (!cover) return null;
+  if (cover.startsWith("https://")) return cover;
+  return COVER_PHOTOS.some((p) => p.id === cover) ? coverSrc(cover) : null;
+}
 
 function Fork() {
   return (
@@ -42,10 +57,10 @@ interface Props {
 
 // the cover is a table laid for one: cloth, plate with the photo on it, fork and knife
 export default function TableTop({ cover, image, name, plateAction, children, className }: Props) {
-  const photo = isPhoto(cover);
+  const photo = photoOf(cover);
   return (
     <div className={cn("cloth grid overflow-hidden", className)} data-cloth={photo ? undefined : cover || "tomato"}>
-      {photo && <Image src={cover} alt="" fill priority sizes="(max-width: 1024px) 100vw, 1100px" className="-z-10 object-cover" />}
+      {photo && <Image src={photo} alt="" fill priority sizes="(max-width: 1024px) 100vw, 1100px" className="-z-10 object-cover" />}
       <div className="flex min-w-0 flex-col items-center justify-center gap-6 px-5 py-8 sm:flex-row sm:justify-start sm:gap-10 sm:px-10">
         <div className="flex shrink-0 items-center gap-3 sm:gap-4">
           <Fork />

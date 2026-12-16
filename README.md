@@ -92,7 +92,7 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 - Messages pop up as torn kitchen slips with a rubber stamp, order status is a stamp too, and Premium shops get a window sticker.
 - Each place has its own light: lamps over the menu, sun through the window at the shops, an evening glow at sign in, and a plain back office.
 - Profile lines are plain text. Click one and only that line opens, Enter saves it, Escape puts it back.
-- A profile is a table laid for you: your photo on the plate, a name card, and a tablecloth you pick (or your own photo). Photos can be moved and zoomed before saving. Vendors get the same table on top of their shop page.
+- A profile is a table laid for you: your photo on the plate, a name card, and a cover you pick: a drawn tablecloth, one of four ready photos (from Unsplash), or your own photo. Photos can be moved and zoomed before saving. Vendors get the same table on top of their shop page.
 - Customers can save a delivery address, the order form fills it in.
 - The home page shows the latest reviews from the menu, hanging on an order rail.
 - The animations stay off when the device asks for reduced motion.
