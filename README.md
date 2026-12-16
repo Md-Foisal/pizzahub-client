@@ -5,6 +5,7 @@ PizzaHub is a pizza ordering and delivery platform. Customers find local pizza s
 This repo is the Next.js frontend. The API lives in a separate repo.
 
 - Live site: https://pizzahub-dhaka.vercel.app
+- Demo video: https://youtu.be/xIaD8_WPDvQ
 - Client repo: https://github.com/Md-Foisal/pizzahub-client
 - Server repo: https://github.com/Md-Foisal/pizzahub-server
 
