@@ -86,9 +86,12 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 - A small shop door that opens on the first visit, a candle that you light for dark mode, and a pizza on the home page where every slice opens a category.
 - After an order the pizza box closes and leaves on a scooter, while the orders page opens behind it.
 - The same scooter rides to the current step on the order page.
+- The order card on the home page is a whole trip: a rider with a stack of pizzas goes from placed to accepted to the door, and the bar and label follow.
+- Review slips hang from an order rail and sway a little, as if the door just opened.
 - Open an item from the menu and its card photo grows into the big one.
 - Messages pop up as torn kitchen slips with a rubber stamp, order status is a stamp too, and Premium shops get a window sticker.
 - Each place has its own light: lamps over the menu, sun through the window at the shops, an evening glow at sign in, and a plain back office.
+- Profile lines are plain text. Click one and only that line opens, Enter saves it, Escape puts it back.
 - A profile is a table laid for you: your photo on the plate, a name card, and a tablecloth you pick (or your own photo). Photos can be moved and zoomed before saving. Vendors get the same table on top of their shop page.
 - Customers can save a delivery address, the order form fills it in.
 - The home page shows the latest reviews from the menu, hanging on an order rail.
