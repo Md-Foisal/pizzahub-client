@@ -1,5 +1,5 @@
-import { ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
+import PremiumMark from "@/components/shared/PremiumMark";
 import Reveal from "@/components/shared/Reveal";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -13,7 +13,7 @@ const plans = [
 export default function VendorBand() {
   return (
     <section className="container-x py-8 md:py-12">
-      <Reveal className="grid items-center gap-8 rounded-[2rem] bg-[oklch(0.22_0.02_40)] p-8 text-white sm:p-10 md:p-12 lg:grid-cols-[1.2fr_0.8fr] dark:border dark:bg-card">
+      <Reveal className="grid items-center gap-8 rounded-2xl bg-[oklch(0.22_0.02_40)] p-8 text-white sm:p-10 md:p-12 lg:grid-cols-[1.2fr_0.8fr] dark:border dark:bg-card">
         <div>
           <h2 className="font-heading text-3xl font-semibold leading-tight md:text-4xl lg:text-[2.75rem]">
             Own a pizza shop?
@@ -24,9 +24,7 @@ export default function VendorBand() {
             List your menu for free. Go Premium to get a badge, unlimited items and a spot in the featured section.
           </p>
           <Button asChild className="mt-6 h-11 rounded-full px-6">
-            <Link href="/signup">
-              List your restaurant <ArrowRight className="size-4" />
-            </Link>
+            <Link href="/signup">List your restaurant</Link>
           </Button>
         </div>
 
@@ -40,10 +38,7 @@ export default function VendorBand() {
               )}
             >
               <div>
-                <p className="flex items-center gap-1.5 text-lg font-semibold">
-                  {p.name}
-                  {p.pro && <Star className="size-4 fill-amber-400 text-amber-400" />}
-                </p>
+                <p className="text-lg font-semibold">{p.pro ? <PremiumMark className="mb-1.5 origin-left scale-125" /> : p.name}</p>
                 <p className="text-sm text-white/60">{p.text}</p>
               </div>
               <p className="shrink-0 text-lg font-semibold">{p.price}</p>

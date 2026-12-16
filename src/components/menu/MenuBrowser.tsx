@@ -90,8 +90,7 @@ export default function MenuBrowser() {
   return (
     <div className="container-x py-10 md:py-14">
       <div className="max-w-2xl">
-        <p className="eyebrow">Browse menu</p>
-        <h1 className="section-title mt-2">Every pie in town, one page</h1>
+        <h1 className="section-title">Every pie in town, one page</h1>
         <p className="section-sub">Search what you feel like, then narrow it down by category or area.</p>
       </div>
 

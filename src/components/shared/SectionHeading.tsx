@@ -1,13 +1,11 @@
 import { cn } from "@/lib/utils";
 
 export default function SectionHeading({
-  eyebrow,
   title,
   text,
   center,
   className,
 }: {
-  eyebrow?: string;
   title: string;
   text?: string;
   center?: boolean;
@@ -15,8 +13,7 @@ export default function SectionHeading({
 }) {
   return (
     <div className={cn(center && "mx-auto text-center", className)}>
-      {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-      <h2 className="section-title mt-2">{title}</h2>
+      <h2 className="section-title">{title}</h2>
       {text && <p className={cn("section-sub", center && "mx-auto")}>{text}</p>}
     </div>
   );

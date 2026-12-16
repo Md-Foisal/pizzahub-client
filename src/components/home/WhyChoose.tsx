@@ -1,63 +1,44 @@
-import { CalendarCheck, ChefHat, ShieldCheck } from "lucide-react";
 import Image from "next/image";
+import StatusBadge from "@/components/dashboard/StatusBadge";
 import Reveal from "@/components/shared/Reveal";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { heroImage } from "./images";
 
-// order states a customer can see on the dashboard
-const statuses = [
-  { label: "Pending", className: "bg-amber-100 text-amber-800 dark:bg-amber-400/15 dark:text-amber-300" },
-  { label: "Accepted", className: "bg-emerald-100 text-emerald-800 dark:bg-emerald-400/15 dark:text-emerald-300" },
-  { label: "Rejected", className: "bg-red-100 text-red-700 dark:bg-red-400/15 dark:text-red-300" },
+const reasons = [
+  { title: "Real local kitchens", text: "Every pizza comes from a neighbourhood shop, and every menu item is checked before it goes live." },
+  { title: "Your day, your time", text: "Birthday on friday? Pick the delivery date now and forget about it." },
+  { title: "Safe and simple", text: "Your account and orders stay private. Only you and the shop can see them." },
+  { title: "Clear status, always", text: "You see it on your dashboard the moment the shop decides.", stamps: ["pending", "accepted", "rejected"] },
 ];
 
+// reads like the board next to the counter: one big pizza and a plain list
 export default function WhyChoose() {
   return (
     <section className="container-x py-16 md:py-20">
-      <SectionHeading eyebrow="Why PizzaHub" title="Why Choose PizzaHub?" text="Built for people who just want good pizza without the hassle, and for small shops who want more customers." />
-
-      {/* bento: tall red tile on the left, three smaller tiles around it */}
-      <div className="mt-10 grid auto-rows-[minmax(180px,auto)] gap-5 md:grid-cols-3">
-        <Reveal className="relative flex min-h-[380px] flex-col justify-between overflow-hidden rounded-3xl bg-primary p-7 text-primary-foreground md:row-span-2">
-          <div className="relative z-10 max-w-[16rem]">
-            <ChefHat className="size-7" />
-            <h3 className="mt-4 font-heading text-2xl font-semibold">Real local kitchens</h3>
-            <p className="mt-2 text-sm leading-relaxed opacity-85">Every pizza comes from a neighbourhood shop, and every menu item is checked before it goes live.</p>
-          </div>
-          <p className="relative z-10 font-heading text-6xl font-bold tracking-tight">100%</p>
-          {/* pizza peeking out of the corner */}
-          <div className="pointer-events-none absolute -bottom-16 -right-16 size-64 overflow-hidden rounded-full border-8 border-white/20 shadow-2xl sm:size-72">
-            <Image src={heroImage} alt="" fill sizes="300px" className="object-cover" />
+      <div className="grid overflow-hidden rounded-2xl bg-[#B52D17] text-[#FFF8E9] lg:grid-cols-[0.8fr_1.2fr]">
+        <Reveal className="relative min-h-56 overflow-hidden lg:min-h-0">
+          <div className="absolute left-1/2 top-8 aspect-square w-[115%] -translate-x-1/2 overflow-hidden rounded-full shadow-2xl lg:left-auto lg:right-12 lg:top-1/2 lg:w-[130%] lg:-translate-y-1/2 lg:translate-x-0">
+            <Image src={heroImage} alt="" fill sizes="(max-width: 1024px) 115vw, 640px" className="object-cover" />
           </div>
         </Reveal>
-
-        <Reveal delay={0.06} className="flex flex-col justify-between rounded-3xl bg-emerald-50 p-7 dark:bg-emerald-400/10">
-          <CalendarCheck className="size-6 text-emerald-700 dark:text-emerald-300" />
-          <div className="mt-6">
-            <h3 className="font-heading text-xl font-semibold">Your day, your time</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Birthday on friday? Pick the delivery date now and forget about it.</p>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.12} className="flex flex-col justify-between rounded-3xl bg-amber-50 p-7 dark:bg-amber-400/10">
-          <ShieldCheck className="size-6 text-amber-700 dark:text-amber-300" />
-          <div className="mt-6">
-            <h3 className="font-heading text-xl font-semibold">Safe and simple</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Your account and orders stay private. Only you and the shop can see them.</p>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.18} className="flex flex-col justify-between gap-6 rounded-3xl border bg-card p-7 md:col-span-2">
-          <div>
-            <h3 className="font-heading text-xl font-semibold">Clear status, always</h3>
-            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">Pending, accepted or rejected, you see it on your dashboard the moment the shop decides.</p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {statuses.map((s) => (
-              <span key={s.label} className={`rounded-full px-3 py-1 text-xs font-semibold ${s.className}`}>{s.label}</span>
+        <div className="bg-[#B52D17] p-7 sm:p-10 lg:bg-transparent lg:pl-4">
+          <SectionHeading title="Why Choose PizzaHub?" />
+          <dl className="mt-6 divide-y divide-[#FFF8E9]/25 border-t border-[#FFF8E9]/25">
+            {reasons.map((r, i) => (
+              <Reveal key={r.title} delay={i * 0.06} className="grid gap-x-6 gap-y-1 py-5 sm:grid-cols-[12rem_1fr]">
+                <dt className="font-heading text-lg leading-snug font-semibold">{r.title}</dt>
+                <dd className="leading-relaxed text-[#FFF8E9]/90">
+                  {r.text}
+                  {r.stamps && (
+                    <span className="slip mt-4 flex w-fit gap-4 px-4 pt-3 pb-4">
+                      {r.stamps.map((s) => <StatusBadge key={s} status={s} onPaper />)}
+                    </span>
+                  )}
+                </dd>
+              </Reveal>
             ))}
-          </div>
-        </Reveal>
+          </dl>
+        </div>
       </div>
     </section>
   );

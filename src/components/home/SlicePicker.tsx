@@ -133,7 +133,7 @@ export default function SlicePicker({ counts }: { counts: Record<string, number>
               <small className="text-[10px] text-muted-foreground sm:text-xs">Slice {active! + 1} of 6</small>
               <b className="my-0.5 font-heading text-[13px] leading-tight font-bold sm:text-lg">{current.name}</b>
               <em className="text-[10.5px] font-semibold not-italic text-primary sm:text-[13px]">
-                {count === null ? "Browse" : `${count} ${count === 1 ? "item" : "items"} · Browse`} →
+                {count === null ? "Browse" : `${count} ${count === 1 ? "item" : "items"} · Browse`}
               </em>
             </Link>
           ) : (
@@ -146,7 +146,7 @@ export default function SlicePicker({ counts }: { counts: Record<string, number>
         </div>
       </div>
       <p className="absolute inset-x-0 bottom-0 text-center text-xs text-muted-foreground sm:text-sm">
-        ↑ every slice is a category, tap one to browse
+        Every slice is a category, tap one to browse
       </p>
     </div>
   );

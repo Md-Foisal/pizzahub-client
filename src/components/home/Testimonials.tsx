@@ -1,53 +1,62 @@
-import { Star } from "lucide-react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import Reveal from "@/components/shared/Reveal";
 import SectionHeading from "@/components/shared/SectionHeading";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { initials } from "@/lib/format";
+import { api } from "@/lib/api";
+import { shortDate } from "@/lib/format";
+import type { MenuItem, Review } from "@/lib/types";
 
-const face = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=100&q=70`;
+type Slip = Review & { item: MenuItem };
 
-const reviews = [
-  {
-    name: "Nora James",
-    role: "Regular customer, Brooklyn",
-    photo: face("1494790108377-be9c29b29330"),
-    text: "Ordered on tuesday for friday's game night. The shop accepted in about 20 minutes and the pizza came right on time, still hot.",
-  },
-  {
-    name: "Alex Hart",
-    role: "Regular customer, Midtown",
-    photo: face("1507003211169-0a1dd7228f2d"),
-    text: "Love that I can filter by area. Found a tiny place two blocks away that makes the best margherita I've had in years.",
-  },
-  {
-    name: "Sofia Romano",
-    role: "Shop owner, Soho",
-    photo: face("1438761681033-6461ffad8d80"),
-    text: "PizzaHub got us our first online customers. Listing took ten minutes and the dashboard is simple enough for my staff too.",
-  },
-];
+// the latest review of three different dishes, straight from the menu. low ratings show up too
+async function latestReviews() {
+  const { items } = await api<{ items: MenuItem[] }>("/api/menu/featured");
+  const rated = items.filter((i) => i.ratingCount).slice(0, 3);
+  const lists = await Promise.all(
+    rated.map((item) => api<{ reviews: Review[] }>(`/api/reviews/${item._id}`).then((d) => d.reviews.filter((r) => r.comment).slice(0, 1).map((r) => ({ ...r, item })))),
+  );
+  return lists.flat();
+}
 
 export default function Testimonials() {
+  const [slips, setSlips] = useState<Slip[] | null>(null);
+  const box = useRef<HTMLElement>(null);
+
+  // last section of the page, so it waits until someone scrolls near it
+  useEffect(() => {
+    if (!box.current) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        io.disconnect();
+        latestReviews().then(setSlips).catch(() => setSlips([]));
+      },
+      { rootMargin: "600px" },
+    );
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+
+  if (slips?.length === 0) return null;
+
   return (
-    <section className="container-x py-16 md:py-20">
-      <SectionHeading center eyebrow="Reviews" title="People keep coming back" text="A few words from customers and shop owners." />
-      <div className="mt-10 grid gap-5 md:grid-cols-3">
-        {reviews.map((r, i) => (
-          <Reveal key={r.name} delay={i * 0.08} className="h-full">
-            <figure className="flex h-full flex-col rounded-3xl border bg-card p-7">
-              <div className="flex gap-0.5 text-amber-400" role="img" aria-label="5 out of 5 stars">
-                {Array.from({ length: 5 }).map((_, s) => <Star key={s} className="size-4 fill-current" />)}
-              </div>
-              <blockquote className="mt-4 flex-1 leading-relaxed">&ldquo;{r.text}&rdquo;</blockquote>
-              <figcaption className="mt-6 flex items-center gap-3">
-                <Avatar className="size-10">
-                  <AvatarImage src={r.photo} alt={r.name} />
-                  <AvatarFallback className="bg-secondary text-secondary-foreground">{initials(r.name)}</AvatarFallback>
-                </Avatar>
-                <div>
-                  <p className="font-semibold">{r.name}</p>
-                  <p className="text-sm text-muted-foreground">{r.role}</p>
-                </div>
+    <section ref={box} className="container-x py-16 md:py-20">
+      <SectionHeading title="What people said" text="The latest reviews from the menu." />
+      {/* order rail above the counter, the slips hang from it */}
+      <div className="mt-8 h-3 rounded-full bg-[linear-gradient(180deg,#B9AE9C,#EFE9DC_35%,#8B8172)] shadow-sm" />
+      <div className="relative -mt-1.5 grid min-h-56 items-start gap-x-6 gap-y-5 px-2 sm:px-5 md:grid-cols-3">
+        {slips?.map((r, i) => (
+          <Reveal key={r._id} delay={i * 0.08}>
+            <figure className="slip px-6 pt-6 pb-8">
+              <Link href={`/menu/${r.item._id}`} className="font-heading text-lg leading-snug font-bold underline-offset-4 hover:underline">
+                {r.item.itemName}
+              </Link>
+              <p className="text-sm">{r.rating} out of 5</p>
+              <blockquote className="mt-4 border-t-2 border-dashed border-[#2b211b]/25 pt-4 leading-relaxed">{r.comment}</blockquote>
+              <figcaption className="mt-4 text-sm opacity-80">
+                {r.name}, {shortDate(r.createdAt)}
               </figcaption>
             </figure>
           </Reveal>

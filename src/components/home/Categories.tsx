@@ -18,7 +18,7 @@ export default function Categories() {
   return (
     <section className="bg-secondary/40 py-16 md:py-20">
       <div className="container-x">
-        <SectionHeading center eyebrow="Categories" title="What are you craving?" text="Jump straight into a category and see everything nearby." />
+        <SectionHeading title="What are you craving?" text="Jump straight into a category and see everything nearby." />
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {CATEGORIES.map((c, i) => (
             <Reveal key={c} delay={(i % 3) * 0.07} className="h-full">

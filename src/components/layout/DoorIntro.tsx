@@ -290,7 +290,7 @@ export default function DoorIntro() {
             className="pointer-events-auto absolute bottom-[12%] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full px-[26px] py-3.5 text-[15px] font-semibold outline-offset-4 focus-visible:outline-2 focus-visible:outline-amber-300"
             style={{ background: CREAM, color: "#1C1917", boxShadow: "0 10px 30px #0008" }}
           >
-            Push the door →
+            Push the door
           </button>
           <button
             type="button"

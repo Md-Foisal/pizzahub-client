@@ -36,8 +36,7 @@ export default function VendorList() {
   return (
     <div className="container-x py-10 md:py-14">
       <div className="max-w-2xl">
-        <p className="eyebrow">Restaurants</p>
-        <h1 className="section-title mt-2">The kitchens behind the pies</h1>
+        <h1 className="section-title">The kitchens behind the pies</h1>
         <p className="section-sub">Every local shop on PizzaHub. Open one to see its full menu.</p>
       </div>
 

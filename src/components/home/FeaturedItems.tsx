@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import MenuCard, { MenuCardSkeleton } from "@/components/menu/MenuCard";
@@ -27,11 +26,9 @@ export default function FeaturedItems() {
   return (
     <section className="container-x py-16 md:py-20">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <SectionHeading eyebrow="Featured" title="Out of the oven this week" text="Hand picked pies from our partner kitchens. Premium shops show up first." />
+        <SectionHeading title="Out of the oven this week" text="Hand picked pies from our partner kitchens. Premium shops show up first." />
         <Button variant="outline" asChild className="rounded-full">
-          <Link href="/menu">
-            See full menu <ArrowRight className="size-4" />
-          </Link>
+          <Link href="/menu">See full menu</Link>
         </Button>
       </div>
 
