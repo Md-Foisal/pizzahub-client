@@ -175,10 +175,40 @@
   }
   /* the order in the hero: placed, accepted, at the door. without motion it stands still on the way */
   .trip-rider {
-    transform: translateX(75%);
+    transform: translateX(79%);
   }
   .trip-fill {
-    transform: translateX(-32%);
+    transform: translateX(-38%);
+  }
+  .trip-road {
+    background:
+      repeating-linear-gradient(90deg, rgb(255 250 235 / 0.75) 0 9px, transparent 0 18px) center / 100% 1.5px no-repeat,
+      #b3a592;
+  }
+  .dark .trip-road {
+    background-color: #4a3f38;
+  }
+  .street {
+    --wall-1: #f0dfc2;
+    --wall-2: #eadbc6;
+    --wall-3: #f3e3c4;
+    --roof-1: #cf6a50;
+    --roof-2: #b59a80;
+    --pane: #cfe0e2;
+    --leaf: #a3b98c;
+    --trunk: #a58a6e;
+    --lamp-glow: transparent;
+  }
+  .dark .street {
+    --wall-1: #43342b;
+    --wall-2: #382c26;
+    --wall-3: #4b392d;
+    --roof-1: #7c3526;
+    --roof-2: #2c221d;
+    --pane: #ffcf70;
+    --leaf: #34402f;
+    --trunk: #2a211b;
+    --lamp-glow: rgb(255 196 92 / 0.5);
   }
   .trip-label:not([data-stop="2"]) {
     opacity: 0;
@@ -386,7 +416,7 @@
 /* one round of the hero order, every part uses the same stops */
 @keyframes trip-rider {
   0% {
-    transform: translateX(-66%);
+    transform: translateX(-64%);
     animation-timing-function: ease-out;
   }
   8%,
@@ -395,7 +425,7 @@
   }
   32%,
   41% {
-    transform: translateX(50%);
+    transform: translateX(57.5%);
   }
   62%,
   84% {
@@ -404,7 +434,7 @@
   }
   94%,
   100% {
-    transform: translateX(166%);
+    transform: translateX(182%);
   }
 }
 @keyframes trip-fill {
@@ -422,7 +452,7 @@
     transform: translateX(-50%);
   }
   62% {
-    transform: translateX(-15%);
+    transform: translateX(-25%);
   }
   67%,
   86% {

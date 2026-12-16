@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import DeliveryRider from "./DeliveryRider";
+import DeliveryStreet from "./DeliveryStreet";
 
 // little floating "your order is coming" card next to the pizza.
 // the trip itself is css (.trip-* in globals.css), so rider, bar and label stay in step
@@ -11,11 +12,11 @@ export default function OrderTracker({ className }: { className?: string }) {
   return (
     <motion.div
       aria-hidden
-      className={cn("w-[200px] rounded-2xl border bg-card p-3 text-[12px] shadow-[0_18px_40px_-20px_rgb(0_0_0/0.35)] sm:w-[230px] sm:px-3.5 sm:text-[13px]", className)}
+      className={cn("pointer-events-none w-[236px] rounded-2xl border bg-card p-3 text-[12px] shadow-[0_18px_40px_-20px_rgb(0_0_0/0.35)] sm:w-[296px] sm:px-3.5 sm:text-[13px]", className)}
       animate={still ? undefined : { y: [0, -8, 0] }}
       transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
     >
-      <div className="mb-1 flex justify-between gap-2 font-semibold">
+      <div className="flex justify-between gap-2 font-semibold">
         <span>Order #PH-142</span>
         {/* all four sit on the same spot, the trip decides which one shows */}
         <span className="grid text-right text-emerald-700 *:[grid-area:1/1] dark:text-emerald-400">
@@ -24,13 +25,16 @@ export default function OrderTracker({ className }: { className?: string }) {
           ))}
         </span>
       </div>
-      <div className="-mx-3 overflow-hidden px-3 sm:-mx-3.5 sm:px-3.5">
-        <div className="trip-rider mr-[62px]">
-          <DeliveryRider className="w-[62px]" />
+      <div className="relative -mx-3 flex h-[70px] items-end overflow-hidden px-3 sm:-mx-3.5 sm:px-3.5">
+        <DeliveryStreet />
+        {/* he stops one step before the door, not in front of it */}
+        <div className="trip-rider relative mr-[84px] flex-1">
+          <DeliveryRider className="w-[60px]" />
         </div>
       </div>
-      <div className="h-1.5 overflow-hidden rounded-full bg-muted">
-        <i className="trip-fill block h-full rounded-full bg-[linear-gradient(90deg,var(--primary),#F59E0B)]" />
+      {/* the road is the progress bar */}
+      <div className="trip-road -mx-3 h-2 overflow-hidden sm:-mx-3.5">
+        <i className="trip-fill block h-full bg-[linear-gradient(90deg,var(--primary),#F59E0B)]" />
       </div>
       <div className="mt-1.5 flex justify-between text-[11px] text-muted-foreground">
         <span>Placed</span>
