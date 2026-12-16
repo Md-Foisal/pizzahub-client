@@ -3,13 +3,12 @@
 import { CalendarDays, MapPin, Pizza } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import TableTop from "@/components/profile/TableTop";
 import PremiumMark from "@/components/shared/PremiumMark";
 import MenuCard, { MenuCardSkeleton } from "@/components/menu/MenuCard";
 import EmptyState from "@/components/shared/EmptyState";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { ApiError, api, errorMessage } from "@/lib/api";
-import { initials } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import RatingStars from "./RatingStars";
 import ShareButton from "./ShareButton";
@@ -72,18 +71,17 @@ export default function VendorShop({ id }: { id: string }) {
 
   return (
     <div className="container-x py-10 md:py-14">
-      <section className="relative overflow-hidden rounded-3xl border bg-card p-6 shadow-sm md:p-10">
+      <section className="relative overflow-hidden rounded-3xl border bg-card shadow-sm">
+        {shop && <TableTop cover={shop.cover} image={shop.image} name={shop.name} className="border-b" />}
+        <div className="p-6 md:p-10">
         {shop ? (
           <div className="relative flex flex-col gap-6 md:flex-row md:items-center">
-            <Avatar className="size-24 shrink-0 border-4 border-background shadow-md md:size-28">
-              <AvatarImage src={shop.image || undefined} alt={shop.name} className="object-cover" />
-              <AvatarFallback className="bg-secondary font-heading text-3xl font-semibold text-primary">{initials(shop.name)}</AvatarFallback>
-            </Avatar>
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-3">
                 <h1 className="font-heading text-3xl font-semibold tracking-tight md:text-4xl">{shop.name}</h1>
                 {shop.isPremium && <PremiumMark />}
               </div>
+              {shop.about && <p className="mt-3 max-w-2xl leading-relaxed">{shop.about}</p>}
               <RatingStars value={shop.ratingAvg} count={shop.ratingCount} className="mt-3" />
               <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
                 <span className="flex items-center gap-1.5">
@@ -113,6 +111,7 @@ export default function VendorShop({ id }: { id: string }) {
             </div>
           </div>
         )}
+        </div>
       </section>
 
       {categories.length > 1 && (

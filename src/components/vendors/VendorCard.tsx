@@ -17,6 +17,9 @@ export interface Shop {
   ratingAvg: number;
   ratingCount: number;
   joinedAt?: string | null;
+  // only on the shop page
+  cover?: string | null;
+  about?: string;
 }
 
 export type ShopItem = MenuItem & { soldOut?: boolean };
