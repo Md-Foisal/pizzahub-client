@@ -88,6 +88,7 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 - The same scooter rides to the current step on the order page.
 - Open an item from the menu and its card photo grows into the big one.
 - Messages pop up as torn kitchen slips with a rubber stamp, order status is a stamp too, and Premium shops get a window sticker.
+- Each place has its own light: lamps over the menu, sun through the window at the shops, an evening glow at sign in, and a plain back office.
 - The home page shows the latest reviews from the menu, hanging on an order rail.
 - The animations stay off when the device asks for reduced motion.
 
