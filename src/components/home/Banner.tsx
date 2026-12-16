@@ -35,7 +35,7 @@ export default function Banner() {
   const counts = stats ? stats.counts : null;
   const total = counts ? Object.values(counts).reduce((a, b) => a + b, 0) : 0;
   return (
-    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_left,oklch(0.93_0.07_65),transparent_55%),radial-gradient(ellipse_at_bottom_right,oklch(0.9_0.08_35/.5),transparent_50%)] dark:bg-[radial-gradient(ellipse_at_top_left,oklch(0.3_0.06_45),transparent_55%)]">
+    <section className="relative overflow-hidden bg-[radial-gradient(ellipse_at_top_left,oklch(0.93_0.07_65),transparent_55%),radial-gradient(60%_48%_at_100%_50%,oklch(0.9_0.08_35/.5),transparent)] dark:bg-[radial-gradient(ellipse_at_top_left,oklch(0.3_0.06_45),transparent_55%)]">
       <div className="container-x grid items-center gap-10 py-14 md:py-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
         <motion.div className="min-w-0" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: "easeOut" }}>
           <h1 className="font-heading text-4xl font-bold leading-[1.02] tracking-tight sm:text-5xl lg:text-[4.25rem]">

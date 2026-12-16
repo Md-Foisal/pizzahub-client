@@ -3,12 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { useDashboardMe } from "@/components/dashboard/MeContext";
 import PageHeader from "@/components/dashboard/PageHeader";
 import { api, ApiError, errorMessage } from "@/lib/api";
 import ItemForm, { type ItemInput } from "./ItemForm";
 
 export default function AddItem() {
   const router = useRouter();
+  const { me } = useDashboardMe();
 
   async function create(data: ItemInput) {
     try {
@@ -29,9 +31,11 @@ export default function AddItem() {
   return (
     <>
       <PageHeader title="Add Menu Item" text="New items stay pending until an admin approves them." />
-      <p className="mb-5 text-sm text-muted-foreground">
-        Free plan lets you keep 3 active items. Need more? <Link href="/dashboard/vendor/subscription" className="font-medium text-primary hover:underline">Go Premium</Link>.
-      </p>
+      {me.subscriptionPlan !== "premium" && (
+        <p className="mb-5 text-sm text-muted-foreground">
+          Free plan lets you keep 3 active items. Need more? <Link href="/dashboard/vendor/subscription" className="font-medium text-primary hover:underline">Go Premium</Link>.
+        </p>
+      )}
       <ItemForm submitLabel="Add item" onSubmit={create} />
     </>
   );

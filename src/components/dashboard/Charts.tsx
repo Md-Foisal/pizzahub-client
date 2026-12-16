@@ -15,13 +15,12 @@ export function ChartCard({ title, text, children }: { title: string; text?: str
   );
 }
 
-const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
-
-// "2026-12-09" reads as "9 Dec"; other labels pass through
+// "2026-12-09" reads as "9 Dec" and "2026-12" as "Dec 2026", other labels pass through
 function axisLabel(v: unknown) {
   const s = String(v);
-  if (!ISO_DATE.test(s)) return s;
-  return new Date(`${s}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+  if (!/^\d{4}-\d{2}(-\d{2})?$/.test(s)) return s;
+  const day = s.length > 7;
+  return new Date(`${day ? s : `${s}-01`}T00:00:00Z`).toLocaleDateString("en-GB", { ...(day ? { day: "numeric" } : { year: "numeric" }), month: "short", timeZone: "UTC" });
 }
 
 export function SimpleBarChart({ data, xKey, yKey, label, money }: { data: Record<string, string | number>[]; xKey: string; yKey: string; label: string; money?: boolean }) {

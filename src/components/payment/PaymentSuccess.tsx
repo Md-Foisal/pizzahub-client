@@ -87,7 +87,8 @@ export default function PaymentSuccess() {
         )}
         <div className="mt-7 flex flex-wrap justify-center gap-3">
           <Button asChild className="rounded-full"><Link href="/dashboard/vendor/subscription">Go to subscription</Link></Button>
-          <Button asChild variant="outline" className="rounded-full"><Link href="/dashboard/vendor/items/new">Add more items</Link></Button>
+          {/* sits on paper, so it keeps dark ink in dark mode too */}
+          <Button asChild variant="outline" className="rounded-full border-[#2b211b]/30 bg-transparent text-[#2b211b] hover:bg-[#2b211b]/10 hover:text-[#2b211b] dark:border-[#2b211b]/30 dark:bg-transparent dark:hover:bg-[#2b211b]/10"><Link href="/dashboard/vendor/items/new">Add more items</Link></Button>
         </div>
       </div>
     </div>

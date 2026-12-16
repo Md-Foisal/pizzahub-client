@@ -46,8 +46,8 @@ export default function AdminOverview() {
             <StatCard label="Pending items" value={stats.pendingItems} hint="Waiting for review" />
             <StatCard label="Transactions" value={stats.totalTransactions} hint={`${money(stats.revenue)} earned`} />
           </StatRow>
-          <div className="mt-6 grid gap-6 xl:grid-cols-3">
-            <div className="xl:col-span-3">
+          <div className="mt-6 grid gap-6 xl:grid-cols-2">
+            <div className="xl:col-span-2">
               <ChartCard title="Subscription revenue" text="Paid premium plans, last 6 months">
                 <SimpleBarChart data={stats.revenueLast6Months} xKey="month" yKey="amount" label="Revenue" money />
               </ChartCard>
@@ -55,11 +55,9 @@ export default function AdminOverview() {
             <ChartCard title="Users by role">
               <SimplePieChart data={stats.usersByRole} nameKey="role" valueKey="count" />
             </ChartCard>
-            <div className="xl:col-span-2">
-              <ChartCard title="Menu items by status">
-                <SimplePieChart data={stats.itemsByStatus} nameKey="status" valueKey="count" />
-              </ChartCard>
-            </div>
+            <ChartCard title="Menu items by status">
+              <SimplePieChart data={stats.itemsByStatus} nameKey="status" valueKey="count" />
+            </ChartCard>
           </div>
         </>
       )}
