@@ -11,7 +11,7 @@ export function StatRow({ children }: { children: React.ReactNode }) {
 
 export default function StatCard({ label, value, hint }: { label: string; value: React.ReactNode; hint?: string }) {
   return (
-    <div className="min-w-40 flex-1 basis-40 border-r border-b border-dashed px-5 py-4">
+    <div className="min-w-36 flex-1 basis-36 border-r border-b border-dashed px-5 py-4">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="mt-1 font-heading text-3xl font-semibold capitalize tabular-nums">{value}</p>
       {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}

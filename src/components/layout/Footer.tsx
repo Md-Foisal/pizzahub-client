@@ -78,7 +78,7 @@ const partners = [
 function LinkList({ title, links }: { title: string; links: { href: string; label: string }[] }) {
   return (
     <div>
-      <h3 className="text-sm font-semibold">{title}</h3>
+      <h2 className="text-sm font-semibold">{title}</h2>
       <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
         {links.map((l) => (
           <li key={l.href}>
@@ -119,7 +119,7 @@ export default function Footer() {
         <LinkList title="For partners" links={partners} />
 
         <div>
-          <h3 className="text-sm font-semibold">Contact</h3>
+          <h2 className="text-sm font-semibold">Contact</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li>24 Mulberry Street, New York, NY</li>
             <li>+1 (555) 014-2290</li>
