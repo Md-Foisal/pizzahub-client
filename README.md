@@ -87,7 +87,9 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 - After an order the pizza box closes and leaves on a scooter, while the orders page opens behind it.
 - The same scooter rides to the current step on the order page.
 - Open an item from the menu and its card photo grows into the big one.
-- All of these stay off when the device asks for reduced motion.
+- Messages pop up as torn kitchen slips with a rubber stamp, order status is a stamp too, and Premium shops get a window sticker.
+- The home page shows the latest reviews from the menu, hanging on an order rail.
+- The animations stay off when the device asks for reduced motion.
 
 Optional features done: **dark/light toggle**, **order status timeline**, **favorites / wishlist** and **reviews and ratings**.
 
