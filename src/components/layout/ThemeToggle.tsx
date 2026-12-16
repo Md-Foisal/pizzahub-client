@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import { useRef, useState, useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 import { cn } from "@/lib/utils";
 
 // soft orange halo that breathes with the flicker
@@ -31,6 +32,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
   const [anim, setAnim] = useState<Anim>(null);
   const [run, setRun] = useState(0);
   const timers = useRef<number[]>([]);
+  const latest = useRef<ViewTransition>(null);
 
   if (!mounted) return <span aria-hidden className={cn(box, "bg-muted/60", className)} />;
 
@@ -39,6 +41,20 @@ export default function ThemeToggle({ className }: { className?: string }) {
 
   function swap(next: "light" | "dark") {
     const root = document.documentElement;
+    if (!still && document.startViewTransition) {
+      root.dataset.sky = next === "dark" ? "night" : "day";
+      const sky = document.startViewTransition(() => {
+        flushSync(() => setTheme(next));
+        // next-themes sets the class in an effect, the new picture must not be taken before that
+        root.classList.remove("light", "dark");
+        root.classList.add(next);
+        root.style.colorScheme = next;
+      });
+      latest.current = sky;
+      sky.ready.catch(() => {});
+      sky.finished.finally(() => latest.current === sky && delete root.dataset.sky);
+      return;
+    }
     // soft colour fade only while switching
     root.classList.add("theme-fade");
     setTheme(next);
@@ -68,6 +84,7 @@ export default function ThemeToggle({ className }: { className?: string }) {
       title={on ? "Blow out the candle" : "Light the candle"}
       className={cn(
         box,
+        "candle",
         lit ? "bg-black" : "bg-[#f3ead9]",
         "transition-colors duration-300 outline-none ring-1 ring-black/20 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,

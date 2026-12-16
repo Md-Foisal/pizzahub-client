@@ -537,7 +537,45 @@
   }
 }
 
-/* short colour fade while the candle flips the theme */
+/* the candle changes the time of day. the new page comes in over the old one like the light outside:
+   night sinks from the top, morning rises from the bottom. ThemeToggle sets data-sky for the trip */
+html[data-sky]::view-transition {
+  pointer-events: none;
+}
+html[data-sky]::view-transition-old(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+html[data-sky]::view-transition-new(root) {
+  mix-blend-mode: normal;
+  mask-size: 100% 300%;
+  mask-repeat: no-repeat;
+  animation: sky 2s cubic-bezier(0.45, 0.05, 0.4, 1) both;
+}
+html[data-sky="night"]::view-transition-new(root) {
+  mask-image: linear-gradient(to bottom, #000 33.4%, transparent 66.6%);
+  --from: 0 100%;
+  --to: 0 0;
+}
+html[data-sky="day"]::view-transition-new(root) {
+  mask-image: linear-gradient(to top, #000 33.4%, transparent 66.6%);
+  --from: 0 0;
+  --to: 0 100%;
+}
+/* the candle burns on its own, above all of it */
+html[data-sky] .candle {
+  view-transition-name: candle;
+}
+@keyframes sky {
+  from {
+    mask-position: var(--from);
+  }
+  to {
+    mask-position: var(--to);
+  }
+}
+
+/* the same for browsers without view transitions, and a quick one for reduced motion */
 .theme-fade,
 .theme-fade *,
 .theme-fade *::before,
