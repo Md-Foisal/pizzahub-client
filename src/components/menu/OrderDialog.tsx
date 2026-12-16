@@ -2,7 +2,7 @@
 
 import { Banknote, CreditCard, Loader2, Lock, TicketPercent, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { api, errorMessage } from "@/lib/api";
 import { money, shortDate, todayInput } from "@/lib/format";
-import type { CouponCheck, MenuItem, Order, PaymentMethod } from "@/lib/types";
+import type { CouponCheck, Me, MenuItem, Order, PaymentMethod } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { orderSchema } from "@/lib/validation";
 import { playSendoff, preloadSendoff } from "./SendoffHost";
@@ -45,6 +45,16 @@ export default function OrderDialog({ item, open, onOpenChange, initial }: Props
   const [coupon, setCoupon] = useState<CouponCheck | null>(null);
   const [couponError, setCouponError] = useState("");
   const [checking, setChecking] = useState(false);
+
+  // the address from their profile, unless they already typed one
+  useEffect(() => {
+    if (!open || initial?.deliveryAddress) return;
+    api<{ user: Me }>("/api/users/me", { auth: true })
+      .then(({ user }) => user.address && setForm((f) => (f.deliveryAddress ? f : { ...f, deliveryAddress: user.address! })))
+      .catch(() => {
+        // no saved address then, they type it
+      });
+  }, [open, initial?.deliveryAddress]);
 
   const total = coupon ? coupon.total : item.price;
 
