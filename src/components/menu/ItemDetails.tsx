@@ -8,19 +8,21 @@ import EmptyState from "@/components/shared/EmptyState";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { api, ApiError } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
 import { initials, money, shortDate } from "@/lib/format";
+import { cardFor } from "@/lib/takeoff";
 import type { MenuItem, Order } from "@/lib/types";
 import ItemGallery from "./ItemGallery";
+import ItemSkeleton from "./ItemSkeleton";
 import OrderDialog from "./OrderDialog";
 import FavoriteButton from "@/components/menu/FavoriteButton";
 import Reviews from "./Reviews";
 
 export default function ItemDetails({ id }: { id: string }) {
   const { data: session, isPending: sessionLoading } = useSession();
-  const [item, setItem] = useState<MenuItem | null>(null);
+  // the card already had everything, show that right away and refresh it below
+  const [item, setItem] = useState<MenuItem | null>(() => cardFor(id)?.item ?? null);
   const [error, setError] = useState<ApiError | null>(null);
   const [open, setOpen] = useState(false);
   const [prefill, setPrefill] = useState<{ deliveryAddress: string; message: string } | null>(null);
@@ -78,19 +80,7 @@ export default function ItemDetails({ id }: { id: string }) {
     );
   }
 
-  if (!item) {
-    return (
-      <div className="container-x grid gap-10 py-10 lg:grid-cols-2">
-        <Skeleton className="aspect-[4/3] rounded-3xl" />
-        <div className="space-y-4">
-          <Skeleton className="h-6 w-32" />
-          <Skeleton className="h-10 w-3/4" />
-          <Skeleton className="h-24 w-full" />
-          <Skeleton className="h-12 w-40 rounded-full" />
-        </div>
-      </div>
-    );
-  }
+  if (!item) return <ItemSkeleton id={id} />;
 
   const vendorName = item.vendor?.businessName || item.vendor?.name || "Local kitchen";
 
@@ -100,7 +90,7 @@ export default function ItemDetails({ id }: { id: string }) {
         <Link href="/menu"><ArrowLeft className="size-4" /> Back to menu</Link>
       </Button>
       <div className="grid gap-10 lg:grid-cols-2">
-        <ItemGallery images={item.images} name={item.itemName} />
+        <ItemGallery id={id} images={item.images} name={item.itemName} />
 
         <div>
           <div className="flex flex-wrap gap-2">

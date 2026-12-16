@@ -1,6 +1,5 @@
 import { MapPin, Star } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -8,13 +7,14 @@ import { initials, money } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import type { MenuItem } from "@/lib/types";
 import FavoriteButton from "./FavoriteButton";
+import ItemLink from "./ItemLink";
 
 export default function MenuCard({ item }: { item: MenuItem }) {
   const vendorName = item.vendor?.businessName || item.vendor?.name || "Local kitchen";
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+    <article data-card={item._id} className="group flex h-full flex-col overflow-hidden rounded-3xl border bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+      <div data-photo className="relative aspect-[4/3] overflow-hidden bg-muted">
         {item.images?.[0] && (
           <Image
             src={item.images[0]}
@@ -61,7 +61,7 @@ export default function MenuCard({ item }: { item: MenuItem }) {
         </div>
 
         <Button asChild className="mt-auto w-full rounded-full">
-          <Link href={`/menu/${item._id}`}>View Details</Link>
+          <ItemLink item={item}>View Details</ItemLink>
         </Button>
       </div>
     </article>

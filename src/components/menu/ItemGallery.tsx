@@ -3,16 +3,17 @@
 import Image from "next/image";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
+import ItemPhoto from "./ItemPhoto";
 
-export default function ItemGallery({ images, name }: { images: string[]; name: string }) {
+export default function ItemGallery({ id, images, name }: { id: string; images: string[]; name: string }) {
   const [active, setActive] = useState(0);
   const list = images.length ? images : [];
 
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border bg-muted">
+      <ItemPhoto id={id}>
         {list[active] && <Image src={list[active]} alt={name} fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />}
-      </div>
+      </ItemPhoto>
       {list.length > 1 && (
         <div className="mt-3 grid grid-cols-4 gap-3">
           {list.map((src, i) => (
