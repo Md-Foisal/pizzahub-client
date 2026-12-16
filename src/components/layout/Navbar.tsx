@@ -56,7 +56,7 @@ export default function Navbar() {
   async function handleLogout() {
     await signOut();
     clearToken();
-    toast.success("You're logged out. See you soon!");
+    toast.success("You're logged out");
     setOpen(false);
     router.push("/");
     router.refresh();

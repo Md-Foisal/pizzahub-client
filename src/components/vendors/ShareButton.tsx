@@ -9,7 +9,7 @@ export default function ShareButton() {
   async function copy() {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      toast.success("Shop link copied, share it anywhere!");
+      toast.success("Shop link copied");
     } catch {
       toast.error("Couldn't copy the link, copy it from the address bar");
     }

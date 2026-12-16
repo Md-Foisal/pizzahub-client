@@ -35,7 +35,7 @@ export default function VendorOrders() {
     try {
       const d = await api<{ order: Order }>(`/api/vendor/orders/${order._id}`, { method: "PATCH", body: { status }, auth: true });
       setOrders((list) => list?.map((o) => (o._id === order._id ? { ...o, ...d.order, item: o.item, customer: o.customer } : o)) || null);
-      toast.success(status === "accepted" ? "Order accepted, time to fire the oven!" : "Order rejected");
+      toast.success(status === "accepted" ? "Order accepted" : "Order rejected");
       refreshPendingOrders();
     } catch (e) {
       toast.error(errorMessage(e));

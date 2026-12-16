@@ -43,10 +43,10 @@
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.35);
+  --radius-3xl: calc(var(--radius) * 1.5);
+  --radius-4xl: calc(var(--radius) * 1.8);
 }
 
 /* warm pizzeria palette: tomato, orange, cream and charcoal */
@@ -135,11 +135,19 @@
 }
 
 @layer components {
-  /* one heading style everywhere */
-  /* a touch darker than the primary red so small text stays readable on cream */
-  .eyebrow {
-    @apply text-sm font-semibold uppercase tracking-[0.18em] text-[oklch(0.54_0.19_30)] dark:text-primary;
+  /* kitchen paper with a torn bottom edge. paper stays paper in dark mode, only a bit dimmer */
+  .slip {
+    --paper: #fffdf6;
+    color: #2b211b;
+    background:
+      conic-gradient(from -45deg at 50% 100%, var(--paper) 90deg, transparent 0) left bottom / 12px 6px repeat-x,
+      linear-gradient(var(--paper), var(--paper)) top / 100% calc(100% - 6px) no-repeat;
+    filter: drop-shadow(0 1px 1px rgb(60 35 15 / 0.25)) drop-shadow(0 8px 14px rgb(60 35 15 / 0.16));
   }
+  .dark .slip {
+    --paper: #eee3cd;
+  }
+  /* one heading style everywhere */
   .section-title {
     @apply font-heading text-3xl font-semibold tracking-tight md:text-4xl;
   }

@@ -1,49 +1,42 @@
 "use client"
 
-import { useTheme } from "next-themes"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
-import { CircleCheckIcon, InfoIcon, TriangleAlertIcon, OctagonXIcon, Loader2Icon } from "lucide-react"
+import { cn } from "@/lib/utils"
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
-
+// rubber stamp on the slip. the message already says what happened, so screen readers skip it
+function Stamp({ text, className }: { text: string; className: string }) {
   return (
-    <Sonner
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
-      icons={{
-        success: (
-          <CircleCheckIcon className="size-4" />
-        ),
-        info: (
-          <InfoIcon className="size-4" />
-        ),
-        warning: (
-          <TriangleAlertIcon className="size-4" />
-        ),
-        error: (
-          <OctagonXIcon className="size-4" />
-        ),
-        loading: (
-          <Loader2Icon className="size-4 animate-spin" />
-        ),
-      }}
-      style={
-        {
-          "--normal-bg": "var(--popover)",
-          "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
-        } as React.CSSProperties
-      }
-      toastOptions={{
-        classNames: {
-          toast: "cn-toast",
-        },
-      }}
-      {...props}
-    />
+    <span aria-hidden className={cn("block -rotate-6 rounded-[3px] border-2 border-current px-1.5 py-0.5 font-heading text-[11px] leading-none font-extrabold tracking-wider uppercase", className)}>
+      {text}
+    </span>
   )
 }
+
+// every toast is a little kitchen slip with a torn bottom edge, see .slip in globals.css
+const Toaster = (props: ToasterProps) => (
+  <Sonner
+    closeButton
+    icons={{
+      success: <Stamp text="Done" className="text-[#2A6B42]" />,
+      error: <Stamp text="Sorry" className="text-[#B52D17]" />,
+      warning: <Stamp text="Careful" className="text-[#8A5200]" />,
+      info: <Stamp text="Note" className="text-[#5B4636]" />,
+    }}
+    toastOptions={{
+      unstyled: true,
+      classNames: {
+        toast: "slip flex w-[var(--width)] items-center gap-3 px-4 pt-3.5 pb-5 text-sm",
+        content: "min-w-0 flex-1",
+        title: "leading-snug font-semibold",
+        description: "mt-0.5 opacity-80",
+        icon: "shrink-0",
+        actionButton: "shrink-0 cursor-pointer font-semibold underline underline-offset-4",
+        // order-last moves it from the corner bubble to the end of the line
+        closeButton: "order-last grid size-6 shrink-0 cursor-pointer place-items-center opacity-60 hover:opacity-100 [&_svg]:size-3.5",
+      },
+    }}
+    {...props}
+  />
+)
 
 export { Toaster }

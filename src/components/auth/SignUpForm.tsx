@@ -62,7 +62,7 @@ export default function SignUpForm() {
       return;
     }
     clearToken();
-    toast.success(role === "vendor" ? "Your shop account is ready! Add your first item." : "Account created, let's find you a pizza!");
+    toast.success(role === "vendor" ? "Shop account created. Add your first item." : "Account created");
     window.location.replace(dashboardPath(role));
   }
 

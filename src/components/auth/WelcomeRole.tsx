@@ -39,7 +39,7 @@ export default function WelcomeRole() {
     try {
       const d = await api<{ user: Me }>("/api/users/me/role", { method: "POST", body: { role }, auth: true });
       sessionStorage.removeItem("ph-google");
-      toast.success(role === "vendor" ? "Shop account ready, welcome aboard!" : "You're all set, happy eating!");
+      toast.success(role === "vendor" ? "Your shop account is ready" : "Your account is ready");
       window.location.replace(safe(params.get("redirect")) || dashboardPath(d.user.role));
     } catch (e) {
       toast.error(errorMessage(e));
