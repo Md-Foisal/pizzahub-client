@@ -48,7 +48,7 @@ export default function Banner() {
           <HeroSearch locations={stats ? stats.locations : []} />
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button size="lg" asChild className="h-12 rounded-full px-7 text-base">
+            <Button variant="ember" size="lg" asChild className="h-12 rounded-full px-7 text-base">
               <Link href="/menu">Explore Pizza Menu</Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="h-12 rounded-full px-7 text-base">

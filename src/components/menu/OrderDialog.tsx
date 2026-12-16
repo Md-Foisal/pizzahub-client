@@ -204,7 +204,7 @@ export default function OrderDialog({ item, open, onOpenChange, initial }: Props
             </div>
             <div className="flex gap-3">
               <Button variant="outline" className="flex-1 rounded-full" onClick={() => setStep(1)} disabled={busy}>Back</Button>
-              <Button className="flex-1 rounded-full" onClick={pay} disabled={busy}>
+              <Button variant="ember" className="flex-1 rounded-full" onClick={pay} disabled={busy}>
                 {busy ? <Loader2 className="size-4 animate-spin" /> : <Lock className="size-4" />} Pay {money(total)}
               </Button>
             </div>

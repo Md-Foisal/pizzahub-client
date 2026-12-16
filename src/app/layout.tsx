@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import DoorIntro from "@/components/layout/DoorIntro";
 import Providers from "@/components/layout/Providers";
+import RoomLight from "@/components/layout/RoomLight";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -29,6 +30,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Providers>
           <DoorIntro />
           <Navbar />
+          <RoomLight />
           <main className="flex-1">{children}</main>
           <Footer />
         </Providers>

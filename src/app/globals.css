@@ -147,6 +147,76 @@
   .dark .slip {
     --paper: #eee3cd;
   }
+  /* main action button: tomato on top, a little more ember at the bottom, and a slow warm glow on hover */
+  .ember {
+    background-image: linear-gradient(178deg, oklch(0.6 0.2 32), oklch(0.53 0.19 28));
+    background-origin: border-box;
+    box-shadow:
+      inset 0 1px 0 rgb(255 225 190 / 0.28),
+      0 1px 2px rgb(90 25 10 / 0.3);
+    position: relative;
+  }
+  .dark .ember {
+    background-image: linear-gradient(178deg, oklch(0.71 0.17 40), oklch(0.64 0.19 33));
+  }
+  .ember::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 6px 22px -4px oklch(0.62 0.19 40 / 0.6);
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+  }
+  .ember:hover::after,
+  .ember:focus-visible::after {
+    opacity: 1;
+  }
+  .ember:active::after {
+    opacity: 0.3;
+    transition-duration: 0.08s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ember::after {
+      transition: none;
+    }
+  }
+
+  /* light in the room: one warm lamp per place, see RoomLight.tsx. home has its own */
+  .room-light {
+    --lamp: oklch(0.86 0.1 68);
+    position: absolute;
+    inset: 0 0 auto;
+    height: min(46rem, 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .dark .room-light {
+    --lamp: oklch(0.5 0.09 48);
+  }
+  /* lamps in a row over the counter */
+  .room-light[data-room="counter"] {
+    background: radial-gradient(90% 100% at 50% 0, color-mix(in oklch, var(--lamp) 38%, transparent), transparent 72%);
+  }
+  /* sun through the shop window, from the left */
+  .room-light[data-room="window"] {
+    background: radial-gradient(75% 105% at 0 0, color-mix(in oklch, var(--lamp) 46%, transparent), transparent 75%);
+  }
+  /* evening, the oven glows from the right */
+  .room-light[data-room="evening"] {
+    --lamp: oklch(0.78 0.12 50);
+    background: radial-gradient(70% 62% at 100% 48%, color-mix(in oklch, var(--lamp) 38%, transparent), transparent 78%);
+  }
+  .dark .room-light[data-room="evening"] {
+    --lamp: oklch(0.48 0.11 40);
+  }
+  /* the back office, hardly there */
+  .room-light[data-room="office"] {
+    height: 18rem;
+    background: linear-gradient(180deg, color-mix(in oklch, var(--lamp) 16%, transparent), transparent);
+  }
+
   /* one heading style everywhere */
   .section-title {
     @apply font-heading text-3xl font-semibold tracking-tight md:text-4xl;

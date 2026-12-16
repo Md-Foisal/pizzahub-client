@@ -138,7 +138,7 @@ export default function ItemDetails({ id }: { id: string }) {
           </div>
 
           <div className="mt-8 flex items-center gap-3">
-          <Button size="lg" className="h-12 flex-1 rounded-full text-base sm:flex-none sm:px-10" onClick={startOrder} disabled={soldOut}>
+          <Button variant="ember" size="lg" className="h-12 flex-1 rounded-full text-base sm:flex-none sm:px-10" onClick={startOrder} disabled={soldOut}>
             <ShoppingBag className="size-5" /> {soldOut ? "Sold out today" : "Order now"}
           </Button>
             <FavoriteButton itemId={item._id} className="relative size-12 border bg-card shadow-sm" />
