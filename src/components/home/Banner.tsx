@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { SliceIcon } from "@/components/shared/PrintIcons";
 import { api } from "@/lib/api";
 import HeroSearch from "./HeroSearch";
 import OrderTracker from "./OrderTracker";
@@ -48,8 +49,10 @@ export default function Banner() {
           <HeroSearch locations={stats ? stats.locations : []} />
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Button variant="ember" size="lg" asChild className="h-12 rounded-full px-7 text-base">
-              <Link href="/menu">Explore Pizza Menu</Link>
+            <Button variant="ember" size="lg" asChild className="h-12 gap-2 rounded-full px-7 text-base">
+              <Link href="/menu">
+                <SliceIcon className="size-5 [--spot:currentColor] transition-[rotate] duration-300 group-hover/button:-rotate-12 motion-reduce:transition-none" /> Explore Pizza Menu
+              </Link>
             </Button>
             <Button size="lg" variant="outline" asChild className="h-12 rounded-full px-7 text-base">
               <Link href="/signup">

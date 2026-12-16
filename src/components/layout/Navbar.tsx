@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
+import { BoxIcon, CardIcon, HomeIcon, PeopleIcon, ShopIcon, SliceIcon } from "@/components/shared/PrintIcons";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,20 +24,20 @@ import { cn } from "@/lib/utils";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
 
-type NavLink = { href: string; label: string };
+type NavLink = { href: string; label: string; Icon: typeof HomeIcon };
 
 function roleLinks(role?: string | null): NavLink[] {
   if (role === "vendor")
     return [
-      { href: "/dashboard/vendor/items", label: "My Menu" },
-      { href: "/dashboard/vendor/orders", label: "Orders" },
+      { href: "/dashboard/vendor/items", label: "My Menu", Icon: CardIcon },
+      { href: "/dashboard/vendor/orders", label: "Orders", Icon: BoxIcon },
     ];
   if (role === "admin")
     return [
-      { href: "/dashboard/admin/items", label: "Review Items" },
-      { href: "/dashboard/admin/users", label: "Users" },
+      { href: "/dashboard/admin/items", label: "Review Items", Icon: CardIcon },
+      { href: "/dashboard/admin/users", label: "Users", Icon: PeopleIcon },
     ];
-  return [{ href: "/dashboard/customer/orders", label: "My Orders" }];
+  return [{ href: "/dashboard/customer/orders", label: "My Orders", Icon: BoxIcon }];
 }
 
 export default function Navbar() {
@@ -47,9 +48,9 @@ export default function Navbar() {
 
   const user = session?.user as { role?: string; name: string; image?: string | null; email: string } | undefined;
   const links: NavLink[] = [
-    { href: "/", label: "Home" },
-    { href: "/menu", label: "Browse Menu" },
-    { href: "/vendors", label: "Restaurants" },
+    { href: "/", label: "Home", Icon: HomeIcon },
+    { href: "/menu", label: "Browse Menu", Icon: SliceIcon },
+    { href: "/vendors", label: "Restaurants", Icon: ShopIcon },
     ...(user ? roleLinks(user.role) : []),
   ];
 
@@ -75,10 +76,12 @@ export default function Navbar() {
               <Link
                 href={l.href}
                 className={cn(
-                  "rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground",
+                  "flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground",
                   isActive(l.href) && "bg-secondary text-secondary-foreground",
                 )}
               >
+                {/* no room for them next to five links on a tablet */}
+                <l.Icon className="hidden lg:block" />
                 {l.label}
               </Link>
             </li>
@@ -151,8 +154,9 @@ export default function Navbar() {
                 <Link
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className={cn("block rounded-lg px-3 py-2 font-medium hover:bg-accent", isActive(l.href) && "bg-secondary")}
+                  className={cn("flex items-center gap-3 rounded-lg px-3 py-2 font-medium hover:bg-accent", isActive(l.href) && "bg-secondary")}
                 >
+                  <l.Icon className="size-5" />
                   {l.label}
                 </Link>
               </li>
