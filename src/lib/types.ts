@@ -98,6 +98,10 @@ export interface Me {
   subscriptionPlan: "free" | "premium";
   subscriptionExpiresAt?: string | null;
   roleLocked?: boolean;
+  cover?: string | null;
+  address?: string;
+  about?: string;
+  createdAt?: string | null;
 }
 
 export interface Paged<T> {

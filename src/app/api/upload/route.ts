@@ -14,6 +14,7 @@ export async function POST(request: Request) {
   const key = process.env.IMGBB_API_KEY;
   if (!key) return NextResponse.json({ message: "Image upload is not set up yet" }, { status: 500 });
 
+  const full = new URL(request.url).searchParams.has("full");
   const form = await request.formData().catch(() => null);
   const file = form?.get("image");
   if (!(file instanceof File)) return NextResponse.json({ message: "No image found in the request" }, { status: 400 });
@@ -29,7 +30,7 @@ export async function POST(request: Request) {
     if (!res.ok || !data?.data?.url) {
       return NextResponse.json({ message: data?.error?.message || "Upload failed, try another image" }, { status: 502 });
     }
-    return NextResponse.json({ url: data.data.display_url || data.data.url });
+    return NextResponse.json({ url: (!full && data.data.display_url) || data.data.url });
   } catch {
     return NextResponse.json({ message: "Couldn't reach the image host, try again" }, { status: 502 });
   }

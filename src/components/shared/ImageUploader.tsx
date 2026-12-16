@@ -6,10 +6,11 @@ import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 
-export async function uploadImage(file: File): Promise<string> {
+// imgbb gives big photos a smaller copy, `full` asks for the original size
+export async function uploadImage(file: File, full = false): Promise<string> {
   const body = new FormData();
   body.append("image", file);
-  const res = await fetch("/api/upload", { method: "POST", body });
+  const res = await fetch(`/api/upload${full ? "?full=1" : ""}`, { method: "POST", body });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(data.message || "Upload failed");
   return data.url as string;
