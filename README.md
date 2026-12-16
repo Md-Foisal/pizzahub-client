@@ -15,6 +15,7 @@ This repo is the Next.js frontend. The API lives in a separate repo.
 | ![Shop door intro](docs/door.webp) The door you push open on the first visit | ![Home page](docs/home.webp) Home, every slice opens a category |
 | ![Home page in dark mode](docs/home-dark.webp) Dark mode, with the candle lit | ![Browse menu](docs/menu.webp) Browse menu with search and filters |
 | ![Order timeline](docs/order-timeline.webp) A customer following an order | ![Sales report](docs/vendor-report.webp) Sales report for shop owners |
+| ![Profile page](docs/profile.webp) A profile is a table laid for you | ![Shop page](docs/shop.webp) The same table on top of a shop page |
 
 ## How it fits together
 
@@ -57,9 +58,9 @@ The browser talks to both apps directly. The Next.js app signs you in and hands 
 - Vendors accept or reject pending orders, once. Customers can cancel their own pending orders
 - Order details page with a status timeline
 - Admin can search and filter users, block / unblock them, review menu items and see all transactions (read only)
-- Profile settings for name, photo and restaurant name. Role and plan can't be changed from there
+- Profile settings for name, photo and cover, a delivery address for customers, and the restaurant name and a short intro for vendors. Role and plan can't be changed from there
 - Private routes are protected, and you can't open another role's dashboard by typing the URL
-- Dark / light mode, toast messages everywhere (no `alert()`), custom 404 page
+- Toast messages everywhere (no `alert()`), custom 404 page
 - Fully responsive
 - Shared links look good: every pizza and every shop gets its own preview picture with the photo, name and price. Item pages need a login, so the sign in page a guest lands on carries the preview for that pizza
 - `sitemap.xml` with all the shops, and `robots.txt`
@@ -88,14 +89,13 @@ The assignment asks for at least 2 optional features. I went a bit further, beca
 - The same scooter rides to the current step on the order page.
 - The order card on the home page is a whole trip: a rider with a stack of pizzas leaves the pizzeria and rides down the street to the customer's door. The road is the progress bar, and the windows light up at night.
 - Day and night change slowly: the dark sinks from the top when you light the candle, and the morning rises from the bottom when you blow it out.
-- Review slips hang from an order rail and sway a little, as if the door just opened.
+- The latest reviews hang from an order rail on the home page and sway a little, as if the door just opened.
 - Open an item from the menu and its card photo grows into the big one.
 - Messages pop up as torn kitchen slips with a rubber stamp, order status is a stamp too, and Premium shops get a window sticker.
 - Each place has its own light: lamps over the menu, sun through the window at the shops, an evening glow at sign in, and a plain back office.
 - Profile lines are plain text. Click one and only that line opens, Enter saves it, Escape puts it back.
 - A profile is a table laid for you: your photo on the plate, a name card, and a cover you pick: a drawn tablecloth, one of four ready photos (from Unsplash), or your own photo. Photos can be moved and zoomed before saving. Vendors get the same table on top of their shop page.
 - Customers can save a delivery address, the order form fills it in.
-- The home page shows the latest reviews from the menu, hanging on an order rail.
 - The animations stay off when the device asks for reduced motion.
 
 All five optional features are done: **dark/light toggle**, **order status timeline**, **favorites / wishlist**, **reviews and ratings**, and an **email to the customer** when the shop accepts or rejects an order. The demo accounts don't have a real inbox, so sign in with Google to get the email.
@@ -175,7 +175,10 @@ src/
   components/
     home/         landing page sections
     menu/         browse page, cards, item details, order dialog
-    auth/         sign in, sign up, welcome, profile
+    auth/         sign in, sign up, welcome
+    profile/      profile page, covers, photo cropper
+    vendors/      restaurants list and shop pages
+    layout/ shared/   navbar, footer, door, candle, small shared parts
     dashboard/    shell, sidebar, stat cards, charts, dialogs
     vendor/ customer/ admin/   dashboard pages for each role
   hooks/          useMe (current user from the api)
